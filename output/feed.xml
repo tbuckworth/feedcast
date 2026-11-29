@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 28 Nov 2026 05:35:16 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 05:33:49 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-11-29</title>
+      <description>Daily News Briefing - 2026-11-29
+
+Topics covered:
+- Anthropic spent the holiday weekend denying that Claude deliberately undermines its users
+- In Taiwan, the ruling Democratic Progressive Party had its best local election result in a decade, according to the Guardian
+- Israel's coalition stalemate took a turn
+- In Britain, the Department for Work and Pensions has confirmed a cyber-attack
+- Spaniards vote today in a snap election called over housing
+- The week ahead brings Spain's result, Israel's coalition deadline and Jensen Huang's testimony to Congress</description>
+      <pubDate>Sun, 29 Nov 2026 05:32:46 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-11-29</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/417f9a5f4b06_daily_news_briefing_-_2026-11-29.mp3" type="audio/mpeg" length="3725324" />
+      <itunes:duration>00:06:35</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-29.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>“OpenAI Somewhat Embeds Good Evaluators” by Zvi</title>
+      <description>Audio version of “OpenAI Somewhat Embeds Good Evaluators” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sat, 28 Nov 2026 15:54:49 +0000</pubDate>
+      <guid isPermaLink="false">32dfce86-2f9c-4c70-b827-cb79ae5cf512</guid>
+      <link>https://www.lesswrong.com/posts/MeWzKaS3NLjgTEAs8/openai-somewhat-embeds-good-evaluators</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ef3ebf8138d7_openai_somewhat_embeds_good_evaluators_by_zvi.mp3" type="audio/mpeg" length="2222804" />
+      <itunes:duration>00:03:56</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-11-28</title>
       <description>Daily News Briefing - 2026-11-28
@@ -1261,49 +1292,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/31a7ca77a0aa_ai_192_anthropic_is_going_public_by_zvi.mp3" type="audio/mpeg" length="2370261" />
       <itunes:duration>00:04:10</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-10-29</title>
-      <description>Daily News Briefing - 2026-10-29
-
-Topics covered:
-- Google has announced Gemini four Carbon, only two weeks after Gemini four Argon, and like its predecessor it is being held back in a staged release
-- Earnings filings showed where the AI money is flowing
-- In Israel, Benjamin Netanyahu's bloc has lost its majority, but neither side reaches sixty-one seats
-- In Brazil, Flávio Bolsonaro slipped across the border into Argentina and flew to Miami on a private jet
-- The Federal Reserve held rates at three point seven five to four percent in its last meeting before the midterms, with two officials preferring a hike
-- Next Tuesday's midterms now arrive with inflation rising, the Fed on hold, and Israel's absentee count still deciding who gets the first shot at a coalition</description>
-      <pubDate>Thu, 29 Oct 2026 05:36:26 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-10-29</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/6cdf8430e7ec_daily_news_briefing_-_2026-10-29.mp3" type="audio/mpeg" length="2749917" />
-      <itunes:duration>00:04:53</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-10-29.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>My California Ballot, 2026</title>
-      <description>Audio version of My California Ballot, 2026 from Scott Alexander</description>
-      <pubDate>Wed, 28 Oct 2026 15:29:17 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/my-california-ballot-2026</guid>
-      <link>https://www.astralcodexten.com/p/my-california-ballot-2026</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/b175e333ac8f_my_california_ballot_2026.mp3" type="audio/mpeg" length="21404421" />
-      <itunes:duration>00:38:06</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>“Anthropic Files Its S-1” by Zvi</title>
-      <description>Audio version of “Anthropic Files Its S-1” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Wed, 28 Oct 2026 12:21:47 +0000</pubDate>
-      <guid isPermaLink="false">1d9e980e-435b-4120-98b7-2cf9135d5b6a</guid>
-      <link>https://www.lesswrong.com/posts/dbdz6zb6qjaq6yHKs/anthropic-files-its-s-1</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/24ba044d9062_anthropic_files_its_s-1_by_zvi.mp3" type="audio/mpeg" length="2254461" />
-      <itunes:duration>00:03:59</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
