@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sun, 29 Nov 2026 05:33:49 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 05:33:18 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-11-30</title>
+      <description>Daily News Briefing - 2026-11-30
+
+Topics covered:
+- Jensen Huang faces Congress this week, and lawmakers now say what they want to learn
+- Himes also says the Washington Post's report on Iran is "on the list of things that SpaceX needs to answer for." The Post reported that Iran used Starlink to coordinate drone operations against American forces
+- Spain's snap election backfired on Pedro Sánchez
+- In Israel, Gadi Eisenkot appears to have distanced himself from a unity government with Netanyahu
+- In East Asia, state media in both countries say Kim Jong Un will visit China at Xi Jinping's invitation, weeks before Xi meets Trump at the Group of Twenty summit in Florida
+- In the Gulf, the Houthis say they struck the port of Jeddah and Saudi gas facilities</description>
+      <pubDate>Mon, 30 Nov 2026 05:32:28 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-11-30</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/cc511164a219_daily_news_briefing_-_2026-11-30.mp3" type="audio/mpeg" length="3083780" />
+      <itunes:duration>00:05:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-30.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>“Monthly Roundup #48: November 2026” by Zvi</title>
+      <description>Audio version of “Monthly Roundup #48: November 2026” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sun, 29 Nov 2026 17:53:44 +0000</pubDate>
+      <guid isPermaLink="false">e8afde44-d8f6-40e3-9fb1-6038b6815857</guid>
+      <link>https://www.lesswrong.com/posts/N3sDqz2t7KA4QHHd9/monthly-roundup-48-november-2026</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c09ac59d0b1e_monthly_roundup_48_november_2026_by_zvi.mp3" type="audio/mpeg" length="1779644" />
+      <itunes:duration>00:03:11</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-11-29</title>
       <description>Daily News Briefing - 2026-11-29
@@ -1248,49 +1279,6 @@ Topics covered:
       <link>https://www.lesswrong.com/posts/2STd6qthbJS6fqxBr/childhood-and-education-22-voice-without-exit</link>
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/b9ca5aeaad13_childhood_and_education_22_voice_without_exit.mp3" type="audio/mpeg" length="2342781" />
-      <itunes:duration>00:04:10</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Your Book Review: The History And Adventures Of An Atom</title>
-      <description>Audio version of Your Book Review: The History And Adventures Of An Atom from Scott Alexander</description>
-      <pubDate>Fri, 30 Oct 2026 16:30:33 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/your-book-review-the-history-and</guid>
-      <link>https://www.astralcodexten.com/p/your-book-review-the-history-and</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/908e62c1e838_your_book_review_the_history_and_adventures_of_an.mp3" type="audio/mpeg" length="23910741" />
-      <itunes:duration>00:43:29</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-10-30</title>
-      <description>Daily News Briefing - 2026-10-30
-
-Topics covered:
-- OpenAI has published an updated Model Spec built around five core values, among them sound judgment, human agency and faithfulness to human intent
-- The Verge has gone through Anthropic's IPO filing and found a company that cannot afford to slow down
-- Open weights are moving into cyber defense
-- The pressure on defenders was on display at Binance
-- On the economy, America grew at a three point four percent annualized rate last quarter, beating forecasts as AI-driven investment and consumer spending outweighed war-driven oil prices
-- In Israel, final results give Netanyahu's bloc fifty-three seats and Gadi Eisenkot's forty-eight, leaving Arab parties with a record nineteen</description>
-      <pubDate>Fri, 30 Oct 2026 05:35:23 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-10-30</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9ec67cb49fea_daily_news_briefing_-_2026-10-30.mp3" type="audio/mpeg" length="2907285" />
-      <itunes:duration>00:05:06</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-10-30.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>“AI #192: Anthropic Is Going Public” by Zvi</title>
-      <description>Audio version of “AI #192: Anthropic Is Going Public” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Thu, 29 Oct 2026 13:53:39 +0000</pubDate>
-      <guid isPermaLink="false">eeb72c0e-3942-4af3-a759-4ed8aa34ac38</guid>
-      <link>https://www.lesswrong.com/posts/mBDkupZa3NagfLW86/ai-192-anthropic-is-going-public</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/31a7ca77a0aa_ai_192_anthropic_is_going_public_by_zvi.mp3" type="audio/mpeg" length="2370261" />
       <itunes:duration>00:04:10</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
