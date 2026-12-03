@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 02 Dec 2026 05:35:46 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 03:05:47 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,49 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-03</title>
+      <description>Daily News Briefing - 2026-12-03
+
+Topics covered:
+- Senator Bernie Sanders took to the Senate floor on Wednesday to declare AI a national emergency, TechCrunch reports
+- Jensen Huang's closed-door session went badly, by TechCrunch's account
+- On AI-enabled attacks, Perplexity has published a postmortem of a week-long autonomous campaign in early November, TechCrunch reports
+- In space, the Pentagon confirmed that China tested a space-based weapon
+- In Europe, Secretary of State Marco Rubio warned that the war in Ukraine risks "metastasising" into other countries
+- Briefly, Google's former chief scientist Jeff Dean says his startup Discovery Loop raised a one point two billion dollar seed round</description>
+      <pubDate>Thu, 03 Dec 2026 03:04:52 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-03</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/560261229ecb_daily_news_briefing_-_2026-12-03.mp3" type="audio/mpeg" length="3231572" />
+      <itunes:duration>00:05:46</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-03.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>“On Dario’s Second Pacing the Frontier Essay” by Zvi</title>
+      <description>Audio version of “On Dario’s Second Pacing the Frontier Essay” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Wed, 02 Dec 2026 20:22:43 +0000</pubDate>
+      <guid isPermaLink="false">45e2a94e-07f5-4baf-8b78-137d05fad1ac</guid>
+      <link>https://www.lesswrong.com/posts/bvqZHuGPcPM9cqRAs/on-dario-s-second-pacing-the-frontier-essay</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/44f9217cb413_on_darios_second_pacing_the_frontier_essay_by_z.mp3" type="audio/mpeg" length="2461196" />
+      <itunes:duration>00:04:25</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Analysis of limiting pre-training perplexity as a pacing proposal</title>
+      <description>Audio version of Analysis of limiting pre-training perplexity as a pacing proposal by Thomas Larsen from AI Futures Project</description>
+      <pubDate>Wed, 02 Dec 2026 17:02:18 +0000</pubDate>
+      <guid>https://blog.aifutures.org/p/analysis-of-limiting-pre-training</guid>
+      <link>https://blog.aifutures.org/p/analysis-of-limiting-pre-training</link>
+      <itunes:author>Thomas Larsen</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ea8698b22de6_analysis_of_limiting_pre-training_perplexity_as_a.mp3" type="audio/mpeg" length="2286164" />
+      <itunes:duration>00:04:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-02</title>
       <description>Daily News Briefing - 2026-12-02
@@ -1309,18 +1352,6 @@ Topics covered:
       <itunes:author>Jack Clark</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/bc31bff0ac2f_import_ai_479_spacewar_low-latency_tasks_versus.mp3" type="audio/mpeg" length="2634885" />
       <itunes:duration>00:04:43</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Plan R: AI Safety by ASICs</title>
-      <description>Audio version of Plan R: AI Safety by ASICs by Roko from www.lesswrong.com</description>
-      <pubDate>Mon, 02 Nov 2026 09:50:10 +0000</pubDate>
-      <guid isPermaLink="false">injected-8fae36eb141a9cca</guid>
-      <link>https://www.lesswrong.com/posts/n8u3BfqFoGh4jnzpo/plan-r-ai-safety-by-asics</link>
-      <itunes:author>Roko</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c34e252e2ada_plan_r_ai_safety_by_asics.mp3" type="audio/mpeg" length="6100077" />
-      <itunes:duration>00:10:52</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
