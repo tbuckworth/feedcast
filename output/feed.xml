@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Thu, 03 Dec 2026 03:05:47 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 03:07:57 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -62,6 +62,30 @@ Topics covered:
       <itunes:author>Thomas Larsen</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/ea8698b22de6_analysis_of_limiting_pre-training_perplexity_as_a.mp3" type="audio/mpeg" length="2286164" />
       <itunes:duration>00:04:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Rep. Trahan: Voters want rules for AI. Democrats are ready to write them</title>
+      <description>Audio version of Rep. Trahan: Voters want rules for AI. Democrats are ready to write them from Transformer</description>
+      <pubDate>Wed, 02 Dec 2026 16:03:31 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/rep-lori-trahan-voters-ai-rules-democrats-democratic-party-frontier</guid>
+      <link>https://www.transformernews.ai/p/rep-lori-trahan-voters-ai-rules-democrats-democratic-party-frontier</link>
+      <itunes:author>Transformer</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/17e3eab2ec3e_rep_trahan_voters_want_rules_for_ai_democrats_a.mp3" type="audio/mpeg" length="4594196" />
+      <itunes:duration>00:08:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>The One Comment All The Real Effective Altruists Had About “The Altruists”</title>
+      <description>Audio version of The One Comment All The Real Effective Altruists Had About “The Altruists” from Scott Alexander</description>
+      <pubDate>Wed, 02 Dec 2026 06:57:11 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/the-one-comment-all-the-real-effective</guid>
+      <link>https://www.astralcodexten.com/p/the-one-comment-all-the-real-effective</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/aa6761ca2d68_the_one_comment_all_the_real_effective_altruists_h.mp3" type="audio/mpeg" length="3443348" />
+      <itunes:duration>00:06:08</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
