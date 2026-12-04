@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Fri, 04 Dec 2026 04:48:38 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 04:51:01 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -40,6 +40,18 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-04.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Real Americans On AI</title>
+      <description>Audio version of Real Americans On AI from Scott Alexander</description>
+      <pubDate>Thu, 03 Dec 2026 20:10:01 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/real-americans-on-ai</guid>
+      <link>https://www.astralcodexten.com/p/real-americans-on-ai</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c9d202aa834f_real_americans_on_ai.mp3" type="audio/mpeg" length="4325012" />
+      <itunes:duration>00:07:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Daily News Briefing - 2026-12-03</title>
@@ -93,6 +105,18 @@ Topics covered:
       <itunes:author>Transformer</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/17e3eab2ec3e_rep_trahan_voters_want_rules_for_ai_democrats_a.mp3" type="audio/mpeg" length="4594196" />
       <itunes:duration>00:08:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Rep. Moran: Republicans can help America win the AI race safely</title>
+      <description>Audio version of Rep. Moran: Republicans can help America win the AI race safely from Transformer</description>
+      <pubDate>Wed, 02 Dec 2026 16:01:53 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/rep-nathaniel-moran-republicans-america-ai-kill-switch-china</guid>
+      <link>https://www.transformernews.ai/p/rep-nathaniel-moran-republicans-america-ai-kill-switch-china</link>
+      <itunes:author>Transformer</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4f8ca3e13070_rep_moran_republicans_can_help_america_win_the_a.mp3" type="audio/mpeg" length="3971756" />
+      <itunes:duration>00:07:03</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
