@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 05 Dec 2026 05:33:43 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 05:36:28 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -42,6 +42,18 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-05.txt" type="text/plain" />
     </item>
     <item>
+      <title>Among The Giants</title>
+      <description>Audio version of Among The Giants from Scott Alexander</description>
+      <pubDate>Fri, 04 Dec 2026 19:48:48 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/among-the-giants</guid>
+      <link>https://www.astralcodexten.com/p/among-the-giants</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9d9463170207_among_the_giants.mp3" type="audio/mpeg" length="2159612" />
+      <itunes:duration>00:03:54</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Notes on Dwarkesh’s Pacing Proposal</title>
       <description>Audio version of Notes on Dwarkesh’s Pacing Proposal from Anton Leicht</description>
       <pubDate>Fri, 04 Dec 2026 18:14:01 +0000</pubDate>
@@ -50,6 +62,18 @@ Topics covered:
       <itunes:author>Anton Leicht</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/97ee0cda96af_notes_on_dwarkeshs_pacing_proposal.mp3" type="audio/mpeg" length="2087372" />
       <itunes:duration>00:03:42</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>The strongest AI bills yet</title>
+      <description>Audio version of The strongest AI bills yet by Shakeel Hashim from Transformer</description>
+      <pubDate>Fri, 04 Dec 2026 15:02:14 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress</guid>
+      <link>https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress</link>
+      <itunes:author>Shakeel Hashim</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/6a82dd52a527_the_strongest_ai_bills_yet.mp3" type="audio/mpeg" length="16889036" />
+      <itunes:duration>00:29:30</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
