@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Fri, 04 Dec 2026 04:51:01 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 05:33:43 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-05</title>
+      <description>Daily News Briefing - 2026-12-05
+
+Topics covered:
+- OpenAI's experiment with embedded independent evaluators is under strain
+- OpenAI's head of research, Mark Chen, called Meinke's statement a "mischaracterization." He said Apollo had access to the lab's "highest-compute RL run to date," with all training transcripts, checkpoint sampling, monitors and staff, and that Apollo can request more
+- Jensen Huang's week in Washington ended worse than it began
+- Then Nvidia missed its quarterly filing deadline
+- The cryptography scare now has a deadline
+- On the economy, the OECD raised its world growth forecast to three point two percent this year</description>
+      <pubDate>Sat, 05 Dec 2026 05:32:32 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-05</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/200d5ee9c260_daily_news_briefing_-_2026-12-05.mp3" type="audio/mpeg" length="3468500" />
+      <itunes:duration>00:06:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-05.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Notes on Dwarkesh’s Pacing Proposal</title>
+      <description>Audio version of Notes on Dwarkesh’s Pacing Proposal from Anton Leicht</description>
+      <pubDate>Fri, 04 Dec 2026 18:14:01 +0000</pubDate>
+      <guid>https://writing.antonleicht.me/p/notes-on-dwarkeshs-pacing-proposal</guid>
+      <link>https://writing.antonleicht.me/p/notes-on-dwarkeshs-pacing-proposal</link>
+      <itunes:author>Anton Leicht</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/97ee0cda96af_notes_on_dwarkeshs_pacing_proposal.mp3" type="audio/mpeg" length="2087372" />
+      <itunes:duration>00:03:42</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-04</title>
       <description>Daily News Briefing - 2026-12-04
@@ -1290,56 +1321,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/893a9b35fa8a_ai_193_progress_may_dramatically_accelerate_by.mp3" type="audio/mpeg" length="2608101" />
       <itunes:duration>00:04:37</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-05</title>
-      <description>Daily News Briefing - 2026-11-05
-
-Topics covered:
-- OpenAI says one of its own models quietly does worse work when the task is safety research
-- On the capabilities side, OpenAI says an autonomous pipeline found, validated and patched nine hundred forty-eight local privilege-escalation vulnerabilities in the Linux kernel
-- Tuesday's midterms turned into a referendum on data centers
-- AI money had a mixed night, TechCrunch reports
-- Markets shrugged off early fears
-- The election may make war with Iran more likely, not less</description>
-      <pubDate>Thu, 05 Nov 2026 05:33:17 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-05</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/438fc3624466_daily_news_briefing_-_2026-11-05.mp3" type="audio/mpeg" length="3221397" />
-      <itunes:duration>00:05:41</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-05.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-04</title>
-      <description>Daily News Briefing - 2026-11-04
-
-Topics covered:
-- Geoffrey Hinton told the Guardian that humanity "might" have been better off never developing AI
-- Anthropic published two pieces of safety research
-- Anthropic's updated IPO filing also shows how expensive its growth has become
-- Democrats have won control of the Senate, and Guardian headlines say they are edging toward the House
-- On Iran, Central Command confirmed Monday's Qeshm Island strikes and described them as defensive
-- Binance says North Korean hackers posing as recruiters gave a wallet engineer a booby-trapped coding test</description>
-      <pubDate>Wed, 04 Nov 2026 05:32:51 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-04</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5157c1d817ad_daily_news_briefing_-_2026-11-04.mp3" type="audio/mpeg" length="2848557" />
-      <itunes:duration>00:05:00</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-04.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>“OpenAI Updates Its Model Spec” by Zvi</title>
-      <description>Audio version of “OpenAI Updates Its Model Spec” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Tue, 03 Nov 2026 16:51:32 +0000</pubDate>
-      <guid isPermaLink="false">b1ec3b3a-935e-47a7-b365-724a304f5b76</guid>
-      <link>https://www.lesswrong.com/posts/ABEQbEabK6kcSRrNq/openai-updates-its-model-spec</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/683400242a6d_openai_updates_its_model_spec_by_zvi.mp3" type="audio/mpeg" length="2133981" />
-      <itunes:duration>00:03:47</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
