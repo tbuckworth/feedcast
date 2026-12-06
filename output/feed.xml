@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 05 Dec 2026 05:36:28 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 05:32:49 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,25 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-06</title>
+      <description>Daily News Briefing - 2026-12-06
+
+Topics covered:
+- The labs have finally explained the cryptography scare
+- The head of MI6, Blaise Metreweli, used a speech in Doha to warn of the "potentially catastrophic risks" of AI
+- Jensen Huang's closed-door House transcript is now public, and it is unflattering
+- China's space weapon test now has a clearer outline
+- In the Gulf, American officials are investigating whether Friday's downed F-16 was a friendly fire incident, and its pilot was rescued by a drone boat
+- Briefly, the CIA director, John Ratcliffe, says Putin is unlikely to consider peace before spring</description>
+      <pubDate>Sun, 06 Dec 2026 05:32:18 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-06</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/7ed69ef5319b_daily_news_briefing_-_2026-12-06.mp3" type="audio/mpeg" length="3238556" />
+      <itunes:duration>00:05:42</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-06.txt" type="text/plain" />
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-05</title>
       <description>Daily News Briefing - 2026-12-05
