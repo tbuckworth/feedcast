@@ -174,11 +174,9 @@ _STATUS_QUERY = f"api repos/owner/feedcast/pages/deployments/{_SHA} --jq .status
 
 
 def _check_deploying_again(tmp_path, page_url: str, status: str | None):
-    """Run the step that follows a failed deploy, as if the deploy had
-    reported this page URL and Pages then gave the deployment this status.
-    Returns the run, the pauses it took and its gh calls. A stand-in sleep
-    records the pauses, because the real pause is too long for a test; a
-    stand-in gh answers for the Pages API, which a test cannot reach."""
+    """Run the step that follows a failed deploy with this page URL, and a stand-in gh (for the
+    Pages API) that reports this status. Returns the run, the pauses and gh calls its stand-ins
+    recorded, and the configured pause."""
     check = _step(yaml.safe_load(PUBLISH.read_text())["jobs"]["publish"],
                   "Check that deploying again can work")
     # deploy-pages sets page_url once it has created a deployment.

@@ -29,7 +29,8 @@ server-side failure (`finalErrorStatus` in the action's
 `src/internal/deployment.js`). The first status read, five seconds after the
 deployment was created, already returned it. The artifact was not unusual:
 549.9 MB, against 546.7 MB for the 5 Dec narrated publish that succeeded, and
-under the 1 GB above which the action warns that a deployment might fail. Why Pages failed the deployment is not known.
+under the 1 GB above which the action warns that a deployment might fail.
+Why Pages failed the deployment is not known.
 
 The job then failed at "Check that deploying again can work". That step tried
 the deploy again only when the first try had created no deployment, because

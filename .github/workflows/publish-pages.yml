@@ -63,13 +63,10 @@ jobs:
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
 
-      # A deploy is tried again if it failed before it created a deployment
-      # (the action sets page_url once the deployment exists), or if Pages
-      # then reported the deployment failed (deployment_failed). The second
-      # deployment takes the first one's name, the run's commit. Under the name
-      # of a failed one it goes live (docs/publish-incident-2026-12-06.md);
-      # under the name of one that timed out or was cancelled it never starts
-      # (docs/publish-incident-2026-11-10.md). Any other status fails the job.
+      # Deploy again if the first try created no deployment (page_url is set once
+      # one exists), or Pages failed it: a deployment under a failed one's name goes
+      # live (docs/publish-incident-2026-12-06.md), but under a timed-out or
+      # cancelled one's name it never starts (docs/publish-incident-2026-11-10.md).
       - name: Check that deploying again can work
         if: steps.deployment.outcome == 'failure'
         env:
