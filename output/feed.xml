@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sun, 06 Dec 2026 05:32:49 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 05:35:06 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -40,6 +40,18 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-06.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>How Could AI Kill All Humans?</title>
+      <description>Audio version of How Could AI Kill All Humans? from Scott Alexander</description>
+      <pubDate>Sat, 05 Dec 2026 20:26:18 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/how-could-ai-kill-all-humans</guid>
+      <link>https://www.astralcodexten.com/p/how-could-ai-kill-all-humans</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9fdbd749058f_how_could_ai_kill_all_humans.mp3" type="audio/mpeg" length="5332052" />
+      <itunes:duration>00:09:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Daily News Briefing - 2026-12-05</title>
