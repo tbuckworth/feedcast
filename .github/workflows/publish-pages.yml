@@ -63,21 +63,30 @@ jobs:
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
 
-      # Only a deploy that failed before it created a deployment is tried
-      # again. The action sets page_url once the deployment exists, and a
-      # second deployment under the name of one that then timed out or was
-      # cancelled never starts (docs/publish-incident-2026-11-10.md).
+      # A deploy is tried again if it failed before it created a deployment
+      # (the action sets page_url once the deployment exists), or if Pages
+      # then reported the deployment failed (deployment_failed). The second
+      # deployment takes the first one's name, the run's commit. Under the name
+      # of a failed one it goes live (docs/publish-incident-2026-12-06.md);
+      # under the name of one that timed out or was cancelled it never starts
+      # (docs/publish-incident-2026-11-10.md). Any other status fails the job.
       - name: Check that deploying again can work
         if: steps.deployment.outcome == 'failure'
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           PAUSE_SECONDS: 30
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ -n "$PAGE_URL" ]]; then
-            echo "::error::The Pages deployment was created and then failed (see the Deploy to GitHub Pages step); deploying again from this run cannot work"
-            exit 1
+            status="$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${GITHUB_SHA}" --jq .status)"
+            if [[ "$status" != deployment_failed ]]; then
+              echo "::error::The Pages deployment ended with status '${status}' (see the Deploy to GitHub Pages step); deploying again from this run cannot work"
+              exit 1
+            fi
+            echo "::warning::Pages reported the deployment ${status}; deploying again under its name in ${PAUSE_SECONDS}s"
+          else
+            echo "::warning::Deploy to GitHub Pages failed before it created a deployment; deploying again in ${PAUSE_SECONDS}s"
           fi
-          echo "::warning::Deploy to GitHub Pages failed before it created a deployment; deploying again in ${PAUSE_SECONDS}s"
           sleep "$PAUSE_SECONDS"
 
       - name: Deploy to GitHub Pages again
