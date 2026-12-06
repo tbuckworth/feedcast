@@ -63,21 +63,27 @@ jobs:
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
 
-      # Only a deploy that failed before it created a deployment is tried
-      # again. The action sets page_url once the deployment exists, and a
-      # second deployment under the name of one that then timed out or was
-      # cancelled never starts (docs/publish-incident-2026-11-10.md).
+      # Deploy again if the first try created no deployment (page_url is set once
+      # one exists), or Pages failed it: a deployment under a failed one's name goes
+      # live (docs/publish-incident-2026-12-06.md), but under a timed-out or
+      # cancelled one's name it never starts (docs/publish-incident-2026-11-10.md).
       - name: Check that deploying again can work
         if: steps.deployment.outcome == 'failure'
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           PAUSE_SECONDS: 30
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ -n "$PAGE_URL" ]]; then
-            echo "::error::The Pages deployment was created and then failed (see the Deploy to GitHub Pages step); deploying again from this run cannot work"
-            exit 1
+            status="$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${GITHUB_SHA}" --jq .status)"
+            if [[ "$status" != deployment_failed ]]; then
+              echo "::error::The Pages deployment ended with status '${status}' (see the Deploy to GitHub Pages step); deploying again from this run cannot work"
+              exit 1
+            fi
+            echo "::warning::Pages reported the deployment ${status}; deploying again under its name in ${PAUSE_SECONDS}s"
+          else
+            echo "::warning::Deploy to GitHub Pages failed before it created a deployment; deploying again in ${PAUSE_SECONDS}s"
           fi
-          echo "::warning::Deploy to GitHub Pages failed before it created a deployment; deploying again in ${PAUSE_SECONDS}s"
           sleep "$PAUSE_SECONDS"
 
       - name: Deploy to GitHub Pages again

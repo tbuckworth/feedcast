@@ -169,44 +169,74 @@ def test_a_failed_deploy_is_tried_again_by_the_same_job():
                                          f" || steps.{again['id']}.outputs.page_url }}}}")
 
 
-def _check_deploying_again(tmp_path, page_url: str):
-    """Run the step that follows a failed deploy, as if the deploy had
-    reported this page URL. Returns the run and the pauses it took, read from
-    a stand-in sleep, because the real pause is too long for a test."""
+_SHA = "1497560e513c75339eef0ecb900fe8fb4e8492f5"
+_STATUS_QUERY = f"api repos/owner/feedcast/pages/deployments/{_SHA} --jq .status"
+
+
+def _check_deploying_again(tmp_path, page_url: str, status: str | None):
+    """Run the step that follows a failed deploy with this page URL, and a stand-in gh (for the
+    Pages API) that reports this status. Returns the run, the pauses and gh calls its stand-ins
+    recorded, and the configured pause."""
     check = _step(yaml.safe_load(PUBLISH.read_text())["jobs"]["publish"],
                   "Check that deploying again can work")
     # deploy-pages sets page_url once it has created a deployment.
     assert check["env"]["PAGE_URL"] == "${{ steps.deployment.outputs.page_url }}"
+    assert check["env"]["GH_TOKEN"] == "${{ github.token }}"
     pause = check["env"]["PAUSE_SECONDS"]
     assert pause > 0
-    bin_dir, log = tmp_path / "bin", tmp_path / "sleep.log"
+    bin_dir, sleep_log, gh_log = tmp_path / "bin", tmp_path / "sleep.log", tmp_path / "gh.log"
     bin_dir.mkdir()
-    sleep = bin_dir / "sleep"
-    sleep.write_text(f"#!/usr/bin/env bash\nprintf '%s\\n' \"$*\" >> '{log}'\n")
-    sleep.chmod(0o755)
+    for name, script in (("sleep", f"printf '%s\\n' \"$*\" >> '{sleep_log}'\n"),
+                         ("gh", f"printf '%s\\n' \"$*\" >> '{gh_log}'\necho '{status}'\n")):
+        (bin_dir / name).write_text(f"#!/usr/bin/env bash\n{script}")
+        (bin_dir / name).chmod(0o755)
+    # The runner sets GITHUB_REPOSITORY and GITHUB_SHA for every step.
     env = {**os.environ, "PAGE_URL": page_url, "PAUSE_SECONDS": str(pause),
+           "GITHUB_REPOSITORY": "owner/feedcast", "GITHUB_SHA": _SHA,
            "PATH": f"{bin_dir}:{os.environ['PATH']}"}
     # GitHub runs a `run:` with no `shell:` as `bash -e`.
     run = subprocess.run(["bash", "-e", "-c", check["run"]], cwd=tmp_path, env=env,
                          capture_output=True, text=True, timeout=60)
-    return run, (log.read_text().split() if log.exists() else []), str(pause)
+    def lines(log):
+        return log.read_text().splitlines() if log.exists() else []
+    return run, lines(sleep_log), lines(gh_log), str(pause)
 
 
 def test_a_deploy_that_created_no_deployment_is_tried_again_after_a_pause(tmp_path):
-    run, pauses, pause = _check_deploying_again(tmp_path, "")
+    run, pauses, gh_calls, pause = _check_deploying_again(tmp_path, "", None)
     assert run.returncode == 0, run.stdout + run.stderr
     assert pauses == [pause]
+    assert gh_calls == []  # There is no deployment to ask about.
     # A run that needed its second try says so, though it ends green.
     assert "::warning::" in run.stdout and f"{pause}s" in run.stdout
 
 
-def test_a_deployment_that_was_created_and_then_failed_is_not_tried_again(tmp_path):
-    """A second deployment would take the failed one's name and never start
-    (docs/publish-incident-2026-11-10.md), so the job fails at once."""
-    run, pauses, _ = _check_deploying_again(tmp_path, "https://example.org/pod/")
+def test_a_deployment_that_pages_reported_failed_is_tried_again_after_a_pause(tmp_path):
+    """On 2026-12-06 Pages failed a deployment five seconds after it was
+    created, and re-running the publish three minutes later, under the same
+    name, went live (docs/publish-incident-2026-12-06.md)."""
+    run, pauses, gh_calls, pause = _check_deploying_again(
+        tmp_path, "https://example.org/pod/", "deployment_failed")
+    assert run.returncode == 0, run.stdout + run.stderr
+    # deploy-pages names the deployment after the run's commit.
+    assert gh_calls == [_STATUS_QUERY]
+    assert pauses == [pause]
+    assert "::warning::" in run.stdout and "deployment_failed" in run.stdout
+    assert f"{pause}s" in run.stdout
+
+
+@pytest.mark.parametrize("status", ["deployment_cancelled", "syncing_files",
+                                    "deployment_content_failed", "deployment_lost"])
+def test_a_deployment_that_stalled_or_cannot_succeed_is_not_tried_again(tmp_path, status):
+    """A second deployment under the name of one that timed out or was
+    cancelled never starts (docs/publish-incident-2026-11-10.md), and bad
+    content fails again, so the job fails at once and names the status."""
+    run, pauses, gh_calls, _ = _check_deploying_again(tmp_path, "https://example.org/pod/", status)
     assert run.returncode != 0
+    assert gh_calls == [_STATUS_QUERY]
     assert pauses == []
     assert "::error::" in run.stdout and "Deploy to GitHub Pages" in run.stdout
+    assert f"'{status}'" in run.stdout
 
 
 def test_llm_smoke_test_cannot_enter_the_publishing_jobs_or_send_mail():
