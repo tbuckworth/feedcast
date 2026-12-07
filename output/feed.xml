@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sun, 06 Dec 2026 05:35:06 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 05:33:10 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,25 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-07</title>
+      <description>Daily News Briefing - 2026-12-07
+
+Topics covered:
+- Apollo Research is laying out the science it says it needs to do its job as an embedded evaluator
+- One finding cuts against a common assumption
+- Washington's top law enforcement officer has now publicly sided with Nvidia
+- In Israel, Gadi Eisenkot told President Isaac Herzog he has formed a coalition to replace Benjamin Netanyahu
+- Across the Gulf, US Central Command now says Friday's downed F-16 near Hormuz was the victim of "incorrect targeting" by another American aircraft
+- Finally, the creative backlash against AI training is spreading</description>
+      <pubDate>Mon, 07 Dec 2026 05:32:41 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-07</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f6bb52d10670_daily_news_briefing_-_2026-12-07.mp3" type="audio/mpeg" length="2839292" />
+      <itunes:duration>00:05:02</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-07.txt" type="text/plain" />
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-06</title>
       <description>Daily News Briefing - 2026-12-06
@@ -1345,49 +1364,6 @@ Topics covered:
       <itunes:author>Veronica Irwin</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/a0054a3d13e2_will_democrats_splinter_on_ai.mp3" type="audio/mpeg" length="18238124" />
       <itunes:duration>00:31:48</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-06</title>
-      <description>Daily News Briefing - 2026-11-06
-
-Topics covered:
-- The outside evaluator METR now says AI is already speeding up AI research at Anthropic
-- Washington's new politics are already hitting the industry
-- Investors took it badly
-- OpenAI also launched GPT-6 Cyber, a model for finding and fixing exploitable vulnerabilities
-- Infrastructure attacks are widening
-- On Iran, BBC Verify analysis of satellite images suggests major excavation near the Karaj and Shahroud missile bases, along with repairs at a dozen other sites</description>
-      <pubDate>Fri, 06 Nov 2026 08:58:44 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-06</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/209454b9c428_daily_news_briefing_-_2026-11-06.mp3" type="audio/mpeg" length="3087741" />
-      <itunes:duration>00:05:25</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-06.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>“AI #193: Progress May Dramatically Accelerate” by Zvi</title>
-      <description>Audio version of “AI #193: Progress May Dramatically Accelerate” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Thu, 05 Nov 2026 18:42:12 +0000</pubDate>
-      <guid isPermaLink="false">f710ab88-b2cc-498c-b494-03b65b7d2c3f</guid>
-      <link>https://www.lesswrong.com/posts/NrQGzNcicMThuGEEM/ai-193-progress-may-dramatically-accelerate</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/893a9b35fa8a_ai_193_progress_may_dramatically_accelerate_by.mp3" type="audio/mpeg" length="2608101" />
-      <itunes:duration>00:04:37</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Towards understanding score-seeking in LLMs</title>
-      <description>Audio version of Towards understanding score-seeking in LLMs by Alex Mallen from LessWrong Curated</description>
-      <pubDate>Mon, 02 Nov 2026 19:51:55 +0000</pubDate>
-      <guid isPermaLink="false">CDMozTX7ShiqbFLrf</guid>
-      <link>https://www.lesswrong.com/posts/CDMozTX7ShiqbFLrf/towards-understanding-score-seeking-in-llms-1</link>
-      <itunes:author>Alex Mallen</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/41ae976a2c78_towards_understanding_score-seeking_in_llms.mp3" type="audio/mpeg" length="13180941" />
-      <itunes:duration>00:23:05</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
