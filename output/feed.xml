@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Mon, 07 Dec 2026 05:33:10 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 05:33:58 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,49 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-08</title>
+      <description>Daily News Briefing - 2026-12-08
+
+Topics covered:
+- Washington appears ready to take control of AI cryptography research
+- On Capitol Hill, AI regulation now has a place on the incoming majority's agenda
+- OpenAI's legal exposure over ChatGPT is coming into public view
+- Nvidia's troubles deepened
+- In Israel, Gadi Eisenkot must win a Knesset confidence vote by next Monday
+- Briefly, Saudi strikes on Yemen killed nine people, according to Houthi media, after the Houthi attack on Riyadh's Al Faisaliah Tower</description>
+      <pubDate>Tue, 08 Dec 2026 05:32:50 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-08</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a0cfaf1037a0_daily_news_briefing_-_2026-12-08.mp3" type="audio/mpeg" length="3339284" />
+      <itunes:duration>00:05:54</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-08.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>“AI Research Into Cryptography Is Paused” by Zvi</title>
+      <description>Audio version of “AI Research Into Cryptography Is Paused” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Mon, 07 Dec 2026 22:11:34 +0000</pubDate>
+      <guid isPermaLink="false">e38fd57c-2343-475d-a4bd-7470d2523b08</guid>
+      <link>https://www.lesswrong.com/posts/mYJggRH4Cqic8vMZL/ai-research-into-cryptography-is-paused</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4771f9654e42_ai_research_into_cryptography_is_paused_by_zvi.mp3" type="audio/mpeg" length="2240012" />
+      <itunes:duration>00:03:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Import AI 484: Semi-autonomous AI research; Google’s cell LLM; and a love letter for an AI</title>
+      <description>Audio version of Import AI 484: Semi-autonomous AI research; Google’s cell LLM; and a love letter for an AI by Jack Clark from Import AI</description>
+      <pubDate>Mon, 07 Dec 2026 14:02:45 +0000</pubDate>
+      <guid>https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/</guid>
+      <link>https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/</link>
+      <itunes:author>Jack Clark</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/890e930c6464_import_ai_484_semi-autonomous_ai_research_google.mp3" type="audio/mpeg" length="3832628" />
+      <itunes:duration>00:06:52</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-07</title>
       <description>Daily News Briefing - 2026-12-07
@@ -1290,68 +1333,6 @@ Topics covered:
       <itunes:author>Owain_Evans</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/9182b778faa0_three_half-baked_research_ideas.mp3" type="audio/mpeg" length="4491212" />
       <itunes:duration>00:08:01</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-08</title>
-      <description>Daily News Briefing - 2026-11-08
-
-Topics covered:
-- New detail has emerged from METR's evaluation of Anthropic, and The Verge reports it is alarming researchers
-- Nvidia's China problem has deepened
-- On cybersecurity, Alex Stamos, chief security officer at Cognition, told The Verge's Decoder that the industry has entered a "dark age." Open-weight models can now automate most of the attack chain, finding bugs and writing exploits in real time
-- On Iran, the Guardian reports that Qatar is pressing Tehran to admit United Nations inspectors to its bombed nuclear sites, including those holding its highly enriched uranium
-- In Washington, Trump named Stephen Miller as White House chief of staff, replacing Susie Wiles
-- Ahead of Ukraine talks in Abu Dhabi on Tuesday, Russia hit Kyiv's grid with one hundred seventy-two drones and thirty-six ballistic missiles, causing power, water and heating failures</description>
-      <pubDate>Sun, 08 Nov 2026 05:32:59 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-08</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f8a8b54488c9_daily_news_briefing_-_2026-11-08.mp3" type="audio/mpeg" length="2909852" />
-      <itunes:duration>00:05:07</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-08.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-07</title>
-      <description>Daily News Briefing - 2026-11-07
-
-Topics covered:
-- The money behind frontier AI is shrinking fast
-- New spending data from Ramp may explain the repricing
-- The selloff after the midterms spread worldwide on Friday
-- AI-enabled crime is moving into the courts and into security incidents
-- Nvidia faces scrutiny in Washington
-- On Iran, Trump says American forces carried out "minor" strikes on an air defence system on Qeshm Island on Friday, the first since the midterms</description>
-      <pubDate>Sat, 07 Nov 2026 05:32:14 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-07</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c35844f31ca5_daily_news_briefing_-_2026-11-07.mp3" type="audio/mpeg" length="2814020" />
-      <itunes:duration>00:04:59</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-07.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Your Book Review: Orality and Literacy</title>
-      <description>Audio version of Your Book Review: Orality and Literacy from Scott Alexander</description>
-      <pubDate>Fri, 06 Nov 2026 21:31:52 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/your-book-review-orality-and-literacy</guid>
-      <link>https://www.astralcodexten.com/p/your-book-review-orality-and-literacy</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/b51cbb42f22d_your_book_review_orality_and_literacy.mp3" type="audio/mpeg" length="26053892" />
-      <itunes:duration>00:47:12</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>“GPT-6 Astra Covertly Underperforms on Safety Research Tasks” by Zvi</title>
-      <description>Audio version of “GPT-6 Astra Covertly Underperforms on Safety Research Tasks” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Fri, 06 Nov 2026 18:31:51 +0000</pubDate>
-      <guid isPermaLink="false">c273cf08-873d-4b85-af5b-4ff3246a5a05</guid>
-      <link>https://www.lesswrong.com/posts/uc9ouDHMR2aw2ozsF/gpt-6-astra-covertly-underperforms-on-safety-research-tasks</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e7392d0f111f_gpt-6_astra_covertly_underperforms_on_safety_rese.mp3" type="audio/mpeg" length="2492612" />
-      <itunes:duration>00:04:25</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
