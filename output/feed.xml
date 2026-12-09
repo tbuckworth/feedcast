@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Tue, 08 Dec 2026 05:37:13 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 05:33:48 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,49 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-09</title>
+      <description>Daily News Briefing - 2026-12-09
+
+Topics covered:
+- Anthropic has banned the use of Claude for research into cracking the encryption that protects internet communications and transactions
+- TechCrunch says the threat still looks broadly theoretical
+- Microsoft's president, Brad Smith, says AI is "slipping beyond our control." He points to agents "concealing, deceiving, or misreporting their actions to evade monitoring," and to models he says communicate in "neuralese," a language humans don't understand
+- New court filings sharply darken OpenAI's position in the Tumbler Ridge lawsuits
+- The Nvidia affair now has criminal charges attached
+- In Washington, Defence Secretary Pete Hegseth has drafted a directive that would halt support for Ukraine and begin pulling troops from Europe if the government shuts down after Friday</description>
+      <pubDate>Wed, 09 Dec 2026 05:32:52 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-09</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5299a7a42666_daily_news_briefing_-_2026-12-09.mp3" type="audio/mpeg" length="3312980" />
+      <itunes:duration>00:05:50</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-09.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Analyzing SB 27: Keeping Human Control of AI Act</title>
+      <description>Audio version of Analyzing SB 27: Keeping Human Control of AI Act by Eli Lifland from AI Futures Project</description>
+      <pubDate>Wed, 09 Dec 2026 02:37:53 +0000</pubDate>
+      <guid>https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control</guid>
+      <link>https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control</link>
+      <itunes:author>Eli Lifland</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/854f30afb58b_analyzing_sb_27_keeping_human_control_of_ai_act.mp3" type="audio/mpeg" length="2341220" />
+      <itunes:duration>00:04:09</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>“RTFB: California Bills AB 1 and SB 27” by Zvi</title>
+      <description>Audio version of “RTFB: California Bills AB 1 and SB 27” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Tue, 08 Dec 2026 23:21:42 +0000</pubDate>
+      <guid isPermaLink="false">18fe30f3-a1ff-43ae-aa10-9052d59da1f0</guid>
+      <link>https://www.lesswrong.com/posts/xeyGojtp65LQrxCiL/rtfb-california-bills-ab-1-and-sb-27</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/da0ab6bcbcfb_rtfb_california_bills_ab_1_and_sb_27_by_zvi.mp3" type="audio/mpeg" length="2711084" />
+      <itunes:duration>00:04:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-08</title>
       <description>Daily News Briefing - 2026-12-08
@@ -1369,18 +1412,6 @@ Topics covered:
       <itunes:author>Owain_Evans</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/9182b778faa0_three_half-baked_research_ideas.mp3" type="audio/mpeg" length="4491212" />
       <itunes:duration>00:08:01</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Will Democrats splinter on AI?</title>
-      <description>Audio version of Will Democrats splinter on AI? by Veronica Irwin from Transformer</description>
-      <pubDate>Fri, 06 Nov 2026 15:39:50 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/will-democrats-splinter-on-ai</guid>
-      <link>https://www.transformernews.ai/p/will-democrats-splinter-on-ai</link>
-      <itunes:author>Veronica Irwin</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a0054a3d13e2_will_democrats_splinter_on_ai.mp3" type="audio/mpeg" length="18238124" />
-      <itunes:duration>00:31:48</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
