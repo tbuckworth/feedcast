@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Thu, 10 Dec 2026 05:33:49 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:36:22 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -42,6 +42,18 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-10.txt" type="text/plain" />
     </item>
     <item>
+      <title>Three Experiences I Didn’t Learn Anything From</title>
+      <description>Audio version of Three Experiences I Didn’t Learn Anything From from Scott Alexander</description>
+      <pubDate>Wed, 09 Dec 2026 22:01:26 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/three-experiences-i-didnt-learn-anything</guid>
+      <link>https://www.astralcodexten.com/p/three-experiences-i-didnt-learn-anything</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/064ceee2014a_three_experiences_i_didnt_learn_anything_from.mp3" type="audio/mpeg" length="5439980" />
+      <itunes:duration>00:09:46</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>“Exploring Perplexity and How to Pace the Frontier” by Zvi</title>
       <description>Audio version of “Exploring Perplexity and How to Pace the Frontier” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Wed, 09 Dec 2026 16:21:36 +0000</pubDate>
@@ -50,6 +62,18 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/add4fca6752d_exploring_perplexity_and_how_to_pace_the_frontier.mp3" type="audio/mpeg" length="2600372" />
       <itunes:duration>00:04:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Congress is on the verge of enabling AI mass surveillance</title>
+      <description>Audio version of Congress is on the verge of enabling AI mass surveillance by James Ball from Transformer</description>
+      <pubDate>Wed, 09 Dec 2026 15:02:02 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702</guid>
+      <link>https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702</link>
+      <itunes:author>James Ball</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/963e031d1b0e_congress_is_on_the_verge_of_enabling_ai_mass_surve.mp3" type="audio/mpeg" length="5137268" />
+      <itunes:duration>00:09:04</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
