@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 09 Dec 2026 05:35:56 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:33:49 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-10</title>
+      <description>Daily News Briefing - 2026-12-10
+
+Topics covered:
+- AI-enabled attacks have now hit public infrastructure in the United States
+- On cryptography, the BBC reports that Anthropic has extended its cyber safeguards to Claude Fable five point two, Opus five point five and Mythos five point two
+- OpenAI has answered the Tumbler Ridge filings with new ChatGPT interventions for users who appear "fixated on violence." When a user shows persistent violent interest, ChatGPT can now issue warnings, end the conversation and pause the account
+- The push to slow AI is gaining ground in Congress
+- The AI safety researcher David Scott Krueger goes further
+- Nvidia's delayed quarterly filing lists eleven risk factors, up from three</description>
+      <pubDate>Thu, 10 Dec 2026 05:33:06 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-10</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/6669d2a0b1c3_daily_news_briefing_-_2026-12-10.mp3" type="audio/mpeg" length="3548636" />
+      <itunes:duration>00:06:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-10.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>“Exploring Perplexity and How to Pace the Frontier” by Zvi</title>
+      <description>Audio version of “Exploring Perplexity and How to Pace the Frontier” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Wed, 09 Dec 2026 16:21:36 +0000</pubDate>
+      <guid isPermaLink="false">a9ab37fd-d771-40ac-a3db-75410111813d</guid>
+      <link>https://www.lesswrong.com/posts/DmhuPxLFGGuM2fkrZ/exploring-perplexity-and-how-to-pace-the-frontier</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/add4fca6752d_exploring_perplexity_and_how_to_pace_the_frontier.mp3" type="audio/mpeg" length="2600372" />
+      <itunes:duration>00:04:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-09</title>
       <description>Daily News Briefing - 2026-12-09
@@ -1318,37 +1349,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-10</title>
-      <description>Daily News Briefing - 2026-11-10
-
-Topics covered:
-- Anthropic shipped Mythos 5.2 and Fable 5.2 on Monday, its first release since METR's report that internal models are roughly doubling the company's pace of progress
-- That acceleration has prompted pushback from outside safety researchers
-- Anthropic is pressing ahead with its listing anyway
-- Governments are moving on AI harms
-- France formally blamed Iran's Revolutionary Guards for last month's cyberattacks that pushed freezers in up to seven hundred stores above fifty degrees Celsius
-- In Abu Dhabi, American officials opened talks they say aim at a "final end" to the Ukraine war</description>
-      <pubDate>Tue, 10 Nov 2026 05:32:40 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-10</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/23fa876df20d_daily_news_briefing_-_2026-11-10.mp3" type="audio/mpeg" length="2938508" />
-      <itunes:duration>00:05:12</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-10.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Verified Compute Allocation Disclosures as a Foundational Governance Tool</title>
-      <description>Audio version of Verified Compute Allocation Disclosures as a Foundational Governance Tool by Eli Lifland from AI Futures Project</description>
-      <pubDate>Tue, 10 Nov 2026 02:27:19 +0000</pubDate>
-      <guid>https://blog.aifutures.org/p/verified-compute-allocation-disclosures</guid>
-      <link>https://blog.aifutures.org/p/verified-compute-allocation-disclosures</link>
-      <itunes:author>Eli Lifland</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/15fc170fd4f3_verified_compute_allocation_disclosures_as_a_found.mp3" type="audio/mpeg" length="2350124" />
-      <itunes:duration>00:04:11</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>Jensen Huang should resign</title>
       <description>Audio version of Jensen Huang should resign by Shakeel Hashim from Transformer</description>
       <pubDate>Mon, 09 Nov 2026 18:59:21 +0000</pubDate>
@@ -1373,61 +1373,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“AI R&amp;D Is Accelerating Towards Potential RSI in 2027” by Zvi</title>
-      <description>Audio version of “AI R&amp;D Is Accelerating Towards Potential RSI in 2027” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Mon, 09 Nov 2026 14:52:07 +0000</pubDate>
-      <guid isPermaLink="false">38b99e63-0c21-4f2e-a797-e138c412eafc</guid>
-      <link>https://www.lesswrong.com/posts/je5X4xEuehu3j3HoF/ai-r-and-d-is-accelerating-towards-potential-rsi-in-2027</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ad73b61ce11d_ai_rd_is_accelerating_towards_potential_rsi_in_2.mp3" type="audio/mpeg" length="2355716" />
-      <itunes:duration>00:04:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Import AI 480: Self-sustaining space economies; AI for science progress, and Meta builds perfect hands for a superintelligence</title>
-      <description>Audio version of Import AI 480: Self-sustaining space economies; AI for science progress, and Meta builds perfect hands for a superintelligence by Jack Clark from Import AI</description>
-      <pubDate>Mon, 09 Nov 2026 13:31:34 +0000</pubDate>
-      <guid>https://jack-clark.net/2026/11/09/import-ai-480-self-sustaining-space-economies-ai-for-science-progress-and-meta-builds-perfect-hands-for-a-superintelligence/</guid>
-      <link>https://jack-clark.net/2026/11/09/import-ai-480-self-sustaining-space-economies-ai-for-science-progress-and-meta-builds-perfect-hands-for-a-superintelligence/</link>
-      <itunes:author>Jack Clark</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/d10a5bc86917_import_ai_480_self-sustaining_space_economies_ai.mp3" type="audio/mpeg" length="2473076" />
-      <itunes:duration>00:04:21</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-09</title>
-      <description>Daily News Briefing - 2026-11-09
-
-Topics covered:
-- A researcher with colleagues at METR argues that Anthropic has already crossed the most consequential line in its own safety policy
-- Nvidia's board has opened an independent investigation into its chief executive, Jensen Huang
-- Chastened by the midterms, Trump struck a softer tone on CBS's 60 Minutes
-- The Iran war's spillover keeps widening
-- In Israel, Gadi Eisenkot formally took his mandate, warning of a "point of no return," and invited Likud and Bezalel Smotrich's party to join him, but only under his premiership
-- Poland, meanwhile, has opened a terrorism investigation after a gunman with far-right sympathies killed six people in Kraków's main square</description>
-      <pubDate>Mon, 09 Nov 2026 05:33:31 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-09</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9ef3292c22a7_daily_news_briefing_-_2026-11-09.mp3" type="audio/mpeg" length="2954204" />
-      <itunes:duration>00:05:11</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-09.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Three half-baked research ideas</title>
-      <description>Audio version of Three half-baked research ideas by Owain_Evans from Owain Evans</description>
-      <pubDate>Sun, 08 Nov 2026 20:15:51 +0000</pubDate>
-      <guid isPermaLink="false">vAniKbagqhyzpha6r</guid>
-      <link>https://www.lesswrong.com/posts/vAniKbagqhyzpha6r/three-half-baked-research-ideas</link>
-      <itunes:author>Owain_Evans</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9182b778faa0_three_half-baked_research_ideas.mp3" type="audio/mpeg" length="4491212" />
-      <itunes:duration>00:08:01</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>Scattered thoughts on how doing math feels these days</title>
       <description>Audio version of Scattered thoughts on how doing math feels these days by dynomight from LessWrong Curated</description>
       <pubDate>Tue, 27 Oct 2026 12:51:16 +0000</pubDate>
@@ -1436,18 +1381,6 @@ Topics covered:
       <itunes:author>dynomight</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/47e459503172_scattered_thoughts_on_how_doing_math_feels_these_d.mp3" type="audio/mpeg" length="9381116" />
       <itunes:duration>00:16:58</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Some Memories of Early Anthropic</title>
-      <description>Audio version of Some Memories of Early Anthropic by Ivan Vendrov from LessWrong Curated</description>
-      <pubDate>Mon, 26 Oct 2026 01:48:49 +0000</pubDate>
-      <guid isPermaLink="false">9PiLfo6iQbbDWFHv7</guid>
-      <link>https://www.lesswrong.com/posts/9PiLfo6iQbbDWFHv7/some-memories-of-early-anthropic</link>
-      <itunes:author>Ivan Vendrov</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ce05e08382c4_some_memories_of_early_anthropic.mp3" type="audio/mpeg" length="9319124" />
-      <itunes:duration>00:17:00</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
