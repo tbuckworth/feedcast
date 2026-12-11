@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Thu, 10 Dec 2026 05:36:22 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 05:32:55 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,49 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-11</title>
+      <description>Daily News Briefing - 2026-12-11
+
+Topics covered:
+- AI-assisted hacking has now hit Australia at scale
+- Inside the labs, another departure
+- On capabilities, OpenAI says GPT six point two Astra can autonomously reconstruct molecular structures from raw cryo-electron microscopy data, work that underpins drug discovery and often takes experts weeks
+- Jensen Huang faced the House Intelligence Committee behind closed doors, with a new anti-smuggling model
+- Financing strain around Nvidia rattled markets
+- In Israel, Gadi Eisenkot was sworn in as prime minister after winning the confidence vote fifty-eight to fifty</description>
+      <pubDate>Fri, 11 Dec 2026 05:32:10 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-11</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9d3e8552b117_daily_news_briefing_-_2026-12-11.mp3" type="audio/mpeg" length="3108716" />
+      <itunes:duration>00:05:28</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-11.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>On Dwarkesh’s deployment lag proposal</title>
+      <description>Audio version of On Dwarkesh’s deployment lag proposal by Romeo Dean from AI Futures Project</description>
+      <pubDate>Fri, 11 Dec 2026 00:30:48 +0000</pubDate>
+      <guid>https://blog.aifutures.org/p/on-dwarkeshs-deployment-lag-proposal</guid>
+      <link>https://blog.aifutures.org/p/on-dwarkeshs-deployment-lag-proposal</link>
+      <itunes:author>Romeo Dean</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f6c9a3b3522e_on_dwarkeshs_deployment_lag_proposal.mp3" type="audio/mpeg" length="2725700" />
+      <itunes:duration>00:04:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>“AI #198: Introduction to Cryptography” by Zvi</title>
+      <description>Audio version of “AI #198: Introduction to Cryptography” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Thu, 10 Dec 2026 14:41:39 +0000</pubDate>
+      <guid isPermaLink="false">34464aa5-333f-4a46-a86a-284ac9b828b3</guid>
+      <link>https://www.lesswrong.com/posts/5BfTgnT6RFFu6zN2z/ai-198-introduction-to-cryptography</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/eecc36927a92_ai_198_introduction_to_cryptography_by_zvi.mp3" type="audio/mpeg" length="2475476" />
+      <itunes:duration>00:04:25</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-10</title>
       <description>Daily News Briefing - 2026-12-10
@@ -1369,30 +1412,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/27b8c54614b7_nvidia_ceo_jensen_huang_had_an_affair_with_a_chin.mp3" type="audio/mpeg" length="2346812" />
       <itunes:duration>00:04:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Jensen Huang should resign</title>
-      <description>Audio version of Jensen Huang should resign by Shakeel Hashim from Transformer</description>
-      <pubDate>Mon, 09 Nov 2026 18:59:21 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/jensen-huang-should-resign-nvidia-affair-megaspeed</guid>
-      <link>https://www.transformernews.ai/p/jensen-huang-should-resign-nvidia-affair-megaspeed</link>
-      <itunes:author>Shakeel Hashim</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/7913f29bfe40_jensen_huang_should_resign.mp3" type="audio/mpeg" length="2626796" />
-      <itunes:duration>00:04:40</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Where is all the AI safety research uplift?</title>
-      <description>Audio version of Where is all the AI safety research uplift? by Buck from Buck Shlegeris</description>
-      <pubDate>Mon, 09 Nov 2026 18:02:01 +0000</pubDate>
-      <guid isPermaLink="false">wPrpnfaNL5JP9i6KT</guid>
-      <link>https://www.lesswrong.com/posts/wPrpnfaNL5JP9i6KT/where-is-all-the-ai-safety-research-uplift</link>
-      <itunes:author>Buck</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a9ab6b79c2e7_where_is_all_the_ai_safety_research_uplift.mp3" type="audio/mpeg" length="3847892" />
-      <itunes:duration>00:06:40</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
