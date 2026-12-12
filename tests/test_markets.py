@@ -961,7 +961,7 @@ class TestSpokenBriefing:
     SCRIPT = (
         "Here is your daily news briefing.\n\n"
         "Polymarket's odds that a state enacts a data centre moratorium this year have jumped "
-        "from twenty to sixty-seven percent over the week. That market resolves \"Yes\" if any "
+        f"from twenty to sixty-seven percent over the week. {RESOLUTION_OPENER} \"Yes\" if any "
         "United States state enacts legislation that establishes a statewide moratorium on new "
         "data centers by December thirty-first, twenty twenty-six, eleven fifty-nine p.m. Eastern "
         "Time.\n\n"

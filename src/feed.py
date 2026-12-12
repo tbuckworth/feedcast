@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Optional
 
 from .config import PodcastMetaConfig
-from .monitor import episode_id, is_briefing, stored_author, transcript_path
+from .monitor import (episode_id, is_briefing, stored_author, title_without_byline,
+                      transcript_path)
 
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -107,11 +108,7 @@ class Episode:
     @property
     def listed_title(self) -> str:
         """The title as the feed and the index list it (`prefixed_title`)."""
-        return prefixed_title(self.title, self.prefix)
-
-
-# How LessWrong's podcast feed titles a post: “Title” by Author.
-_QUOTED_BYLINE = re.compile(r'[“"](?P<title>.+)[”"] by .+')
+        return prefixed_title(self.title, self.prefix, self.author)
 
 
 def source_prefix(entry_id: str, feed_name: str, prefixes: dict[str, str]) -> str:
@@ -128,20 +125,22 @@ def source_prefix(entry_id: str, feed_name: str, prefixes: dict[str, str]) -> st
     return feed_name.removeprefix("www.")
 
 
-def prefixed_title(title: str, prefix: str) -> str:
+def prefixed_title(title: str, prefix: str, author: str) -> str:
     """`title` as "PREFIX: title", without repeating a source the title already names.
 
-    A “Title” by Author title is cut to its Title first, since the prefix
-    names the source. A title that already begins with the prefix as a whole
-    word ("Import AI 484: ..." under "Import") is left as it is.
+    A "by <author>" tail goes first (title_without_byline), and with it the
+    quotes LessWrong's podcast feed puts round the title: “Title” by Zvi.
+    A title that already begins with the prefix as a whole word ("Import AI
+    484: ..." under "Import") is left as it is.
     """
     if not prefix:
         return title
-    if m := _QUOTED_BYLINE.fullmatch(title):
-        title = m["title"]
-    if re.match(rf"{re.escape(prefix)}\b", title, re.IGNORECASE):
-        return title
-    return f"{prefix}: {title}"
+    bare = title_without_byline(title, author)
+    if bare != title and len(bare) > 2 and bare[0] in "“\"" and bare[-1] in "”\"":
+        bare = bare[1:-1]
+    if re.match(rf"{re.escape(prefix)}\b", bare, re.IGNORECASE):
+        return bare
+    return f"{prefix}: {bare}"
 
 
 class FeedGenerator:

@@ -552,23 +552,26 @@ class TestListedTitles:
     the guid stays the entry id, so a renamed episode is not new to an app.
     """
 
-    @pytest.mark.parametrize("title, prefix, listed", [
-        ("Questionable Metaphors", "ACX", "ACX: Questionable Metaphors"),
+    @pytest.mark.parametrize("title, prefix, author, listed", [
+        ("Questionable Metaphors", "ACX", "Scott Alexander", "ACX: Questionable Metaphors"),
         # LessWrong's podcast feed's form: the prefix already names the author.
-        ("“Pivots, Warnings and Revealed Preferences” by Zvi", "ZVI",
+        ("“Pivots, Warnings and Revealed Preferences” by Zvi", "ZVI", "Zvi Mowshowitz",
          "ZVI: Pivots, Warnings and Revealed Preferences"),
-        ('"AI #198" by Zvi', "ZVI", "ZVI: AI #198"),
+        ('"AI #198" by Zvi', "ZVI", "Zvi Mowshowitz", "ZVI: AI #198"),
+        # A quoted title whose "by" tail is not the author is kept whole.
+        ("“Gentle Singularity” by the numbers", "LW", "Ann Author",
+         "LW: “Gentle Singularity” by the numbers"),
         # A title that begins with the source keeps it, in any case ...
-        ("Import AI 484: Semi-autonomous AI research", "Import",
+        ("Import AI 484: Semi-autonomous AI research", "Import", "Jack Clark",
          "Import AI 484: Semi-autonomous AI research"),
-        ("transformer weekly: Congress", "Transformer", "transformer weekly: Congress"),
+        ("transformer weekly: Congress", "Transformer", "", "transformer weekly: Congress"),
         # ... but only as a whole word.
-        ("Importance sampling, explained", "Import", "Import: Importance sampling, explained"),
-        ("Daily News Briefing - 2026-12-12", "", "Daily News Briefing - 2026-12-12"),
+        ("Importance sampling, explained", "Import", "", "Import: Importance sampling, explained"),
+        ("Daily News Briefing - 2026-12-12", "", "", "Daily News Briefing - 2026-12-12"),
     ])
-    def test_prefixed_title(self, title, prefix, listed):
+    def test_prefixed_title(self, title, prefix, author, listed):
         from src.feed import prefixed_title
-        assert prefixed_title(title, prefix) == listed
+        assert prefixed_title(title, prefix, author) == listed
 
     def test_source_prefix_by_kind_of_entry(self):
         from src.feed import source_prefix
@@ -596,7 +599,8 @@ class TestListedTitles:
         ]:
             (audio / f"{episode_id(entry_id)}.mp3").write_bytes(silent_mp3())
             rows.append({"id": entry_id, "title": title, "audio_file": f"{episode_id(entry_id)}.mp3",
-                         "published": "2026-12-12T05:00:00", "feed_name": feed, "author": "",
+                         "published": "2026-12-12T05:00:00", "feed_name": feed,
+                         "author": "Zvi Mowshowitz" if feed == "Zvi Mowshowitz" else "",
                          "link": None, "content": ""})
         gen = FeedGenerator(PodcastMetaConfig(
             title="T", description="D", author="A", email="e@e.com", language="en",

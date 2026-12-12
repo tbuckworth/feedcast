@@ -6,8 +6,8 @@ from datetime import datetime
 
 import pytest
 
-from src.monitor import FeedEntry
-from src.processor import ContentProcessor, spoken_title
+from src.monitor import FeedEntry, title_without_byline
+from src.processor import ContentProcessor
 
 
 @pytest.mark.parametrize("title, author, spoken", [
@@ -20,8 +20,8 @@ from src.processor import ContentProcessor, spoken_title
     ("by Zvi", "Zvi Mowshowitz", "by Zvi"),                       # nothing left: keep it
     ("Plain title", "", "Plain title"),
 ])
-def test_spoken_title(title, author, spoken):
-    assert spoken_title(title, author) == spoken
+def test_title_without_byline(title, author, spoken):
+    assert title_without_byline(title, author) == spoken
 
 
 def test_intro_and_outro_say_the_name_once():
