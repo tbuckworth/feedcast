@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Fri, 11 Dec 2026 05:35:40 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 05:33:50 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-12</title>
+      <description>Daily News Briefing - 2026-12-12
+
+Topics covered:
+- OpenAI has released GPT six point three Astra, its new flagship model, which processes audio and video natively instead of converting them into still images and transcripts
+- That launch arrives as AI-assisted attacks keep spreading
+- Washington is weighing how far to take control of the labs
+- Meanwhile, Elizabeth Warren, the incoming chair of the Senate Banking Committee, laid out her AI agenda
+- On the research side, the Alignment Research Center has published what its authors, Jacob Hilton, Paul Christiano, Victor Lecomte, Mikewins and Wilson Wu, call the most plausible object-level plan to date for indefinitely scalable alignment
+- In Ukraine, Russia and Ukraine both signalled support for Trump-backed holiday ceasefires, from December thirty-first to January second and from January sixth to eighth</description>
+      <pubDate>Sat, 12 Dec 2026 05:32:38 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-12</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/284b5b3f2893_daily_news_briefing_-_2026-12-12.mp3" type="audio/mpeg" length="3476300" />
+      <itunes:duration>00:06:09</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-12.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>“Pivots, Warnings and Revealed Preferences” by Zvi</title>
+      <description>Audio version of “Pivots, Warnings and Revealed Preferences” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Fri, 11 Dec 2026 17:33:09 +0000</pubDate>
+      <guid isPermaLink="false">e7c40347-7a8e-44db-96e5-13758cfc13db</guid>
+      <link>https://www.lesswrong.com/posts/GWgDFrBrJtwWKRNQ8/pivots-warnings-and-revealed-preferences</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5ea27b97bd9c_pivots_warnings_and_revealed_preferences_by_zvi.mp3" type="audio/mpeg" length="2447084" />
+      <itunes:duration>00:04:21</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-11</title>
       <description>Daily News Briefing - 2026-12-11
@@ -1330,25 +1361,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-12</title>
-      <description>Daily News Briefing - 2026-11-12
-
-Topics covered:
-- Jensen Huang's position at Nvidia has gone from shaky to precarious
-- On AI capabilities, Google DeepMind had a strong scientific day
-- On the money side of AI, the picture is mixed
-- On Iran, the Guardian reports that Mehdi Mohammadi, an adviser to chief negotiator Mohammad Bagher Ghalibaf, says Washington has set roughly a two-week window before Trump decides on military action, and that Tehran is preparing a response
-- Abu Dhabi talks produced the war's largest planned prisoner exchange, over a thousand per side, but no peace
-- In American politics, Democrat Scott Colom unseated Senator Cindy Hyde-Smith in Mississippi, becoming the state's first Black senator elected since Reconstruction and giving Democrats at least fifty-five Senate seats</description>
-      <pubDate>Thu, 12 Nov 2026 05:32:35 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-12</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/839ca3474f50_daily_news_briefing_-_2026-11-12.mp3" type="audio/mpeg" length="2810876" />
-      <itunes:duration>00:04:58</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-12.txt" type="text/plain" />
-    </item>
-    <item>
       <title>Hugging Face appears to be hosting a load of models that could be used for cyber attacks</title>
       <description>Audio version of Hugging Face appears to be hosting a load of models that could be used for cyber attacks by Chris Stokel-Walker from Transformer</description>
       <pubDate>Wed, 11 Nov 2026 18:00:36 +0000</pubDate>
@@ -1361,18 +1373,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Fable and Mythos 5.2: The System Card” by Zvi</title>
-      <description>Audio version of “Fable and Mythos 5.2: The System Card” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Wed, 11 Nov 2026 16:32:16 +0000</pubDate>
-      <guid isPermaLink="false">9bfdfeeb-d5ff-4f2e-b383-c905c52bb4b3</guid>
-      <link>https://www.lesswrong.com/posts/DXqmHa4XkjvwZiDcB/fable-and-mythos-5-2-the-system-card</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/690fbae2e4c5_fable_and_mythos_52_the_system_card_by_zvi.mp3" type="audio/mpeg" length="2466260" />
-      <itunes:duration>00:04:23</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>Escaping The “Outside Criticism” Trap</title>
       <description>Audio version of Escaping The “Outside Criticism” Trap from Scott Alexander</description>
       <pubDate>Wed, 11 Nov 2026 07:12:01 +0000</pubDate>
@@ -1381,61 +1381,6 @@ Topics covered:
       <itunes:author>Scott Alexander</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/4986de69d8e2_escaping_the_outside_criticism_trap.mp3" type="audio/mpeg" length="6736412" />
       <itunes:duration>00:12:06</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-11</title>
-      <description>Daily News Briefing - 2026-11-11
-
-Topics covered:
-- New York is gearing up to enforce one of the country's most significant AI safety laws
-- Google is back at the frontier
-- There is more detail on the AI-driven proof of the Aaronson-Ambainis conjecture
-- Anthropic's amended filing sets a price range of seventy to seventy-eight dollars a share
-- Nvidia's crisis has reached the White House
-- On Iran, Trump says the war is "effectively over," adding that the United States remains "locked and loaded." Brent crude fell to its lowest level since August</description>
-      <pubDate>Wed, 11 Nov 2026 05:32:56 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-11</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c0f329a7fb6d_daily_news_briefing_-_2026-11-11.mp3" type="audio/mpeg" length="3344828" />
-      <itunes:duration>00:05:56</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-11.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Iron Makes Iron</title>
-      <description>Audio version of Iron Makes Iron by Dean W. Ball from Hyperdimensional</description>
-      <pubDate>Tue, 10 Nov 2026 17:24:58 +0000</pubDate>
-      <guid>https://www.hyperdimensional.co/p/iron-makes-iron</guid>
-      <link>https://www.hyperdimensional.co/p/iron-makes-iron</link>
-      <itunes:author>Dean W. Ball</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ce4ee287e98b_iron_makes_iron.mp3" type="audio/mpeg" length="2138780" />
-      <itunes:duration>00:03:47</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All</title>
-      <description>Audio version of Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All by Eli Lifland from AI Futures Project</description>
-      <pubDate>Tue, 10 Nov 2026 16:15:14 +0000</pubDate>
-      <guid>https://blog.aifutures.org/p/q35-timelines-update-looks-like-the</guid>
-      <link>https://blog.aifutures.org/p/q35-timelines-update-looks-like-the</link>
-      <itunes:author>Eli Lifland</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/8bfc573c5ddc_q35_timelines_update_looks_like_the_intelligence.mp3" type="audio/mpeg" length="2564324" />
-      <itunes:duration>00:04:35</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>“Nvidia CEO Jensen Huang Had an Affair With a Chinese Spy” by Zvi</title>
-      <description>Audio version of “Nvidia CEO Jensen Huang Had an Affair With a Chinese Spy” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Tue, 10 Nov 2026 13:11:45 +0000</pubDate>
-      <guid isPermaLink="false">453ec73c-f365-4cd5-84c5-86e7d46bdd2f</guid>
-      <link>https://www.lesswrong.com/posts/CjmuZz8QgGyqxkCxr/nvidia-ceo-jensen-huang-had-an-affair-with-a-chinese-spy</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/27b8c54614b7_nvidia_ceo_jensen_huang_had_an_affair_with_a_chin.mp3" type="audio/mpeg" length="2346812" />
-      <itunes:duration>00:04:08</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
