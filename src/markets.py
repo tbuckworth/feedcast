@@ -22,6 +22,9 @@ Every market the writer and the email are given carries one sentence on how it
 resolves, lifted from the market's own rules as fetched in the same run
 (`rule_sentence`): no model condenses it and nothing is written from memory.
 A market whose rules yield no such sentence is left out.
+The writer says it in a sentence of its own that begins RESOLUTION_OPENER, so
+the email's bullets and the transcript carry it while the narration leaves it
+out (`spoken_briefing`): a listener hears the question, the odds and the move.
 
 Public read APIs only, no keys: Polymarket (Gamma + CLOB), Kalshi (trade API
 v2) and Manifold (play money, so context only, never a "move"). Every network
@@ -42,7 +45,7 @@ from datetime import datetime, timedelta, timezone
 import httpx
 
 from . import notices
-from .chunking import ends_a_sentence, sentences
+from .chunking import drop_sentences, ends_a_sentence, sentences
 from .llm import complete, complete_with_web_search, extract_json
 
 POLYMARKET = "https://gamma-api.polymarket.com"
@@ -698,6 +701,31 @@ async def find_cause(m: Market, now: datetime) -> dict | None:
 # What the writer's input calls a market's resolution sentence; its
 # instructions refer to the line by this label.
 RESOLVES_LABEL = "Resolves:"
+# How the writer begins the sentence that says how a market resolves, so that
+# the narration can find it and leave it out (spoken_briefing).
+RESOLUTION_OPENER = "That market resolves"
+# The sentences the narration leaves out: RESOLUTION_OPENER, and the variants
+# writers used before it was asked for ("The market will resolve to ...").
+_RESOLUTION_SENTENCE = re.compile(r"(?:That|The|This) market (?:will )?resolves?\b")
+# A sentence about a market's resolution that the narration keeps.
+_MENTIONS_RESOLUTION = re.compile(r"\bmarket (?:will )?resolves?\b", re.IGNORECASE)
+
+
+def spoken_briefing(script: str) -> str:
+    """The briefing `script` as narrated: without its sentences on how markets resolve.
+
+    The email's bullets, the transcript and the fidelity check read the
+    script as written. A sentence on a market's resolution that does not
+    begin as _RESOLUTION_SENTENCE expects stays in the audio, with a warning.
+    """
+    spoken, dropped = drop_sentences(script, _RESOLUTION_SENTENCE)
+    if dropped:
+        print(f"    Left {len(dropped)} market resolution sentence(s) out of the audio")
+    if strays := [s for s in sentences(spoken) if _MENTIONS_RESOLUTION.search(s)]:
+        print(f"    WARNING: {len(strays)} market resolution sentence(s) do not begin "
+              f"{RESOLUTION_OPENER!r}, so the audio reads them: {strays[0][:120]}")
+    return spoken
+
 
 
 @dataclass
@@ -770,8 +798,9 @@ class MarketContext:
             parts.append(
                 f"Every market below has a \"{RESOLVES_LABEL}\" line: one sentence taken from the "
                 "market's own rules, or a note that it states none. Each time you mention a "
-                "market, add one sentence saying how it resolves, keeping that line's wording and "
-                "changing only what speech needs, such as numbers and abbreviations said in full. "
+                f"market, add one sentence that begins \"{RESOLUTION_OPENER}\" and says only how "
+                "it resolves, keeping that line's wording and changing only what speech needs, "
+                "such as numbers and abbreviations said in full. "
                 "Say nothing else about any market's rules, and never describe from memory how a "
                 "market resolves. These sentences are not counted in your word limit or in the "
                 "eighty words.")

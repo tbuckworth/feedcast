@@ -46,7 +46,7 @@ def site(tmp_path_factory):
     gen = FeedGenerator(PodcastMetaConfig(title="Feedcast", description="AI safety, read aloud.",
                                           author="T", email="t@x", language="en-us",
                                           base_url=BASE, category="Technology"),
-                        retention_days=30)
+                        retention_days=30, title_prefixes={})
     episodes = [
         Episode(id="https://lw/ai188", title="AI #188 & more", description="",
                 audio_file="a_ai.mp3", published=datetime(2026, 10, 2), duration_seconds=420,

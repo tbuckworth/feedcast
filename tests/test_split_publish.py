@@ -38,7 +38,7 @@ def _gen():
     return FeedGenerator(PodcastMetaConfig(title="Feedcast", description="d", author="T",
                                            email="t@x", language="en-us", base_url=BASE,
                                            category="Technology"),
-                         retention_days=30)
+                         retention_days=30, title_prefixes={})
 
 
 @pytest.fixture

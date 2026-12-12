@@ -123,7 +123,7 @@ def _feed(tmp_path, *, briefing: bool) -> str:
                                    published=datetime(2026, 11, 6, 5, 33, tzinfo=UTC),
                                    duration_seconds=300, audio_bytes=3000))
     out = tmp_path / "feed.xml"
-    FeedGenerator(config, retention_days=30).generate(episodes, out)
+    FeedGenerator(config, retention_days=30, title_prefixes={}).generate(episodes, out)
     return out.read_text()
 
 

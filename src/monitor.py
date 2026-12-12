@@ -19,6 +19,23 @@ from .html_text import drop_blocks
 MAX_AUTHORS = 5
 
 
+def title_without_byline(title: str, author: str) -> str:
+    """`title` without a "by <author>" tail, as the narration and the feed say it.
+
+    Zvi's feed titles every post '“The Curve Bends You” by Zvi', so episodes
+    opened "Summary of ... by Zvi by Zvi Mowshowitz" and closed "End of ... by
+    Zvi": his name three times, in two forms, by a voice that already says it
+    a different way each time. The tail is dropped only when the name after
+    the last " by " is the author (whole, or their first or last name), so a
+    title like "Stand by Me" is left alone.
+    """
+    head, sep, tail = title.rpartition(" by ")
+    if not sep or not head.strip():
+        return title
+    names = {author.strip().lower()} | {n.lower() for n in author.split()} if author else set()
+    return head.rstrip(" ,:-—") if tail.strip().strip(".").lower() in names else title
+
+
 def format_authors(authors: list[str]) -> str:
     """Render an author list for speech and display: 'A', 'A and B', 'A, B and C'."""
     shown = authors[:MAX_AUTHORS]

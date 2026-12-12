@@ -33,6 +33,8 @@ class FeedConfig(_Strict):
     """Configuration for a single feed."""
 
     name: str
+    # The short source name the feed puts before each episode's title.
+    title_prefix: str
     url: str
     mode: Literal["summarize", "verbatim", "auto"]
     prompt: str | None = None

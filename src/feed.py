@@ -1,5 +1,6 @@
 """Podcast RSS feed generation."""
 
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 from html import escape
@@ -9,7 +10,8 @@ from pathlib import Path
 from typing import Optional
 
 from .config import PodcastMetaConfig
-from .monitor import episode_id, is_briefing, stored_author, transcript_path
+from .monitor import (episode_id, is_briefing, stored_author, title_without_byline,
+                      transcript_path)
 
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -99,13 +101,56 @@ class Episode:
     transcript_url: Optional[str] = None
     author: str = ""
     audio_bytes: int = 0
+    # The short source name the feed and the index put before the title
+    # (`source_prefix`); "" for none.
+    prefix: str = ""
+
+    @property
+    def listed_title(self) -> str:
+        """The title as the feed and the index list it (`prefixed_title`)."""
+        return prefixed_title(self.title, self.prefix, self.author)
+
+
+def source_prefix(entry_id: str, feed_name: str, prefixes: dict[str, str]) -> str:
+    """The short source name for an episode's listed title.
+
+    The briefing has none. A configured feed has its `title_prefix`; any other
+    source, an injected page (whose feed name is its site's domain) or a feed
+    since removed from config.yaml, its feed name, without a leading "www.".
+    """
+    if is_briefing(entry_id):
+        return ""
+    if feed_name in prefixes:
+        return prefixes[feed_name]
+    return feed_name.removeprefix("www.")
+
+
+def prefixed_title(title: str, prefix: str, author: str) -> str:
+    """`title` as "PREFIX: title", without repeating a source the title already names.
+
+    A "by <author>" tail goes first (title_without_byline), and with it the
+    quotes LessWrong's podcast feed puts round the title: “Title” by Zvi.
+    A title that already begins with the prefix as a whole word ("Import AI
+    484: ..." under "Import") is left as it is.
+    """
+    if not prefix:
+        return title
+    bare = title_without_byline(title, author)
+    if bare != title and len(bare) > 2 and bare[0] in "“\"" and bare[-1] in "”\"":
+        bare = bare[1:-1]
+    if re.match(rf"{re.escape(prefix)}\b", bare, re.IGNORECASE):
+        return bare
+    return f"{prefix}: {bare}"
 
 
 class FeedGenerator:
     """Generates podcast RSS 2.0 XML feed."""
 
-    def __init__(self, config: PodcastMetaConfig, *, retention_days: int):
+    def __init__(self, config: PodcastMetaConfig, *, retention_days: int,
+                 title_prefixes: dict[str, str]):
         self.config = config
+        # Feed name -> the short source name its episodes' listed titles begin with.
+        self.title_prefixes = title_prefixes
         # How long an episode stays in the feed, for the site's footer.
         self.retention_days = retention_days
 
@@ -179,7 +224,7 @@ class FeedGenerator:
             meta = _meta_line(f"{ep.published:{_DATE}}", f"{_minutes(ep.duration_seconds)} min",
                               escape(ep.author), src)
             rows.append(
-                f'<li><a href="audio/{escape(ep.audio_file, quote=True)}">{escape(ep.title)}</a>'
+                f'<li><a href="audio/{escape(ep.audio_file, quote=True)}">{escape(ep.listed_title)}</a>'
                 f'<span class="m">{meta}</span></li>')
         html = _page(c.language, escape(c.title), _INDEX_STYLE, f"""\
 <h1>{escape(c.title)}</h1>
@@ -314,7 +359,7 @@ class FeedGenerator:
         for episode in sorted(episodes, key=lambda e: e.published, reverse=True):
             item = ET.SubElement(channel, "item")
 
-            ET.SubElement(item, "title").text = episode.title
+            ET.SubElement(item, "title").text = episode.listed_title
             ET.SubElement(item, "description").text = episode.description
             ET.SubElement(item, "pubDate").text = self._format_rfc822(episode.published)
             # Briefing and LessWrong ids are not URLs; RSS says a guid is a
@@ -412,6 +457,7 @@ class FeedGenerator:
                     transcript_url=transcript,
                     author="" if briefing else author,
                     audio_bytes=audio_bytes,
+                    prefix=source_prefix(entry["id"], entry["feed_name"], self.title_prefixes),
                 )
             )
 

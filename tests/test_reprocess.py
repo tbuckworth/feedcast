@@ -50,7 +50,7 @@ def test_index_page_lists_episodes_and_links_the_feed(tmp_path):
                                           author="T", email="t@x", language="en-us",
                                           base_url="https://tbuckworth.github.io/feedcast",
                                           category="Technology"),
-                        retention_days=14)
+                        retention_days=14, title_prefixes={})
     eps = [Episode(id="a", title="On Writing #3", description="", audio_file="a.mp3",
                    published=datetime(2026, 8, 26), duration_seconds=1500,
                    link="https://lw/x", author="Zvi"),

@@ -25,7 +25,7 @@ from .html_text import clean_html
 from .lesswrong import posted_at
 from . import notices
 from .market_charts import market_notes_for_report
-from .markets import MarketRules, MarketScout
+from .markets import MarketRules, MarketScout, spoken_briefing
 from .mathiness import MathsVerdict, assess
 from .monitor import (FeedEntry, FeedMonitor, briefing_id, entry_from_row, episode_id,
                       is_briefing)
@@ -113,6 +113,8 @@ async def process_entry(
         if attempt.normalized_text is None:
             attempt.stage = "normalize"
             prose, separator, verbatim = attempt.processed_text.partition(SECTION_BREAK)
+            if is_briefing(entry.id):
+                prose = spoken_briefing(prose)
             spoken = await normalizer.normalize_for_tts(prose, label=entry.title)
             attempt.normalized_text = spoken + separator + verbatim
             print(f"    Normalized text: {len(attempt.normalized_text)} chars")
@@ -437,7 +439,8 @@ class Run:
 
     @property
     def feed_gen(self) -> FeedGenerator:
-        return FeedGenerator(self.config.podcast, retention_days=self.config.retention_days)
+        return FeedGenerator(self.config.podcast, retention_days=self.config.retention_days,
+                             title_prefixes={f.name: f.title_prefix for f in self.config.feeds})
 
     def has(self, entry_id: str) -> bool:
         """Whether this run already narrates the entry with this id."""

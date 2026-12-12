@@ -7,9 +7,11 @@ that moves one changes the episode.
 """
 
 import asyncio
+import re
 from types import SimpleNamespace as NS
 
 from src.audio import split_into_chunks
+from src.chunking import drop_sentences
 from src.normalizer import MAX_BATCH_CHARS, TextNormalizer
 
 # A narrated script as it reaches TTS: normalised, so numbers are words. It has
@@ -104,3 +106,21 @@ def test_normaliser_batches_are_pinned():
     n, sent = _echoing_normaliser()
     assert asyncio.run(n.normalize_for_tts(text, label="ep")) == text
     assert [len(batch) for batch in sent] == PINNED_NORMALISER_BATCHES
+
+
+class TestDropSentences:
+    OPENER = re.compile(r"That market resolves")
+
+    def test_drops_whole_sentences_abbreviations_and_all(self):
+        text = ("Polymarket puts it at three percent. That market resolves \"Yes\" by eleven "
+                "fifty-nine p.m. Eastern Time on the date. Next story.\n\nAnother paragraph.")
+        kept, dropped = drop_sentences(text, self.OPENER)
+        assert kept == "Polymarket puts it at three percent. Next story.\n\nAnother paragraph."
+        assert dropped == ['That market resolves "Yes" by eleven fifty-nine p.m. Eastern Time '
+                           "on the date."]
+
+    def test_lines_without_a_match_are_untouched(self):
+        text = "One.  Two  spaces.\n\nThat market resolves Yes if so."
+        kept, dropped = drop_sentences(text, self.OPENER)
+        assert kept == "One.  Two  spaces.\n\n" and len(dropped) == 1
+        assert drop_sentences("Only this.", self.OPENER) == ("Only this.", [])

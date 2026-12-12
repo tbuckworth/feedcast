@@ -18,9 +18,10 @@ from src.config import load_config
 from src.email_report import (MarketNote, ReportEpisode, RunReport, build_html, build_text,
                               send_report)
 from src.market_charts import market_notes_for_report
-from src.markets import (MAX_RESOLVES_WORDS, NO_RULES, Market, MarketContext, MarketRules,
-                         MarketScout, is_move, kalshi_markets, pick_moves, polymarket_markets,
-                         resolution, rule_sentence)
+from src.markets import (MAX_RESOLVES_WORDS, NO_RULES, RESOLUTION_OPENER, Market,
+                         MarketContext, MarketRules, MarketScout, is_move, kalshi_markets,
+                         pick_moves, polymarket_markets, resolution, rule_sentence,
+                         spoken_briefing)
 from src.monitor import FeedEntry, FeedMonitor
 from src.news import NewsAggregator
 from tests.conftest import FakeApi, FakeMessagesApi
@@ -273,6 +274,7 @@ class TestWriterInput:
         assert sent[0] == sent[1]
         asyncio.run(agg.synthesize_briefing("ARTICLES", _ctx_with_story_and_move(None).instructions()))
         assert '"On the prediction markets,"' in sent[2] and "Leave them out" in sent[2]
+        assert f'begins "{RESOLUTION_OPENER}"' in sent[2]
         assert ('Every market below has a "Resolves:" line' in sent[2]
                 and "never describe from memory how a market resolves" in sent[2])
         assert sent[2].index("prediction markets") < sent[2].index("## Today's articles:")
@@ -950,3 +952,31 @@ class TestLongHistoryCharts:
         _, images = market_notes_for_report(briefing)
         (png,) = images.values()
         assert _png_height(png) == 190
+
+
+class TestSpokenBriefing:
+    """The audio gives a market's question, odds and move; how it resolves is
+    for the email and the transcript (Titus, 12 Dec 2026). From the 10 Dec briefing."""
+
+    SCRIPT = (
+        "Here is your daily news briefing.\n\n"
+        "Polymarket's odds that a state enacts a data centre moratorium this year have jumped "
+        f"from twenty to sixty-seven percent over the week. {RESOLUTION_OPENER} \"Yes\" if any "
+        "United States state enacts legislation that establishes a statewide moratorium on new "
+        "data centers by December thirty-first, twenty twenty-six, eleven fifty-nine p.m. Eastern "
+        "Time.\n\n"
+        "Polymarket gives him twelve percent. The market will resolve to the next individual who "
+        "assumes the office. Back to the news.")
+
+    def test_leaves_the_resolution_sentences_out(self, capsys):
+        assert spoken_briefing(self.SCRIPT) == (
+            "Here is your daily news briefing.\n\n"
+            "Polymarket's odds that a state enacts a data centre moratorium this year have jumped "
+            "from twenty to sixty-seven percent over the week.\n\n"
+            "Polymarket gives him twelve percent. Back to the news.")
+        assert "Left 2 market resolution sentence(s) out" in capsys.readouterr().out
+
+    def test_warns_of_a_resolution_sentence_it_keeps(self, capsys):
+        script = "Kalshi has it at nine percent. If Claude 6 ships this year, the market resolves Yes."
+        assert spoken_briefing(script) == script
+        assert "WARNING: 1 market resolution sentence(s)" in capsys.readouterr().out

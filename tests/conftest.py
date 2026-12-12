@@ -415,7 +415,7 @@ class Pipeline:
         path = self.root / "feeds" / f"{name}.xml"
         path.parent.mkdir(exist_ok=True)
         path.write_text(rss(name, *items))
-        self.feeds.append({"name": name, "url": str(path), "mode": mode})
+        self.feeds.append({"name": name, "title_prefix": name, "url": str(path), "mode": mode})
 
     def news(self, *items: str) -> None:
         """The news briefing's one source, a local feed of `items`.
@@ -434,7 +434,7 @@ class Pipeline:
 
     def broken_feed(self, name: str) -> None:
         """A feed whose fetch raises, as feedparser does on a socket timeout."""
-        self.feeds.append({"name": name, "url": BROKEN, "mode": "verbatim"})
+        self.feeds.append({"name": name, "title_prefix": name, "url": BROKEN, "mode": "verbatim"})
 
     def run(self, **env) -> str | None:
         """Run the pipeline once; the plain text of the email it sent, or None."""

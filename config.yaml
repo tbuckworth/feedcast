@@ -49,11 +49,13 @@ auto_verbatim_limit: 24000
 
 feeds:
   - name: "Zvi Mowshowitz"
+    title_prefix: "ZVI"
     url: "https://podcast.lesswrong.com/users/zvi.rss"
     mode: "summarize"
     prompt: null  # Uses default_prompt
 
   - name: "Scott Alexander"
+    title_prefix: "ACX"
     url: "https://www.astralcodexten.com/feed"
     mode: "verbatim"
     prompt: null
@@ -74,6 +76,7 @@ feeds:
   # is skipped by its text (src/duplicates.py). His older scottalexander
   # account is left out: since 2022 it has carried little but such copies.
   - name: "Scott Alexander (LessWrong)"
+    title_prefix: "Scott LW"
     url: "https://www.lesswrong.com/feed.xml?view=community-rss&userId=bhiuBaLXTcNB3R3xz"
     mode: "verbatim"
     prompt: null
@@ -84,26 +87,31 @@ feeds:
   # List authors BEFORE frontpage so deduplication preserves author attribution.
 
   - name: "Owain Evans"
+    title_prefix: "Owain"
     url: "https://www.lesswrong.com/feed.xml?view=community-rss&userId=spJZRySQgiKAFTtHp"
     mode: "auto"
     prompt: null
 
   - name: "Buck Shlegeris"
+    title_prefix: "Buck"
     url: "https://www.lesswrong.com/feed.xml?view=community-rss&userId=rx7xLaHCh3m7Po385"
     mode: "auto"
     prompt: null
 
   - name: "Ryan Greenblatt"
+    title_prefix: "Greenblatt"
     url: "https://www.lesswrong.com/feed.xml?view=community-rss&userId=dfZAq9eZxs4BB4Ji5"
     mode: "auto"
     prompt: null
 
   - name: "Daniel Kokotajlo"
+    title_prefix: "Kokotajlo"
     url: "https://www.lesswrong.com/feed.xml?view=community-rss&userId=YLFQfGzNdGA4NFcKS"
     mode: "auto"
     prompt: null
 
   - name: "AI Futures Project"
+    title_prefix: "AI Futures"
     url: "https://blog.ai-futures.org/feed"
     mode: "summarize"
     prompt: null
@@ -115,6 +123,7 @@ feeds:
   # every item with Clark's take; a custom one ran longer and more numeric.
   # Read from Clark's own site, not Substack: see tests/test_config.py.
   - name: "Import AI"
+    title_prefix: "Import"
     url: "https://jack-clark.net/feed/"
     verbatim_section:
       start_pattern: '^Tech Tales[ \t]*:?[ \t]*$'
@@ -129,11 +138,13 @@ feeds:
   # reach. Summarised, not "auto": a 1,100 to 4,700-word essay would mostly be
   # read in full, at up to ~25 minutes.
   - name: "Anton Leicht"
+    title_prefix: "Leicht"
     url: "https://writing.antonleicht.me/feed"
     mode: "summarize"
     prompt: null
 
   - name: "Hyperdimensional"   # Dean W. Ball
+    title_prefix: "Dean Ball"
     url: "https://www.hyperdimensional.co/feed"
     mode: "summarize"
     prompt: null
@@ -145,6 +156,7 @@ feeds:
   # auto would summarise the Weekly in the weeks it runs past
   # auto_verbatim_limit and read it in the others.
   - name: "Transformer"
+    title_prefix: "Transformer"
     url: "https://www.transformernews.ai/feed"
     mode: "verbatim"
     prompt: null
@@ -167,6 +179,7 @@ feeds:
   #
   # Must be AFTER individual authors for correct deduplication.
   - name: "LessWrong Curated"
+    title_prefix: "LW"
     url: "https://www.lesswrong.com/feed.xml?view=curated-rss"
     mode: "auto"
     prompt: null

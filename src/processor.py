@@ -11,24 +11,9 @@ from .html_text import clean_html, small_table_to_prose
 from .lesswrong import author_names
 from .verify import write_checked
 from .llm import complete
-from .monitor import FeedEntry, format_authors, is_briefing
+from .monitor import FeedEntry, format_authors, is_briefing, title_without_byline
 
 
-def spoken_title(title: str, author: str) -> str:
-    """The title as the intro and outro say it, without a "by <author>" tail.
-
-    Zvi's feed titles every post '“The Curve Bends You” by Zvi', so episodes
-    opened "Summary of ... by Zvi by Zvi Mowshowitz" and closed "End of ... by
-    Zvi": his name three times, in two forms, by a voice that already says it
-    a different way each time. The tail is dropped only when the name after
-    the last " by " is the author (whole, or their first or last name), so a
-    title like "Stand by Me" is left alone.
-    """
-    head, sep, tail = title.rpartition(" by ")
-    if not sep or not head.strip():
-        return title
-    names = {author.strip().lower()} | {n.lower() for n in author.split()} if author else set()
-    return head.rstrip(" ,:-—") if tail.strip().strip(".").lower() in names else title
 MAX_PROMPT_CHARS = 400000    # ~100k tokens; a cost ceiling, not a context limit
 
 
@@ -196,7 +181,7 @@ Content:
         clean_content = await self.clean_text(entry)
 
         # Add intro
-        intro = (f"{spoken_title(entry.title, entry.author)}. By {entry.author}. "
+        intro = (f"{title_without_byline(entry.title, entry.author)}. By {entry.author}. "
                  f"Published {entry.published.strftime('%B %d, %Y')}.")
 
         return f"{intro}\n\n{clean_content}"
@@ -227,7 +212,7 @@ Content:
                 source, passage = separate_verbatim_section(content, section, entry.title)
             summary = await self.summarize(entry, prompt, clean_content=source)
             # Add intro for context
-            intro = f"Summary of {spoken_title(entry.title, entry.author)} by {entry.author}."
+            intro = f"Summary of {title_without_byline(entry.title, entry.author)} by {entry.author}."
             text = f"{intro}\n\n{summary}"
             if passage:
                 text += f"{SECTION_BREAK}{section.introduction}\n\n{passage}"
@@ -240,5 +225,5 @@ Content:
         if is_news_briefing:
             text = f"{text}\n\nEnd of daily news briefing."
         else:
-            text = f"{text}\n\nEnd of {spoken_title(entry.title, entry.author)}."
+            text = f"{text}\n\nEnd of {title_without_byline(entry.title, entry.author)}."
         return text

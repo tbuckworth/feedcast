@@ -4,7 +4,8 @@ and into its sentences.
 The pieces are used where a request takes bounded text: TTS chunks
 (audio.MAX_CHUNK_CHARS) and normaliser batches (normalizer.MAX_BATCH_CHARS).
 The sentences are used where one must stand alone: the sentence of a prediction
-market's rules that says how it resolves (markets.rule_sentence).
+market's rules that says how it resolves (markets.rule_sentence), and the
+sentences a script read aloud leaves out (drop_sentences).
 """
 
 import re
@@ -56,6 +57,22 @@ def sentences(text: str) -> list[str]:
                 start = m.end()
         out.append(line[start:])
     return [s for s in out if s]
+
+
+def drop_sentences(text: str, opener: re.Pattern) -> tuple[str, list[str]]:
+    """`text` without the sentences that `opener` matches at their start, and those sentences.
+
+    Line breaks are kept. A line that loses a sentence has the rest rejoined
+    with single spaces; a line that loses all of them is left empty, and the
+    other lines are untouched.
+    """
+    lines, dropped = [], []
+    for line in text.split("\n"):
+        found = sentences(line)
+        gone = [s for s in found if opener.match(s)]
+        dropped += gone
+        lines.append(" ".join(s for s in found if s not in gone) if gone else line)
+    return "\n".join(lines), dropped
 
 
 def pack(pieces: list[str], limit: int, sep: str) -> list[list[str]]:
