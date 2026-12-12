@@ -173,7 +173,7 @@ class TestFormatDuration:
             title="T", description="D", author="A",
             email="e@e.com", language="en", base_url="http://x", category="Technology",
         )
-        self.gen = FeedGenerator(config, retention_days=30)
+        self.gen = FeedGenerator(config, retention_days=30, title_prefixes={})
 
     def test_zero(self):
         assert self.gen._format_duration(0) == "00:00:00"
@@ -194,7 +194,7 @@ class TestFormatRfc822:
             title="T", description="D", author="A",
             email="e@e.com", language="en", base_url="http://x", category="Technology",
         )
-        self.gen = FeedGenerator(config, retention_days=30)
+        self.gen = FeedGenerator(config, retention_days=30, title_prefixes={})
 
     def test_known_datetime(self):
         dt = datetime(2025, 1, 15, 14, 30, 0)
@@ -462,7 +462,7 @@ class TestGenerateFeedForCrawlers:
                     duration_seconds=1216, link="https://www.astralcodexten.com/p/king-ludd"),
         ]
         out = tmp_path / "feed.xml"
-        FeedGenerator(config, retention_days=30).generate(eps, out)
+        FeedGenerator(config, retention_days=30, title_prefixes={}).generate(eps, out)
         return ET.parse(out).getroot().find("channel"), out.read_text()
 
     ATOM = "{http://www.w3.org/2005/Atom}link"
@@ -511,7 +511,7 @@ class TestGenerateFeedForCrawlers:
                                    language="en", base_url="https://x.test/pod",
                                    category="Technology")
         (tmp_path / "a.mp3").write_bytes(silent_mp3())
-        eps = FeedGenerator(config, retention_days=30).load_episodes_from_db(
+        eps = FeedGenerator(config, retention_days=30, title_prefixes={}).load_episodes_from_db(
             [self._row("a.mp3")], tmp_path)
         assert eps[0].audio_bytes == len(silent_mp3()) and eps[0].duration_seconds == 2
 
@@ -524,7 +524,7 @@ class TestGenerateFeedForCrawlers:
     def _gen(self):
         return FeedGenerator(PodcastMetaConfig(
             title="T", description="D", author="A", email="e@e.com", language="en",
-            base_url="https://x.test/pod", category="Technology"), retention_days=30)
+            base_url="https://x.test/pod", category="Technology"), retention_days=30, title_prefixes={})
 
     @needs_ffmpeg
     def test_an_mp3_ffprobe_cannot_read_fails_the_feed(self, tmp_path):
@@ -540,3 +540,78 @@ class TestGenerateFeedForCrawlers:
             [self._row("a.mp3"), self._row("gone.mp3", entry_id="https://lw/gone")], tmp_path)
         assert [e.id for e in eps] == ["a"]
         assert "WARNING: https://lw/gone (A): gone.mp3 is missing" in capsys.readouterr().out
+
+
+# --- Source prefixes on listed titles (src/feed.py) ---
+
+
+class TestListedTitles:
+    """The feed lists "ZVI: Title": the source first, short, never twice.
+
+    Titus asked for this on 12 Dec 2026. The briefing keeps its own title, and
+    the guid stays the entry id, so a renamed episode is not new to an app.
+    """
+
+    @pytest.mark.parametrize("title, prefix, listed", [
+        ("Questionable Metaphors", "ACX", "ACX: Questionable Metaphors"),
+        # LessWrong's podcast feed's form: the prefix already names the author.
+        ("“Pivots, Warnings and Revealed Preferences” by Zvi", "ZVI",
+         "ZVI: Pivots, Warnings and Revealed Preferences"),
+        ('"AI #198" by Zvi', "ZVI", "ZVI: AI #198"),
+        # A title that begins with the source keeps it, in any case ...
+        ("Import AI 484: Semi-autonomous AI research", "Import",
+         "Import AI 484: Semi-autonomous AI research"),
+        ("transformer weekly: Congress", "Transformer", "transformer weekly: Congress"),
+        # ... but only as a whole word.
+        ("Importance sampling, explained", "Import", "Import: Importance sampling, explained"),
+        ("Daily News Briefing - 2026-12-12", "", "Daily News Briefing - 2026-12-12"),
+    ])
+    def test_prefixed_title(self, title, prefix, listed):
+        from src.feed import prefixed_title
+        assert prefixed_title(title, prefix) == listed
+
+    def test_source_prefix_by_kind_of_entry(self):
+        from src.feed import source_prefix
+        prefixes = {"Zvi Mowshowitz": "ZVI"}
+        assert source_prefix("news-briefing-2026-12-12", "Daily News Briefing", prefixes) == ""
+        assert source_prefix("https://lw/p", "Zvi Mowshowitz", prefixes) == "ZVI"
+        # An injected page's feed name is its site (extractor.entry_from_url).
+        assert source_prefix("https://www.example.com/a", "www.example.com", prefixes) == "example.com"
+        assert source_prefix("https://gone/p", "Removed Feed", prefixes) == "Removed Feed"
+
+    def test_every_configured_feed_has_a_short_prefix(self):
+        prefixes = [f.title_prefix for f in load_config().feeds]
+        assert all(0 < len(p) <= 12 for p in prefixes), prefixes
+
+    @needs_ffmpeg
+    def test_feed_and_index_list_prefixed_titles_under_unchanged_guids(self, tmp_path):
+        import xml.etree.ElementTree as ET
+        audio = tmp_path / "audio"
+        audio.mkdir()
+        rows = []
+        for entry_id, feed, title in [
+            ("news-briefing-2026-12-12", "Daily News Briefing", "Daily News Briefing - 2026-12-12"),
+            ("https://lw/pivots", "Zvi Mowshowitz", "“Pivots” by Zvi"),
+            ("https://x.test/a", "x.test", "Shared page"),
+        ]:
+            (audio / f"{episode_id(entry_id)}.mp3").write_bytes(silent_mp3())
+            rows.append({"id": entry_id, "title": title, "audio_file": f"{episode_id(entry_id)}.mp3",
+                         "published": "2026-12-12T05:00:00", "feed_name": feed, "author": "",
+                         "link": None, "content": ""})
+        gen = FeedGenerator(PodcastMetaConfig(
+            title="T", description="D", author="A", email="e@e.com", language="en",
+            base_url="https://x.test/pod", category="Technology"),
+            retention_days=30, title_prefixes={"Zvi Mowshowitz": "ZVI"})
+        episodes = gen.load_episodes_from_db(rows, audio)
+        gen.generate(episodes, tmp_path / "feed.xml")
+        gen.write_index(episodes, tmp_path / "index.html")
+
+        items = ET.parse(tmp_path / "feed.xml").getroot().find("channel").findall("item")
+        assert {i.findtext("guid"): i.findtext("title") for i in items} == {
+            "news-briefing-2026-12-12": "Daily News Briefing - 2026-12-12",
+            "https://lw/pivots": "ZVI: Pivots",
+            "https://x.test/a": "x.test: Shared page",
+        }
+        assert ">ZVI: Pivots</a>" in (tmp_path / "index.html").read_text()
+        # The email and the episode pages keep the post's own title.
+        assert {e.title for e in episodes} == {r["title"] for r in rows}

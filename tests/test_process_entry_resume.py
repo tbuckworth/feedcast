@@ -84,3 +84,20 @@ def test_a_stored_row_resumes_at_the_first_stage_without_a_script(row, stage):
     assert (attempt.stage, attempt.number) == (stage, 2)
     assert attempt.processed_text == (row.get("processed_text") or None)
     assert attempt.normalized_text == (row["normalized_text"] or None)
+
+
+def test_a_briefing_is_narrated_without_its_market_resolution_sentences(tmp_path, routes,
+                                                                        narrator, tts):
+    """The email's digest reads the whole script; the normaliser, and so the voice, does not."""
+    script = ("Polymarket puts a ceasefire at 3%. That market resolves \"Yes\" if a ceasefire "
+              "holds for ten days.\n\nThe end.")
+    routes["openrouter"] = FakeApi(["Polymarket puts a ceasefire at three percent.\n\nThe end."])
+    routes["openai"] = FakeApi([f"- {BULLET}"])
+    briefing = FeedEntry(id="news-briefing-2026-12-12", title="Daily News Briefing - 2026-12-12",
+                         link="", content=script, published=datetime.now(), author="",
+                         feed_name="Daily News Briefing")
+    asyncio.run(process_entry(briefing, "verbatim", "p", _processor(), narrator(),
+                              TextNormalizer(), tmp_path, None, Attempt(processed_text=script)))
+    assert routes["openrouter"].asked() == [
+        "Polymarket puts a ceasefire at 3%.\n\nThe end."]
+    assert routes["openai"].asked() == [script]
