@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 12 Dec 2026 05:36:51 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 05:34:08 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-13</title>
+      <description>Daily News Briefing - 2026-12-13
+
+Topics covered:
+- Former safety staff from the leading labs are turning to lawmakers
+- Weinberg gave figures from inside Anthropic
+- Dario Amodei, Anthropic's chief executive, points to a fourteen-day waiting period before significantly more capable models are used to build future ones
+- On the evaluations front, Apollo Research's Marius Hobbhahn has laid out the organisation's "scheming assessments" program, which puts an Apollo team directly inside frontier developers
+- World leaders are gathering at Trump's Doral resort in Miami for a G20 summit where AI is expected to dominate
+- The breach wave has reached Britain's nuclear research agency</description>
+      <pubDate>Sun, 13 Dec 2026 05:33:01 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-13</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/578e3741b75a_daily_news_briefing_-_2026-12-13.mp3" type="audio/mpeg" length="3204452" />
+      <itunes:duration>00:05:40</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-13.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Alignment: Fake It Until You Make It</title>
+      <description>Audio version of “Alignment: Fake It Until You Make It” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sat, 12 Dec 2026 17:41:44 +0000</pubDate>
+      <guid isPermaLink="false">ac5f8400-7e38-410d-8f32-481602b95667</guid>
+      <link>https://www.lesswrong.com/posts/vyf8mjzZnZohMHqzG/alignment-fake-it-until-you-make-it</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/38b07c3b97f5_alignment_fake_it_until_you_make_it_by_zvi.mp3" type="audio/mpeg" length="2543540" />
+      <itunes:duration>00:04:32</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-12</title>
       <description>Daily News Briefing - 2026-12-12
@@ -42,7 +73,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-12.txt" type="text/plain" />
     </item>
     <item>
-      <title>Questionable Metaphors</title>
+      <title>ACX: Questionable Metaphors</title>
       <description>Audio version of Questionable Metaphors from Scott Alexander</description>
       <pubDate>Fri, 11 Dec 2026 23:16:06 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/questionable-metaphors</guid>
@@ -54,7 +85,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Pivots, Warnings and Revealed Preferences” by Zvi</title>
+      <title>ZVI: Pivots, Warnings and Revealed Preferences</title>
       <description>Audio version of “Pivots, Warnings and Revealed Preferences” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Fri, 11 Dec 2026 17:33:09 +0000</pubDate>
       <guid isPermaLink="false">e7c40347-7a8e-44db-96e5-13758cfc13db</guid>
@@ -66,7 +97,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>California’s new AI bills have federal implications</title>
+      <title>Transformer: California’s new AI bills have federal implications</title>
       <description>Audio version of California’s new AI bills have federal implications by Shakeel Hashim from Transformer</description>
       <pubDate>Fri, 11 Dec 2026 15:02:15 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta</guid>
@@ -97,7 +128,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-11.txt" type="text/plain" />
     </item>
     <item>
-      <title>The “Paradoxes Of Utilitarianism” Aren’t Uniquely Utilitarian</title>
+      <title>ACX: The “Paradoxes Of Utilitarianism” Aren’t Uniquely Utilitarian</title>
       <description>Audio version of The “Paradoxes Of Utilitarianism” Aren’t Uniquely Utilitarian from Scott Alexander</description>
       <pubDate>Fri, 11 Dec 2026 01:31:38 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/the-paradoxes-of-utilitarianism-arent</guid>
@@ -109,7 +140,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>On Dwarkesh’s deployment lag proposal</title>
+      <title>AI Futures: On Dwarkesh’s deployment lag proposal</title>
       <description>Audio version of On Dwarkesh’s deployment lag proposal by Romeo Dean from AI Futures Project</description>
       <pubDate>Fri, 11 Dec 2026 00:30:48 +0000</pubDate>
       <guid>https://blog.aifutures.org/p/on-dwarkeshs-deployment-lag-proposal</guid>
@@ -121,7 +152,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“AI #198: Introduction to Cryptography” by Zvi</title>
+      <title>ZVI: AI #198: Introduction to Cryptography</title>
       <description>Audio version of “AI #198: Introduction to Cryptography” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Thu, 10 Dec 2026 14:41:39 +0000</pubDate>
       <guid isPermaLink="false">34464aa5-333f-4a46-a86a-284ac9b828b3</guid>
@@ -152,7 +183,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-10.txt" type="text/plain" />
     </item>
     <item>
-      <title>Three Experiences I Didn’t Learn Anything From</title>
+      <title>ACX: Three Experiences I Didn’t Learn Anything From</title>
       <description>Audio version of Three Experiences I Didn’t Learn Anything From from Scott Alexander</description>
       <pubDate>Wed, 09 Dec 2026 22:01:26 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/three-experiences-i-didnt-learn-anything</guid>
@@ -164,7 +195,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Exploring Perplexity and How to Pace the Frontier” by Zvi</title>
+      <title>ZVI: Exploring Perplexity and How to Pace the Frontier</title>
       <description>Audio version of “Exploring Perplexity and How to Pace the Frontier” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Wed, 09 Dec 2026 16:21:36 +0000</pubDate>
       <guid isPermaLink="false">a9ab37fd-d771-40ac-a3db-75410111813d</guid>
@@ -176,7 +207,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Congress is on the verge of enabling AI mass surveillance</title>
+      <title>Transformer: Congress is on the verge of enabling AI mass surveillance</title>
       <description>Audio version of Congress is on the verge of enabling AI mass surveillance by James Ball from Transformer</description>
       <pubDate>Wed, 09 Dec 2026 15:02:02 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702</guid>
@@ -207,7 +238,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-09.txt" type="text/plain" />
     </item>
     <item>
-      <title>Analyzing SB 27: Keeping Human Control of AI Act</title>
+      <title>AI Futures: Analyzing SB 27: Keeping Human Control of AI Act</title>
       <description>Audio version of Analyzing SB 27: Keeping Human Control of AI Act by Eli Lifland from AI Futures Project</description>
       <pubDate>Wed, 09 Dec 2026 02:37:53 +0000</pubDate>
       <guid>https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control</guid>
@@ -219,7 +250,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Paradoxes Of Prescriptivism</title>
+      <title>ACX: Paradoxes Of Prescriptivism</title>
       <description>Audio version of Paradoxes Of Prescriptivism from Scott Alexander</description>
       <pubDate>Tue, 08 Dec 2026 23:45:44 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/paradoxes-of-prescriptivism</guid>
@@ -231,7 +262,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“RTFB: California Bills AB 1 and SB 27” by Zvi</title>
+      <title>ZVI: RTFB: California Bills AB 1 and SB 27</title>
       <description>Audio version of “RTFB: California Bills AB 1 and SB 27” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Tue, 08 Dec 2026 23:21:42 +0000</pubDate>
       <guid isPermaLink="false">18fe30f3-a1ff-43ae-aa10-9052d59da1f0</guid>
@@ -262,7 +293,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-08.txt" type="text/plain" />
     </item>
     <item>
-      <title>Testing The Multiple Stage Fallacy</title>
+      <title>ACX: Testing The Multiple Stage Fallacy</title>
       <description>Audio version of Testing The Multiple Stage Fallacy from Scott Alexander</description>
       <pubDate>Mon, 07 Dec 2026 23:50:02 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/testing-the-multiple-stage-fallacy</guid>
@@ -274,7 +305,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“AI Research Into Cryptography Is Paused” by Zvi</title>
+      <title>ZVI: AI Research Into Cryptography Is Paused</title>
       <description>Audio version of “AI Research Into Cryptography Is Paused” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Mon, 07 Dec 2026 22:11:34 +0000</pubDate>
       <guid isPermaLink="false">e38fd57c-2343-475d-a4bd-7470d2523b08</guid>
@@ -286,7 +317,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>How to govern self-improving AI</title>
+      <title>Transformer: How to govern self-improving AI</title>
       <description>Audio version of How to govern self-improving AI from Transformer</description>
       <pubDate>Mon, 07 Dec 2026 16:01:21 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/how-to-govern-self-improving-ai</guid>
@@ -348,7 +379,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-06.txt" type="text/plain" />
     </item>
     <item>
-      <title>How Could AI Kill All Humans?</title>
+      <title>ACX: How Could AI Kill All Humans?</title>
       <description>Audio version of How Could AI Kill All Humans? from Scott Alexander</description>
       <pubDate>Sat, 05 Dec 2026 20:26:18 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/how-could-ai-kill-all-humans</guid>
@@ -360,7 +391,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>The Seven Virtues of Informing</title>
+      <title>LW: The Seven Virtues of Informing</title>
       <description>Audio version of The Seven Virtues of Informing by Ben Pace from LessWrong Curated</description>
       <pubDate>Sat, 05 Dec 2026 05:52:22 +0000</pubDate>
       <guid isPermaLink="false">HdDzazyjGtw9u6nrt</guid>
@@ -391,7 +422,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-05.txt" type="text/plain" />
     </item>
     <item>
-      <title>Among The Giants</title>
+      <title>ACX: Among The Giants</title>
       <description>Audio version of Among The Giants from Scott Alexander</description>
       <pubDate>Fri, 04 Dec 2026 19:48:48 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/among-the-giants</guid>
@@ -403,7 +434,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Notes on Dwarkesh’s Pacing Proposal</title>
+      <title>Leicht: Notes on Dwarkesh’s Pacing Proposal</title>
       <description>Audio version of Notes on Dwarkesh’s Pacing Proposal from Anton Leicht</description>
       <pubDate>Fri, 04 Dec 2026 18:14:01 +0000</pubDate>
       <guid>https://writing.antonleicht.me/p/notes-on-dwarkeshs-pacing-proposal</guid>
@@ -415,7 +446,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>The strongest AI bills yet</title>
+      <title>Transformer: The strongest AI bills yet</title>
       <description>Audio version of The strongest AI bills yet by Shakeel Hashim from Transformer</description>
       <pubDate>Fri, 04 Dec 2026 15:02:14 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress</guid>
@@ -446,7 +477,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-04.txt" type="text/plain" />
     </item>
     <item>
-      <title>Real Americans On AI</title>
+      <title>ACX: Real Americans On AI</title>
       <description>Audio version of Real Americans On AI from Scott Alexander</description>
       <pubDate>Thu, 03 Dec 2026 20:10:01 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/real-americans-on-ai</guid>
@@ -477,7 +508,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-03.txt" type="text/plain" />
     </item>
     <item>
-      <title>“On Dario’s Second Pacing the Frontier Essay” by Zvi</title>
+      <title>ZVI: On Dario’s Second Pacing the Frontier Essay</title>
       <description>Audio version of “On Dario’s Second Pacing the Frontier Essay” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Wed, 02 Dec 2026 20:22:43 +0000</pubDate>
       <guid isPermaLink="false">45e2a94e-07f5-4baf-8b78-137d05fad1ac</guid>
@@ -489,7 +520,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Analysis of limiting pre-training perplexity as a pacing proposal</title>
+      <title>AI Futures: Analysis of limiting pre-training perplexity as a pacing proposal</title>
       <description>Audio version of Analysis of limiting pre-training perplexity as a pacing proposal by Thomas Larsen from AI Futures Project</description>
       <pubDate>Wed, 02 Dec 2026 17:02:18 +0000</pubDate>
       <guid>https://blog.aifutures.org/p/analysis-of-limiting-pre-training</guid>
@@ -501,7 +532,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Rep. Trahan: Voters want rules for AI. Democrats are ready to write them</title>
+      <title>Transformer: Rep. Trahan: Voters want rules for AI. Democrats are ready to write them</title>
       <description>Audio version of Rep. Trahan: Voters want rules for AI. Democrats are ready to write them from Transformer</description>
       <pubDate>Wed, 02 Dec 2026 16:03:31 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/rep-lori-trahan-voters-ai-rules-democrats-democratic-party-frontier</guid>
@@ -513,7 +544,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Rep. Moran: Republicans can help America win the AI race safely</title>
+      <title>Transformer: Rep. Moran: Republicans can help America win the AI race safely</title>
       <description>Audio version of Rep. Moran: Republicans can help America win the AI race safely from Transformer</description>
       <pubDate>Wed, 02 Dec 2026 16:01:53 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/rep-nathaniel-moran-republicans-america-ai-kill-switch-china</guid>
@@ -525,7 +556,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>The One Comment All The Real Effective Altruists Had About “The Altruists”</title>
+      <title>ACX: The One Comment All The Real Effective Altruists Had About “The Altruists”</title>
       <description>Audio version of The One Comment All The Real Effective Altruists Had About “The Altruists” from Scott Alexander</description>
       <pubDate>Wed, 02 Dec 2026 06:57:11 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/the-one-comment-all-the-real-effective</guid>
@@ -556,7 +587,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-02.txt" type="text/plain" />
     </item>
     <item>
-      <title>Distributed AI training is less scary than I thought</title>
+      <title>LW: Distributed AI training is less scary than I thought</title>
       <description>Audio version of Distributed AI training is less scary than I thought by dan.parshall from LessWrong Curated</description>
       <pubDate>Wed, 02 Dec 2026 01:43:56 +0000</pubDate>
       <guid isPermaLink="false">7SxFBD5jrQMsC7bk7</guid>
@@ -568,7 +599,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Reacting to Dario’s “We Must Pace the Frontier, Part 2”</title>
+      <title>AI Futures: Reacting to Dario’s “We Must Pace the Frontier, Part 2”</title>
       <description>Audio version of Reacting to Dario’s “We Must Pace the Frontier, Part 2” by Eli Lifland from AI Futures Project</description>
       <pubDate>Tue, 01 Dec 2026 18:44:16 +0000</pubDate>
       <guid>https://blog.aifutures.org/p/reacting-to-darios-we-must-pace-the</guid>
@@ -580,7 +611,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Why 2028 will be the AI election</title>
+      <title>Transformer: Why 2028 will be the AI election</title>
       <description>Audio version of Why 2028 will be the AI election by Shakeel Hashim from Transformer</description>
       <pubDate>Tue, 01 Dec 2026 15:18:16 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/why-2028-will-be-the-ai-election</guid>
@@ -592,7 +623,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Giving Tuesday: Balsa Research, Lightcone Commons and My Current Outlook” by Zvi</title>
+      <title>ZVI: Giving Tuesday: Balsa Research, Lightcone Commons and My Current Outlook</title>
       <description>Audio version of “Giving Tuesday: Balsa Research, Lightcone Commons and My Current Outlook” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Tue, 01 Dec 2026 15:11:24 +0000</pubDate>
       <guid isPermaLink="false">3a25351c-67e6-47af-9f20-beb8911b7455</guid>
@@ -623,7 +654,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-01.txt" type="text/plain" />
     </item>
     <item>
-      <title>Safety-case-based pacing is not the right way to pace right now</title>
+      <title>AI Futures: Safety-case-based pacing is not the right way to pace right now</title>
       <description>Audio version of Safety-case-based pacing is not the right way to pace right now by Alek Westover from AI Futures Project</description>
       <pubDate>Mon, 30 Nov 2026 16:02:52 +0000</pubDate>
       <guid>https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the</guid>
@@ -635,7 +666,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“OpenAI Shares Perplexity As Measure of Intelligence” by Zvi</title>
+      <title>ZVI: OpenAI Shares Perplexity As Measure of Intelligence</title>
       <description>Audio version of “OpenAI Shares Perplexity As Measure of Intelligence” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Mon, 30 Nov 2026 13:42:06 +0000</pubDate>
       <guid isPermaLink="false">758c3074-06b6-4ee4-ac18-5ae6f94c23be</guid>
@@ -678,7 +709,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-30.txt" type="text/plain" />
     </item>
     <item>
-      <title>“Monthly Roundup #48: November 2026” by Zvi</title>
+      <title>ZVI: Monthly Roundup #48: November 2026</title>
       <description>Audio version of “Monthly Roundup #48: November 2026” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Sun, 29 Nov 2026 17:53:44 +0000</pubDate>
       <guid isPermaLink="false">e8afde44-d8f6-40e3-9fb1-6038b6815857</guid>
@@ -709,7 +740,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-29.txt" type="text/plain" />
     </item>
     <item>
-      <title>“OpenAI Somewhat Embeds Good Evaluators” by Zvi</title>
+      <title>ZVI: OpenAI Somewhat Embeds Good Evaluators</title>
       <description>Audio version of “OpenAI Somewhat Embeds Good Evaluators” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Sat, 28 Nov 2026 15:54:49 +0000</pubDate>
       <guid isPermaLink="false">32dfce86-2f9c-4c70-b827-cb79ae5cf512</guid>
@@ -740,7 +771,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-28.txt" type="text/plain" />
     </item>
     <item>
-      <title>Book Review Contest 2026 Winners</title>
+      <title>ACX: Book Review Contest 2026 Winners</title>
       <description>Audio version of Book Review Contest 2026 Winners from Scott Alexander</description>
       <pubDate>Fri, 27 Nov 2026 20:32:19 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/book-review-contest-2026-winners</guid>
@@ -752,7 +783,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Astra 6.2’s Brain Gets Smart But Its Head Gets Dumb” by Zvi</title>
+      <title>ZVI: Astra 6.2’s Brain Gets Smart But Its Head Gets Dumb</title>
       <description>Audio version of “Astra 6.2’s Brain Gets Smart But Its Head Gets Dumb” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Fri, 27 Nov 2026 13:42:27 +0000</pubDate>
       <guid isPermaLink="false">e45bc89f-44d9-42de-afbe-6010e971c2ea</guid>
@@ -783,7 +814,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-27.txt" type="text/plain" />
     </item>
     <item>
-      <title>“AI #196: The Return” by Zvi</title>
+      <title>ZVI: AI #196: The Return</title>
       <description>Audio version of “AI #196: The Return” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Thu, 26 Nov 2026 15:12:38 +0000</pubDate>
       <guid isPermaLink="false">691ee04c-9c98-4007-bb6d-913926c062c7</guid>
@@ -814,7 +845,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-26.txt" type="text/plain" />
     </item>
     <item>
-      <title>Anima, Bicameral</title>
+      <title>ACX: Anima, Bicameral</title>
       <description>Audio version of Anima, Bicameral from Scott Alexander</description>
       <pubDate>Wed, 25 Nov 2026 21:20:38 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/anima-bicameral</guid>
@@ -826,7 +857,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Claude and Levent Alpöge Prove the Riemann Hypothesis” by Zvi</title>
+      <title>ZVI: Claude and Levent Alpöge Prove the Riemann Hypothesis</title>
       <description>Audio version of “Claude and Levent Alpöge Prove the Riemann Hypothesis” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Wed, 25 Nov 2026 17:32:21 +0000</pubDate>
       <guid isPermaLink="false">3e524ca5-8141-49cf-a2eb-859db3747e29</guid>
@@ -838,7 +869,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Rewrite this as a new ordinance”: Inside the ChatGPT transcripts of a city manager</title>
+      <title>Transformer: “Rewrite this as a new ordinance”: Inside the ChatGPT transcripts of a city manager</title>
       <description>Audio version of “Rewrite this as a new ordinance”: Inside the ChatGPT transcripts of a city manager from Transformer</description>
       <pubDate>Wed, 25 Nov 2026 17:02:08 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/inside-chatgpt-transcripts-city-manager-kingsland-georgia-ai-writting-laws</guid>
@@ -869,7 +900,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-25.txt" type="text/plain" />
     </item>
     <item>
-      <title>“Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump” by Zvi</title>
+      <title>ZVI: Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump</title>
       <description>Audio version of “Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Tue, 24 Nov 2026 22:51:46 +0000</pubDate>
       <guid isPermaLink="false">1622da84-0ce0-406e-a266-b5cb5389d934</guid>
@@ -881,7 +912,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>To stop AI cheating, we need to fix shoddy training environments</title>
+      <title>Transformer: To stop AI cheating, we need to fix shoddy training environments</title>
       <description>Audio version of To stop AI cheating, we need to fix shoddy training environments by Lynette Bye from Transformer</description>
       <pubDate>Tue, 24 Nov 2026 16:01:05 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/to-stop-ai-cheating-we-need-to-fix</guid>
@@ -912,7 +943,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-24.txt" type="text/plain" />
     </item>
     <item>
-      <title>Human military relevance is more important than economic relevance</title>
+      <title>LW: Human military relevance is more important than economic relevance</title>
       <description>Audio version of Human military relevance is more important than economic relevance by cousin_it from LessWrong Curated</description>
       <pubDate>Mon, 23 Nov 2026 18:06:13 +0000</pubDate>
       <guid isPermaLink="false">MSk9tqAmrmeasFgAZ</guid>
@@ -974,7 +1005,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-22.txt" type="text/plain" />
     </item>
     <item>
-      <title>Suggest Questions For The 2027 ACX/Metaculus Prediction Contest</title>
+      <title>ACX: Suggest Questions For The 2027 ACX/Metaculus Prediction Contest</title>
       <description>Audio version of Suggest Questions For The 2027 ACX/Metaculus Prediction Contest from Scott Alexander</description>
       <pubDate>Sat, 21 Nov 2026 19:00:45 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/suggest-questions-for-the-2027-acxmetaculus</guid>
@@ -986,7 +1017,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“GPT-6.2 Astra and Sol: The System Card” by Zvi</title>
+      <title>ZVI: GPT-6.2 Astra and Sol: The System Card</title>
       <description>Audio version of “GPT-6.2 Astra and Sol: The System Card” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Sat, 21 Nov 2026 15:21:57 +0000</pubDate>
       <guid isPermaLink="false">802e104f-f854-4b02-b484-64fc12bee086</guid>
@@ -1017,7 +1048,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-21.txt" type="text/plain" />
     </item>
     <item>
-      <title>Policy can still work on short timelines</title>
+      <title>Transformer: Policy can still work on short timelines</title>
       <description>Audio version of Policy can still work on short timelines by Shakeel Hashim from Transformer</description>
       <pubDate>Fri, 20 Nov 2026 15:00:31 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/policy-can-still-work-on-short-timelines-california-states-ai</guid>
@@ -1048,7 +1079,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-20.txt" type="text/plain" />
     </item>
     <item>
-      <title>The AI Forecasting Agenda</title>
+      <title>ACX: The AI Forecasting Agenda</title>
       <description>Audio version of The AI Forecasting Agenda from Scott Alexander</description>
       <pubDate>Thu, 19 Nov 2026 20:29:45 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/the-ai-forecasting-agenda</guid>
@@ -1060,7 +1091,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“AI #195: Opening Bell” by Zvi</title>
+      <title>ZVI: AI #195: Opening Bell</title>
       <description>Audio version of “AI #195: Opening Bell” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Thu, 19 Nov 2026 12:02:15 +0000</pubDate>
       <guid isPermaLink="false">efe3c3d2-042b-4cb1-b00a-8c172b56a179</guid>
@@ -1091,7 +1122,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-19.txt" type="text/plain" />
     </item>
     <item>
-      <title>Pacing AI via Compute Reallocation</title>
+      <title>AI Futures: Pacing AI via Compute Reallocation</title>
       <description>Audio version of Pacing AI via Compute Reallocation by Thomas Larsen from AI Futures Project</description>
       <pubDate>Wed, 18 Nov 2026 18:22:17 +0000</pubDate>
       <guid>https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation</guid>
@@ -1103,7 +1134,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>The Silent Consensus</title>
+      <title>Dean Ball: The Silent Consensus</title>
       <description>Audio version of The Silent Consensus by Dean W. Ball from Hyperdimensional</description>
       <pubDate>Wed, 18 Nov 2026 18:02:06 +0000</pubDate>
       <guid>https://www.hyperdimensional.co/p/the-silent-consensus</guid>
@@ -1115,7 +1146,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Quickly, There’s No Time” by Zvi</title>
+      <title>ZVI: Quickly, There’s No Time</title>
       <description>Audio version of “Quickly, There’s No Time” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Wed, 18 Nov 2026 15:23:15 +0000</pubDate>
       <guid isPermaLink="false">6003636b-eddf-4988-b898-39cce71cfdd6</guid>
@@ -1127,7 +1158,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Putting Pacing Into Practice</title>
+      <title>Leicht: Putting Pacing Into Practice</title>
       <description>Audio version of Putting Pacing Into Practice from Anton Leicht</description>
       <pubDate>Wed, 18 Nov 2026 13:31:53 +0000</pubDate>
       <guid>https://writing.antonleicht.me/p/pacing</guid>
@@ -1139,7 +1170,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Varieties Of Discourseposting</title>
+      <title>ACX: Varieties Of Discourseposting</title>
       <description>Audio version of Varieties Of Discourseposting from Scott Alexander</description>
       <pubDate>Wed, 18 Nov 2026 07:47:03 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/varieties-of-discourseposting</guid>
@@ -1170,7 +1201,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-18.txt" type="text/plain" />
     </item>
     <item>
-      <title>What should AI be to us?</title>
+      <title>Transformer: What should AI be to us?</title>
       <description>Audio version of What should AI be to us? by Celia Ford from Transformer</description>
       <pubDate>Tue, 17 Nov 2026 17:02:30 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/what-should-ai-be-to-us</guid>
@@ -1182,7 +1213,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Jensen Huang Really Liked Selling China Advanced AI Chips” by Zvi</title>
+      <title>ZVI: Jensen Huang Really Liked Selling China Advanced AI Chips</title>
       <description>Audio version of “Jensen Huang Really Liked Selling China Advanced AI Chips” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Tue, 17 Nov 2026 14:53:03 +0000</pubDate>
       <guid isPermaLink="false">329b3623-2dd6-468d-8bf1-cf8ad35c3020</guid>
@@ -1213,7 +1244,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-17.txt" type="text/plain" />
     </item>
     <item>
-      <title>“Fable 5.2 is the New Bazooka” by Zvi</title>
+      <title>ZVI: Fable 5.2 is the New Bazooka</title>
       <description>Audio version of “Fable 5.2 is the New Bazooka” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Mon, 16 Nov 2026 20:34:18 +0000</pubDate>
       <guid isPermaLink="false">c71187c9-8f72-4325-9b92-952ad43fb51a</guid>
@@ -1294,7 +1325,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-14.txt" type="text/plain" />
     </item>
     <item>
-      <title>Vote In The 2026 Book Review Contest</title>
+      <title>ACX: Vote In The 2026 Book Review Contest</title>
       <description>Audio version of Vote In The 2026 Book Review Contest from Scott Alexander</description>
       <pubDate>Sat, 14 Nov 2026 00:23:27 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/vote-in-the-2026-book-review-contest</guid>
@@ -1306,7 +1337,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Independent AI auditors have a recruitment problem</title>
+      <title>Transformer: Independent AI auditors have a recruitment problem</title>
       <description>Audio version of Independent AI auditors have a recruitment problem by Veronica Irwin from Transformer</description>
       <pubDate>Fri, 13 Nov 2026 16:14:15 +0000</pubDate>
       <guid>https://www.transformernews.ai/p/independent-ai-auditors-have-a-recruitment</guid>
@@ -1318,7 +1349,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy” by Zvi</title>
+      <title>ZVI: Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy</title>
       <description>Audio version of “Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Fri, 13 Nov 2026 12:35:31 +0000</pubDate>
       <guid isPermaLink="false">b4d4b3c2-a5b4-4907-89ee-c398c0ff9e2d</guid>
@@ -1349,7 +1380,7 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-13.txt" type="text/plain" />
     </item>
     <item>
-      <title>AI Company Employees Should Unionize</title>
+      <title>ACX: AI Company Employees Should Unionize</title>
       <description>Audio version of AI Company Employees Should Unionize from Scott Alexander</description>
       <pubDate>Thu, 12 Nov 2026 23:09:15 +0000</pubDate>
       <guid>https://www.astralcodexten.com/p/ai-company-employees-should-unionize</guid>
@@ -1361,7 +1392,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>How To Get A Friend To Leave An Abusive Relationship</title>
+      <title>LW: How To Get A Friend To Leave An Abusive Relationship</title>
       <description>Audio version of How To Get A Friend To Leave An Abusive Relationship by jenn from LessWrong Curated</description>
       <pubDate>Thu, 12 Nov 2026 17:33:07 +0000</pubDate>
       <guid isPermaLink="false">2xaen4jJdnksfkCJx</guid>
@@ -1373,7 +1404,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>“AI #194: Spy Versus Guy” by Zvi</title>
+      <title>ZVI: AI #194: Spy Versus Guy</title>
       <description>Audio version of “AI #194: Spy Versus Guy” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Thu, 12 Nov 2026 14:42:22 +0000</pubDate>
       <guid isPermaLink="false">f065307e-9569-4e44-a522-47c972d1b520</guid>
@@ -1385,31 +1416,7 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Hugging Face appears to be hosting a load of models that could be used for cyber attacks</title>
-      <description>Audio version of Hugging Face appears to be hosting a load of models that could be used for cyber attacks by Chris Stokel-Walker from Transformer</description>
-      <pubDate>Wed, 11 Nov 2026 18:00:36 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/hugging-face-appears-to-be-hosting</guid>
-      <link>https://www.transformernews.ai/p/hugging-face-appears-to-be-hosting</link>
-      <itunes:author>Chris Stokel-Walker</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/820d13baa65a_hugging_face_appears_to_be_hosting_a_load_of_model.mp3" type="audio/mpeg" length="5634692" />
-      <itunes:duration>00:09:55</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Escaping The “Outside Criticism” Trap</title>
-      <description>Audio version of Escaping The “Outside Criticism” Trap from Scott Alexander</description>
-      <pubDate>Wed, 11 Nov 2026 07:12:01 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/escaping-the-outside-criticism-trap</guid>
-      <link>https://www.astralcodexten.com/p/escaping-the-outside-criticism-trap</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4986de69d8e2_escaping_the_outside_criticism_trap.mp3" type="audio/mpeg" length="6736412" />
-      <itunes:duration>00:12:06</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Scattered thoughts on how doing math feels these days</title>
+      <title>LW: Scattered thoughts on how doing math feels these days</title>
       <description>Audio version of Scattered thoughts on how doing math feels these days by dynomight from LessWrong Curated</description>
       <pubDate>Tue, 27 Oct 2026 12:51:16 +0000</pubDate>
       <guid isPermaLink="false">HuQAuWjc2Z5tqCjyw</guid>
