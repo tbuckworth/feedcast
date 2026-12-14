@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sun, 13 Dec 2026 05:34:08 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:33:14 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-14</title>
+      <description>Daily News Briefing - 2026-12-14
+
+Topics covered:
+- In Miami, Australia's prime minister, Anthony Albanese, has met the heads of OpenAI and Anthropic, including Anthropic's Dario Amodei
+- Britain is aiming bigger
+- The cost of Australia's AI-enhanced attack wave is now measurable
+- Anthropic published a survey of four hundred ninety thousand seventy-four Claude users, which it calls the largest qualitative study ever conducted
+- In Israel, thousands joined a violent anti-government protest chanting "death to Arabs." Five police officers were injured and thirty-two people were arrested
+- Serbia's factory explosion death toll has risen to fourteen, with seventeen hundred twenty-seven injured</description>
+      <pubDate>Mon, 14 Dec 2026 05:32:08 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-14</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/03aa5cc12d27_daily_news_briefing_-_2026-12-14.mp3" type="audio/mpeg" length="2762780" />
+      <itunes:duration>00:04:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-14.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Risk Rises For Anthropic’s Model 7</title>
+      <description>Audio version of “Risk Rises For Anthropic’s Model 7” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sun, 13 Dec 2026 13:41:45 +0000</pubDate>
+      <guid isPermaLink="false">0a30692a-db30-4709-b588-f9bfcb9ac7ef</guid>
+      <link>https://www.lesswrong.com/posts/3LcxnbcCbktgqypHd/risk-rises-for-anthropic-s-model-7</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/d9c8397a9bc0_risk_rises_for_anthropics_model_7_by_zvi.mp3" type="audio/mpeg" length="2497460" />
+      <itunes:duration>00:04:27</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-13</title>
       <description>Daily News Briefing - 2026-12-13
@@ -1361,37 +1392,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-13</title>
-      <description>Daily News Briefing - 2026-11-13
-
-Topics covered:
-- Jensen Huang is out at Nvidia
-- Huang has now agreed to testify in a closed-door session before Republican-led House committees, which had threatened a subpoena
-- The Guardian argues that Nvidia's real moat was Huang's opaque web of relationships, from sovereign AI deals with governments to financing the "neoclouds" that buy its chips
-- The neocloud model is showing strain elsewhere
-- On AI safety, Anna Wang, writing in a personal capacity on the Alignment Forum, proposes a legislated waiting period
-- Google replaced Gemini 3.8 Flash with Gemini 4 Hydrogen across its products, available immediately</description>
-      <pubDate>Fri, 13 Nov 2026 05:33:24 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-13</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/300f5073515c_daily_news_briefing_-_2026-11-13.mp3" type="audio/mpeg" length="3162188" />
-      <itunes:duration>00:05:36</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-13.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ACX: AI Company Employees Should Unionize</title>
-      <description>Audio version of AI Company Employees Should Unionize from Scott Alexander</description>
-      <pubDate>Thu, 12 Nov 2026 23:09:15 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/ai-company-employees-should-unionize</guid>
-      <link>https://www.astralcodexten.com/p/ai-company-employees-should-unionize</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4600eee4d2d4_ai_company_employees_should_unionize.mp3" type="audio/mpeg" length="6053588" />
-      <itunes:duration>00:10:41</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>LW: How To Get A Friend To Leave An Abusive Relationship</title>
       <description>Audio version of How To Get A Friend To Leave An Abusive Relationship by jenn from LessWrong Curated</description>
       <pubDate>Thu, 12 Nov 2026 17:33:07 +0000</pubDate>
@@ -1400,30 +1400,6 @@ Topics covered:
       <itunes:author>jenn</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/8ed300d4fc25_how_to_get_a_friend_to_leave_an_abusive_relationsh.mp3" type="audio/mpeg" length="2858708" />
       <itunes:duration>00:05:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: AI #194: Spy Versus Guy</title>
-      <description>Audio version of “AI #194: Spy Versus Guy” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Thu, 12 Nov 2026 14:42:22 +0000</pubDate>
-      <guid isPermaLink="false">f065307e-9569-4e44-a522-47c972d1b520</guid>
-      <link>https://www.lesswrong.com/posts/qKd9DvDMiYXxzAugk/ai-194-spy-versus-guy</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/407e3464ee44_ai_194_spy_versus_guy_by_zvi.mp3" type="audio/mpeg" length="2356700" />
-      <itunes:duration>00:04:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>LW: Scattered thoughts on how doing math feels these days</title>
-      <description>Audio version of Scattered thoughts on how doing math feels these days by dynomight from LessWrong Curated</description>
-      <pubDate>Tue, 27 Oct 2026 12:51:16 +0000</pubDate>
-      <guid isPermaLink="false">HuQAuWjc2Z5tqCjyw</guid>
-      <link>https://www.lesswrong.com/posts/HuQAuWjc2Z5tqCjyw/scattered-thoughts-on-how-doing-math-feels-these-days</link>
-      <itunes:author>dynomight</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/47e459503172_scattered_thoughts_on_how_doing_math_feels_these_d.mp3" type="audio/mpeg" length="9381116" />
-      <itunes:duration>00:16:58</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
