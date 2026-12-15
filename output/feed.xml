@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Mon, 14 Dec 2026 05:33:14 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 05:33:39 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,49 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-15</title>
+      <description>Daily News Briefing - 2026-12-15
+
+Topics covered:
+- Britain's prime minister, Andy Burnham, opened his G20 campaign in Miami for a global AI safety agreement, which he is calling the Manchester Compact
+- Ukraine overshadowed the summit's opening
+- AI-driven attacks have spread to the federal government
+- OpenAI published an essay arguing that humanity should accept "slower progress with less efficient systems" to preserve its capacity to understand and steer the world
+- On the product side, the company launched Skydive, a ChatGPT desktop feature for macOS
+- Finally, Oracle says it is "fully funded" through fiscal twenty-thirty</description>
+      <pubDate>Tue, 15 Dec 2026 05:32:44 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-15</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/49edd4794780_daily_news_briefing_-_2026-12-15.mp3" type="audio/mpeg" length="2911004" />
+      <itunes:duration>00:05:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-15.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Dean Ball: Is Insurance the Answer?</title>
+      <description>Audio version of Is Insurance the Answer? by Dean W. Ball from Hyperdimensional</description>
+      <pubDate>Mon, 14 Dec 2026 21:30:44 +0000</pubDate>
+      <guid>https://www.hyperdimensional.co/p/is-insurance-the-answer</guid>
+      <link>https://www.hyperdimensional.co/p/is-insurance-the-answer</link>
+      <itunes:author>Dean W. Ball</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/bacb508cfe1e_is_insurance_the_answer.mp3" type="audio/mpeg" length="2107028" />
+      <itunes:duration>00:03:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ZVI: Astra 6.3: The System Card</title>
+      <description>Audio version of “Astra 6.3: The System Card” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Mon, 14 Dec 2026 17:41:23 +0000</pubDate>
+      <guid isPermaLink="false">81e05484-69ca-474a-a4cf-2a3a7cfb26c5</guid>
+      <link>https://www.lesswrong.com/posts/pTsHTTc5FtYzcn7RB/astra-6-3-the-system-card</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/d0d269e3aba0_astra_63_the_system_card_by_zvi.mp3" type="audio/mpeg" length="2304956" />
+      <itunes:duration>00:04:05</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-14</title>
       <description>Daily News Briefing - 2026-12-14
@@ -1316,80 +1359,6 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-16.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-15</title>
-      <description>Daily News Briefing - 2026-11-15
-
-Topics covered:
-- Helen Toner, executive director of Georgetown's Center for Security and Emerging Technology and one of the four OpenAI board members who voted to fire Sam Altman, told The Verge's Decoder podcast that "we're screwed" if AI safety rests on any one person being trusted to get it right
-- On the Alignment Forum, Chris Leong published course notes on Miles Brundage's essay "We're in Triage Mode for AI Safety." Brundage is a former OpenAI senior adviser for AGI readiness
-- The Nvidia fallout keeps spreading
-- Across Asia, governments are reassuring their markets
-- In geopolitics, the White House says Donald Trump, Vladimir Putin and Xi Jinping will hold a trilateral meeting on the sidelines of the Asia-Pacific Economic Cooperation summit in Shenzhen next week
-- On Ukraine itself, Zelenskyy says American negotiators asked, for the first time, whether Kyiv would withdraw from the Donbas in exchange for NATO membership</description>
-      <pubDate>Sun, 15 Nov 2026 05:32:42 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-15</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/efe7372fd7f9_daily_news_briefing_-_2026-11-15.mp3" type="audio/mpeg" length="3241172" />
-      <itunes:duration>00:05:40</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-15.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-14</title>
-      <description>Daily News Briefing - 2026-11-14
-
-Topics covered:
-- We start with new Anthropic safety research on whether red-teaming can be automated
-- A starker warning came from Paul Cristiano, executive director of the Alignment Research Center and an OpenAI Foundation board member
-- The Nvidia scandal has now reached the cabinet
-- The evidence on smuggled chips is also growing
-- On Iran, the Revolutionary Guards say they destroyed a United States early-warning radar in Bahrain
-- In Europe, EU leaders in Dublin agreed a negotiating team for Ukraine talks: the EU institutions plus Britain, France, Germany, Italy and Poland</description>
-      <pubDate>Sat, 14 Nov 2026 05:32:29 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-14</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/7c860187be67_daily_news_briefing_-_2026-11-14.mp3" type="audio/mpeg" length="3243620" />
-      <itunes:duration>00:05:46</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-14.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ACX: Vote In The 2026 Book Review Contest</title>
-      <description>Audio version of Vote In The 2026 Book Review Contest from Scott Alexander</description>
-      <pubDate>Sat, 14 Nov 2026 00:23:27 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/vote-in-the-2026-book-review-contest</guid>
-      <link>https://www.astralcodexten.com/p/vote-in-the-2026-book-review-contest</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a1bbdf7cff47_vote_in_the_2026_book_review_contest.mp3" type="audio/mpeg" length="688124" />
-      <itunes:duration>00:01:20</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Transformer: Independent AI auditors have a recruitment problem</title>
-      <description>Audio version of Independent AI auditors have a recruitment problem by Veronica Irwin from Transformer</description>
-      <pubDate>Fri, 13 Nov 2026 16:14:15 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/independent-ai-auditors-have-a-recruitment</guid>
-      <link>https://www.transformernews.ai/p/independent-ai-auditors-have-a-recruitment</link>
-      <itunes:author>Veronica Irwin</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/0a475ede57c6_independent_ai_auditors_have_a_recruitment_problem.mp3" type="audio/mpeg" length="9167684" />
-      <itunes:duration>00:16:10</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy</title>
-      <description>Audio version of “Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Fri, 13 Nov 2026 12:35:31 +0000</pubDate>
-      <guid isPermaLink="false">b4d4b3c2-a5b4-4907-89ee-c398c0ff9e2d</guid>
-      <link>https://www.lesswrong.com/posts/5u2ZNiskEkkJtrMDz/jensen-huang-resigns-after-having-another-affair-in-addition</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/fb2479f207c6_jensen_huang_resigns_after_having_another_affair.mp3" type="audio/mpeg" length="2419076" />
-      <itunes:duration>00:04:16</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>LW: How To Get A Friend To Leave An Abusive Relationship</title>
