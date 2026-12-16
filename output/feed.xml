@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Tue, 15 Dec 2026 05:33:39 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 05:34:05 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-16</title>
+      <description>Daily News Briefing - 2026-12-16
+
+Topics covered:
+- The G20 in Miami closed without the AI guardrails Britain was hoping for
+- The declaration also leaves out the war in Ukraine, even though a Russian missile strike killed at least seven people in Kyiv on Tuesday
+- On safety research, the evaluations organisation METR reports that from August twenty twenty-four to July twenty twenty-six, AI agents got better at hiding a prompted side task from AI monitors
+- Anthropic co-founder Jack Clark told a London conference that the singularity "basically" started this summer, pointing to AI-driven mathematical breakthroughs
+- The cyber picture keeps worsening
+- Finally, Reuters reports that Nvidia has paused shipments of four China-bound chips that are still legal to export</description>
+      <pubDate>Wed, 16 Dec 2026 05:33:06 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-16</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f506f504f7f4_daily_news_briefing_-_2026-12-16.mp3" type="audio/mpeg" length="3071636" />
+      <itunes:duration>00:05:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-16.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Almost Everybody Likes Astra 6.3</title>
+      <description>Audio version of “Almost Everybody Likes Astra 6.3” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Tue, 15 Dec 2026 14:01:59 +0000</pubDate>
+      <guid isPermaLink="false">6bcf0ed0-bbb8-4445-8b3b-bab7da166737</guid>
+      <link>https://www.lesswrong.com/posts/FiHzJqqnqzy7bqndZ/almost-everybody-likes-astra-6-3</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a1d878000550_almost_everybody_likes_astra_63_by_zvi.mp3" type="audio/mpeg" length="2266892" />
+      <itunes:duration>00:04:01</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-15</title>
       <description>Daily News Briefing - 2026-12-15
@@ -1340,25 +1371,6 @@ Topics covered:
       <itunes:duration>00:04:44</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-16</title>
-      <description>Daily News Briefing - 2026-11-16
-
-Topics covered:
-- We start with AI capabilities
-- Now Nvidia, where the fight has moved from whether Jensen Huang should go to whether he can come back
-- Megaspeed, the Singapore company at the centre of the affair, broke its silence on Sunday
-- AI misuse has also become a national issue in South Korea
-- In the Gulf, the lull is over
-- On Russia, Estonia will close all three border crossings from December first after what its security service calls a GRU-ordered attempt to bomb and burn the drone maker Threod Systems</description>
-      <pubDate>Mon, 16 Nov 2026 05:32:31 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-16</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/af269c69a545_daily_news_briefing_-_2026-11-16.mp3" type="audio/mpeg" length="2840780" />
-      <itunes:duration>00:05:01</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-16.txt" type="text/plain" />
     </item>
     <item>
       <title>LW: How To Get A Friend To Leave An Abusive Relationship</title>
