@@ -11,7 +11,8 @@ dependencies = [
     "pyyaml>=6.0.0",
     "httpx>=0.27.0",
     "openai>=1.0.0",
-    "trafilatura>=2.0.0",
+    # Before 2.4.0, extracting pages in several threads corrupts memory.
+    "trafilatura>=2.4.0",
     "markdown>=3.5",
     "anthropic>=1.8.0",
     "matplotlib>=3.9",
