@@ -51,6 +51,9 @@ help: 10 of 15 processes crashed on 24 pages of unique names.
 - trafilatura 2.4.0 or later is required. On the 152 saved pages its text is
   nearly the same as 2.0.0's: the least similar page scored 0.96 (difflib ratio
   over words), and the same two pages were refused as too short. Of 56 live news
-  links, both versions read the same 49.
+  links, both versions read the same 49. The other seven are Alignment Forum
+  posts, which the site refuses to automated clients with a 429. 2.4.0 retries
+  a 429, so such a story can take 30 seconds to fall back to its blurb, where
+  2.0.0 gave up at once.
 - `update-feed.yml` runs Python unbuffered and with its fault handler on, so a
   crash in native code keeps the log and prints each thread's stack.
