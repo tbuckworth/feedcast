@@ -1,6 +1,8 @@
 """Two-call briefing: choose stories from blurbs, write from their full text."""
 
 import asyncio
+import multiprocessing
+import sys
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
@@ -136,6 +138,37 @@ def test_full_text_fetch_caps_length_and_keeps_blurb_on_failure(monkeypatch):
     got = asyncio.run(agg.fetch_full_text(arts))
     assert got == 1
     assert len(arts[0]["text"]) == 50 and "text" not in arts[1]
+
+
+def _page_of_unique_names(url: str) -> str:
+    """A long article in which every tag and attribute name is new to the parser."""
+    story = url.rsplit("/", 1)[1]
+    paragraphs = "".join(
+        f'<p data-{story}x{i}="v" a{story}y{i}="w">Sentence {i} of story {story} says something '
+        f"about the world. <t{story}z{i}>word</t{story}z{i}></p>" for i in range(1000))
+    return f"<html><head><title>Story {story}</title></head><body><article>{paragraphs}</article></body></html>"
+
+
+def _read_many_stories_at_once() -> None:
+    from src import extractor
+    # The download is the only network call; the extraction is trafilatura's own.
+    extractor.trafilatura.fetch_url = _page_of_unique_names
+    sys.setswitchinterval(1e-4)  # switch threads often, to meet the race in seconds
+    arts = _articles(80)
+    assert asyncio.run(_agg(FakeClient([])).fetch_full_text(arts)) == len(arts)
+
+
+def test_stories_read_at_the_same_time_do_not_corrupt_memory():
+    """trafilatura before 2.4.0 shared one lxml parser between threads, the
+    probable cause of docs/crash-incident-2026-12-17.md. The unique names make
+    the parser's name table grow while other threads read it. The stories are
+    read in a child process because a crash would kill pytest.
+    """
+    child = multiprocessing.get_context("spawn").Process(
+        target=_read_many_stories_at_once, daemon=True)
+    child.start()
+    child.join(timeout=120)
+    assert child.exitcode == 0
 
 
 def test_writer_input_has_full_text_for_chosen_and_headlines_for_the_rest():

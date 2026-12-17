@@ -3,6 +3,7 @@
 import os
 import re
 import subprocess
+import sys
 from itertools import product
 from pathlib import Path
 
@@ -378,6 +379,17 @@ def test_every_job_that_runs_python_shares_one_setup():
     assert wf["jobs"]["check-llm"]["steps"][1]["with"] == {"pipeline": False}
     assert "with" not in wf["jobs"]["update"]["steps"][1]
     assert "with" not in wf["jobs"]["narrate"]["steps"][1]
+
+
+def test_a_crash_in_native_code_leaves_its_log_and_a_traceback():
+    """The run that aborted on 2026-12-17 logged none of what it had printed."""
+    wf, _ = _workflow()
+    python_settings = {k: v for k, v in wf["env"].items() if k.startswith("PYTHON")}
+    crash = subprocess.run([sys.executable, "-c", "import os; print('phase 1'); os.abort()"],
+                           env=python_settings, capture_output=True, text=True)
+    assert crash.returncode != 0
+    assert crash.stdout == "phase 1\n"
+    assert "most recent call first" in crash.stderr
 
 
 def test_the_ffmpeg_packages_are_cached_between_runs():

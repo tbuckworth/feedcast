@@ -69,6 +69,10 @@ env:
   # a forced run or a preview. The guard never stops one, and it is a dev run
   # (FEEDCAST_TEST_RUN) unless notify_list is ticked. "true" or "false".
   ON_DEMAND: ${{ inputs.entry_url != '' || inputs.inject_url != '' || inputs.resend_report == true || inputs.force == true || inputs.preview_briefing == true }}
+  # A crash in native code loses whatever Python has buffered and prints no
+  # traceback. Print each line as it is written, and the stacks on a crash.
+  PYTHONUNBUFFERED: "1"
+  PYTHONFAULTHANDLER: "1"
 
 jobs:
   check-llm:
