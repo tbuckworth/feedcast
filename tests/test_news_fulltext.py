@@ -159,14 +159,15 @@ def _read_many_stories_at_once() -> None:
 
 
 def test_stories_read_at_the_same_time_do_not_corrupt_memory():
-    """trafilatura before 2.4.0 shared one lxml parser between threads, which
-    aborted the daily run on 2026-12-17. The unique names make the parser's
-    name table grow while other threads read it, which crashed 2.0.0 every
-    time. The stories are read in a child process because the crash kills it.
+    """trafilatura before 2.4.0 shared one lxml parser between threads, the
+    probable cause of docs/crash-incident-2026-12-17.md. The unique names make
+    the parser's name table grow while other threads read it. The stories are
+    read in a child process because a crash would kill pytest.
     """
-    child = multiprocessing.get_context("spawn").Process(target=_read_many_stories_at_once)
+    child = multiprocessing.get_context("spawn").Process(
+        target=_read_many_stories_at_once, daemon=True)
     child.start()
-    child.join()
+    child.join(timeout=120)
     assert child.exitcode == 0
 
 

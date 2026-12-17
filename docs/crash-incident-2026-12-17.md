@@ -1,4 +1,4 @@
-# Daily run aborted on 2026-12-17: page extraction corrupted memory
+# Daily run aborted on 2026-12-17 with a corrupt heap, probably from extracting pages in threads
 
 [Run 49984134860](https://github.com/tbuckworth/feedcast/actions/runs/49984134860)
 (desktop cron dispatch, 05:30 UTC) died in its "Run pipeline" step 21 seconds
