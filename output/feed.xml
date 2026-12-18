@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Fri, 18 Dec 2026 05:34:31 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 05:37:06 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -40,6 +40,30 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-18.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ACX: Load-Bearing</title>
+      <description>Audio version of Load-Bearing from Scott Alexander</description>
+      <pubDate>Thu, 17 Dec 2026 22:42:33 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/load-bearing</guid>
+      <link>https://www.astralcodexten.com/p/load-bearing</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/dfb9a5306f95_load-bearing.mp3" type="audio/mpeg" length="78404" />
+      <itunes:duration>00:00:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Transformer: AI’s best case scenario is wildly unpopular</title>
+      <description>Audio version of AI’s best case scenario is wildly unpopular by Celia Ford from Transformer</description>
+      <pubDate>Thu, 17 Dec 2026 18:00:32 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/ais-best-case-scenario-is-unpopular-utopia-dystopia-democracy</guid>
+      <link>https://www.transformernews.ai/p/ais-best-case-scenario-is-unpopular-utopia-dystopia-democracy</link>
+      <itunes:author>Celia Ford</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/1370637143bd_ais_best_case_scenario_is_wildly_unpopular.mp3" type="audio/mpeg" length="7898780" />
+      <itunes:duration>00:14:07</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>ZVI: AI #199: Lighting a Fire</title>
@@ -690,6 +714,18 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-04.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>LW: Probably Set Up Security Keys</title>
+      <description>Audio version of Probably Set Up Security Keys by jefftk from LessWrong Curated</description>
+      <pubDate>Fri, 04 Dec 2026 02:30:59 +0000</pubDate>
+      <guid isPermaLink="false">tquxZw73BZifo8sy7</guid>
+      <link>https://www.lesswrong.com/posts/tquxZw73BZifo8sy7/probably-set-up-security-keys</link>
+      <itunes:author>jefftk</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4427fcc0750a_probably_set_up_security_keys.mp3" type="audio/mpeg" length="2835572" />
+      <itunes:duration>00:05:07</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>ACX: Real Americans On AI</title>
