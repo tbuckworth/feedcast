@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Thu, 17 Dec 2026 05:41:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 05:34:31 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-18</title>
+      <description>Daily News Briefing - 2026-12-18
+
+Topics covered:
+- Commerce Secretary Howard Lutnick spent three hours before a hostile bipartisan Senate Banking panel over how Nvidia's most advanced export-restricted chips reached China
+- The BBC traces the global hacking surge largely to one tool, Artex
+- Consumer AI harms are piling up in court and online
+- On geopolitics, a State Department official called China's account of Trump saying Washington "does not support" Taiwan's leader "an inaccurate quote," adding that policy "has not changed." Volodymyr Zelenskyy called Trump's claim that Putin wants a deal and he doesn't "nonsense," saying Trump "is taking Russia's side," as the European Union extended sanctions on Moscow
+- Finally, the European Union fined TikTok about two billion dollars under the Digital Services Act, ordering it to disable infinite scroll and block minors from scrolling at night
+- Next month's draft chip-bricking rule will show whether Washington is ready to hand export enforcement to the hardware itself</description>
+      <pubDate>Fri, 18 Dec 2026 05:33:21 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-18</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/3dcda2352fe6_daily_news_briefing_-_2026-12-18.mp3" type="audio/mpeg" length="2690516" />
+      <itunes:duration>00:04:44</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-18.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: AI #199: Lighting a Fire</title>
+      <description>Audio version of “AI #199: Lighting a Fire” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Thu, 17 Dec 2026 14:02:36 +0000</pubDate>
+      <guid isPermaLink="false">2b8c9f10-64db-4bf4-8a3c-d986ba9c6c2a</guid>
+      <link>https://www.lesswrong.com/posts/3eXoQDGrpjY8xfkZi/ai-199-lighting-a-fire</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/77d000359215_ai_199_lighting_a_fire_by_zvi.mp3" type="audio/mpeg" length="2344436" />
+      <itunes:duration>00:04:09</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-17</title>
       <description>Daily News Briefing - 2026-12-17
@@ -1366,25 +1397,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-18</title>
-      <description>Daily News Briefing - 2026-11-18
-
-Topics covered:
-- California's lawsuit against OpenAI turns out to be bigger than first reported
-- Commercial agents are misbehaving too
-- On military misuse, the evaluation startup Vals found that frontier models from Anthropic, OpenAI, Google, DeepSeek and others routinely marked civilians and surrendering soldiers as targets in drone and satellite imagery
-- On the research side, Anthropic's Evan Hubinger, writing personally on the Alignment Forum, sets out four kinds of monitorability: control, training, auditing and diffuse
-- At Nvidia, chairman Harvey Jones says the board "does not intend to reinstate Jensen as CEO." That came hours after Huang said publicly he would be "honored" to return
-- Washington confirmed the Justice and Commerce Departments have investigated Megaspeed since twenty twenty-four</description>
-      <pubDate>Wed, 18 Nov 2026 05:32:42 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-18</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c3b159fe82a1_daily_news_briefing_-_2026-11-18.mp3" type="audio/mpeg" length="3502628" />
-      <itunes:duration>00:06:14</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-18.txt" type="text/plain" />
-    </item>
-    <item>
       <title>Transformer: What should AI be to us?</title>
       <description>Audio version of What should AI be to us? by Celia Ford from Transformer</description>
       <pubDate>Tue, 17 Nov 2026 17:02:30 +0000</pubDate>
@@ -1393,18 +1405,6 @@ Topics covered:
       <itunes:author>Celia Ford</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/22a9507e8bb0_what_should_ai_be_to_us.mp3" type="audio/mpeg" length="8587364" />
       <itunes:duration>00:15:22</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: Jensen Huang Really Liked Selling China Advanced AI Chips</title>
-      <description>Audio version of “Jensen Huang Really Liked Selling China Advanced AI Chips” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Tue, 17 Nov 2026 14:53:03 +0000</pubDate>
-      <guid isPermaLink="false">329b3623-2dd6-468d-8bf1-cf8ad35c3020</guid>
-      <link>https://www.lesswrong.com/posts/T3oJfyHEy6uLEJ9FB/jensen-huang-really-liked-selling-china-advanced-ai-chips</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/bb5960fd6e1e_jensen_huang_really_liked_selling_china_advanced.mp3" type="audio/mpeg" length="2383076" />
-      <itunes:duration>00:04:11</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
