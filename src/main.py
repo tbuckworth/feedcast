@@ -23,7 +23,7 @@ from .feed import Episode, FeedGenerator
 from .fulltext import enrich_entry
 from .html_text import clean_html
 from .lesswrong import posted_at
-from . import notices
+from . import notices, substack
 from .market_charts import market_notes_for_report
 from .markets import MarketRules, MarketScout, spoken_briefing
 from .mathiness import MathsVerdict, assess
@@ -484,7 +484,7 @@ async def async_main(config_path: Path | None = None) -> None:
     if options.inject_url:
         await _inject(run)
     else:
-        fetched = await _fetch_new_entries(run)
+        fetched = await _leave_out_subscriber_only(run, await _fetch_new_entries(run))
         _take_newest(run, fetched)
         if options.reprocess_entry:
             await _find_reprocessed(run, replaced)
@@ -600,6 +600,47 @@ async def _fetch_new_entries(run: Run) -> list[tuple[FeedConfig, list[FeedEntry]
         print(f"  {fc.name}: {len(result)} new entries")
         fetched.append((fc, result))
     return fetched
+
+
+async def _leave_out_subscriber_only(
+        run: Run, fetched: list[tuple[FeedConfig, list[FeedEntry]]],
+) -> list[tuple[FeedConfig, list[FeedEntry]]]:
+    """Drop the new posts of Substack feeds that only subscribers may read.
+
+    Such a post's feed body is its title and a "Read more" link, or a preview,
+    never the post (src/substack.py). This runs before _take_newest, which
+    narrates one post per feed a run: a paid post left in would hold back the
+    free one before it, which can age out of the window while it waits. Only
+    these few new posts are asked about, not every post a feed lists, because
+    Substack refuses a client that asks too often. A post Substack cannot
+    answer for is held back, named in the email, and new again on the next
+    run; the feed's other posts go on. A reprocess, which narrates the post it
+    names, is not asked about.
+    """
+    kept = []
+    for fc, entries in fetched:
+        public = []
+        for e in entries:
+            if e.generator != substack.GENERATOR:
+                public.append(e)
+                continue
+            try:
+                who = await asyncio.to_thread(substack.audience, e.link)
+            except (httpx.HTTPError, ValueError) as exc:
+                # The first line only: httpx adds a second, a link to MDN's page on the status.
+                first_line = str(exc).split("\n")[0][:160]
+                note = (f"{fc.name}: {e.title} held back for the next run: could not ask "
+                        f"Substack who may read it ({type(exc).__name__}: {first_line})")
+                print(f"  Warning: {note}")
+                notices.add(note)
+                continue
+            if who == substack.PUBLIC:
+                public.append(e)
+            else:
+                print(f"  {fc.name}: leaving out {e.title}: for subscribers only "
+                      f"(Substack audience {who!r}) <{e.link}>")
+        kept.append((fc, public))
+    return kept
 
 
 def _take_newest(run: Run, fetched: list[tuple[FeedConfig, list[FeedEntry]]]) -> None:

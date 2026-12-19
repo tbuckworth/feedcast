@@ -2,9 +2,10 @@
 
 `python -m src.main` runs the pipeline in three phases:
 
-1. Collect. Fetch every feed in config.yaml in parallel and take each feed's
-   newest unseen entry within `max_age_hours`, deduplicating by id, by link
-   and by text in config order. Add the entries that failed on earlier runs
+1. Collect. Fetch every feed in config.yaml in parallel, leave out the new
+   posts a Substack publication keeps for its subscribers, and take each
+   feed's newest unseen entry within `max_age_hours`, deduplicating by id, by
+   link and by text in config order. Add the entries that failed on earlier runs
    (table `failed_entries`, found again with the age cutoff off, up to
    `FeedMonitor.MAX_ATTEMPTS` attempts) and write the day's news briefing.
    Then link rather than narrate posts too mathematical to follow by ear, and
@@ -36,6 +37,7 @@ The modules, roughly in the order a run uses them:
 - env: on/off switches read from the environment.
 - monitor: feed fetching, and the SQLite database (data/posts.db) that holds the run state.
 - duplicates: whether two posts are one text published twice.
+- substack: who may read a Substack post: everyone, or only subscribers.
 - lesswrong: a LessWrong or Alignment Forum post's markdown, posting date and authors' full names, over GraphQL.
 - extractor: an article's text and metadata from any URL, for injected URLs.
 - news: the daily news briefing, from the configured news sources.

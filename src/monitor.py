@@ -134,6 +134,10 @@ class FeedEntry:
     # The briefing's prediction-market context (MarketContext.to_dict()), for
     # the email's market notes and for not reporting a move twice.
     markets: Optional[dict] = None
+    # What the entry's feed names as its <generator>, if anything: "Substack"
+    # for a Substack publication, whose post API says who may read the post
+    # (src/substack.py).
+    generator: Optional[str] = None
 
 
 def entry_to_dict(entry: FeedEntry) -> dict:
@@ -655,6 +659,7 @@ class FeedMonitor:
         feed = feedparser.parse(url)
         if warn_if_dead(feed, feed_name, url) and feed_name not in self.dead_feeds:
             self.dead_feeds.append(feed_name)
+        generator = feed.feed.get("generator")
         entries = []
         # feedparser hands back naive UTC, so the cutoff must be naive UTC too.
         # datetime.now() here silently skewed the window by the machine's UTC
@@ -740,6 +745,7 @@ class FeedMonitor:
                     feed_name=feed_name,
                     authors=authors,
                     feed_date=published,
+                    generator=generator,
                 )
             )
 

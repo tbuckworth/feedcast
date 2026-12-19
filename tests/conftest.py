@@ -178,10 +178,15 @@ def feed_xml(*items: tuple[str, datetime | None]) -> str:
     return rss("Test feed", *entries)
 
 
-def rss(title: str, *items: str) -> str:
-    """An RSS document holding `items`, each one RSS <item> element."""
+def rss(title: str, *items: str, generator: str | None = None) -> str:
+    """An RSS document holding `items`, each one RSS <item> element.
+
+    `generator` is what the channel's <generator> names, if anything: a
+    Substack publication's feed names "Substack".
+    """
+    made_by = f"<generator>{generator}</generator>" if generator else ""
     return ("<?xml version='1.0'?><rss version='2.0'><channel>"
-            f"<title>{title}</title>" + "".join(items) + "</channel></rss>")
+            f"<title>{title}</title>{made_by}" + "".join(items) + "</channel></rss>")
 
 
 class FakeTts:
@@ -411,10 +416,11 @@ class Pipeline:
         self.answer = lambda request: httpx.Response(404)
         self.monitor = FeedMonitor(root / "data" / "posts.db")
 
-    def feed(self, name: str, *items: str, mode: str = "verbatim") -> None:
+    def feed(self, name: str, *items: str, mode: str = "verbatim",
+             generator: str | None = None) -> None:
         path = self.root / "feeds" / f"{name}.xml"
         path.parent.mkdir(exist_ok=True)
-        path.write_text(rss(name, *items))
+        path.write_text(rss(name, *items, generator=generator))
         self.feeds.append({"name": name, "title_prefix": name, "url": str(path), "mode": mode})
 
     def news(self, *items: str) -> None:
@@ -480,7 +486,8 @@ def pipeline(tmp_path, monkeypatch, routes, narrator, tts, smtp):
         return real_send(report, **kw)
     monkeypatch.setattr(main, "send_report", send_report)
 
-    # Every HTTP request goes to the test: LessWrong's GraphQL and ntfy.
+    # Every HTTP request goes to the test: LessWrong's GraphQL, Substack's post
+    # API and ntfy.
     lesswrong._graphql_markdown.cache_clear()
     real_client = httpx.AsyncClient
 
@@ -488,12 +495,16 @@ def pipeline(tmp_path, monkeypatch, routes, narrator, tts, smtp):
         p.requests.append(request)
         return p.answer(request)
 
-    def post(url, **kw):
-        with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-            return client.post(url, **kw)
+    def request(method):
+        """httpx's module-level `method` (httpx.get, httpx.post), answered by the test."""
+        def send(url, **kw):
+            with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+                return client.request(method, url, **kw)
+        return send
     monkeypatch.setattr(httpx, "AsyncClient", lambda *a, **kw: real_client(
         *a, transport=httpx.MockTransport(handle), **kw))
-    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(httpx, "post", request("POST"))
+    monkeypatch.setattr(httpx, "get", request("GET"))
     real_parse = feedparser.parse
 
     def parse(url, *a, **kw):
