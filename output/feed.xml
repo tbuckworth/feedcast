@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 19 Dec 2026 05:34:30 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 05:37:46 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -50,6 +50,30 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/6f0aa5c49785_state_attorneys_general_sue_to_halt_ai_rd_by_zv.mp3" type="audio/mpeg" length="2820740" />
       <itunes:duration>00:05:00</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ACX Survey Results 2026</title>
+      <description>Audio version of ACX Survey Results 2026 from Scott Alexander</description>
+      <pubDate>Fri, 18 Dec 2026 22:13:43 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/acx-survey-results-2026</guid>
+      <link>https://www.astralcodexten.com/p/acx-survey-results-2026</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/d52f0e140ad6_acx_survey_results_2026.mp3" type="audio/mpeg" length="3259508" />
+      <itunes:duration>00:05:50</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Transformer: Anthropic is starting to look like the bad guy</title>
+      <description>Audio version of Anthropic is starting to look like the bad guy by Shakeel Hashim from Transformer</description>
+      <pubDate>Fri, 18 Dec 2026 16:02:02 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/anthropic-is-starting-to-look-like-clark-rsi-amodei-ai-risk</guid>
+      <link>https://www.transformernews.ai/p/anthropic-is-starting-to-look-like-clark-rsi-amodei-ai-risk</link>
+      <itunes:author>Shakeel Hashim</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c10ec5497d31_anthropic_is_starting_to_look_like_the_bad_guy.mp3" type="audio/mpeg" length="23265908" />
+      <itunes:duration>00:40:40</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
