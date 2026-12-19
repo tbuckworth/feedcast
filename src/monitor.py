@@ -14,6 +14,7 @@ import feedparser
 from .bundle import bundle_path
 from .duplicates import same_text, word_runs
 from .html_text import drop_blocks
+from .substack import is_substack_feed
 
 
 MAX_AUTHORS = 5
@@ -134,6 +135,10 @@ class FeedEntry:
     # The briefing's prediction-market context (MarketContext.to_dict()), for
     # the email's market notes and for not reporting a move twice.
     markets: Optional[dict] = None
+    # Whether the entry came from a Substack publication's feed, whose post
+    # API says who may read it (src/substack.py). Set by fetch_feed, for the
+    # check main makes before choosing what to narrate.
+    substack: bool = False
 
 
 def entry_to_dict(entry: FeedEntry) -> dict:
@@ -655,6 +660,7 @@ class FeedMonitor:
         feed = feedparser.parse(url)
         if warn_if_dead(feed, feed_name, url) and feed_name not in self.dead_feeds:
             self.dead_feeds.append(feed_name)
+        on_substack = is_substack_feed(feed)
         entries = []
         # feedparser hands back naive UTC, so the cutoff must be naive UTC too.
         # datetime.now() here silently skewed the window by the machine's UTC
@@ -740,6 +746,7 @@ class FeedMonitor:
                     feed_name=feed_name,
                     authors=authors,
                     feed_date=published,
+                    substack=on_substack,
                 )
             )
 
