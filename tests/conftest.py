@@ -495,17 +495,16 @@ def pipeline(tmp_path, monkeypatch, routes, narrator, tts, smtp):
         p.requests.append(request)
         return p.answer(request)
 
-    def post(url, **kw):
-        with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-            return client.post(url, **kw)
-
-    def get(url, **kw):
-        with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-            return client.get(url, **kw)
+    def request(method):
+        """httpx's module-level `method` (httpx.get, httpx.post), answered by the test."""
+        def send(url, **kw):
+            with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+                return client.request(method, url, **kw)
+        return send
     monkeypatch.setattr(httpx, "AsyncClient", lambda *a, **kw: real_client(
         *a, transport=httpx.MockTransport(handle), **kw))
-    monkeypatch.setattr(httpx, "post", post)
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(httpx, "post", request("POST"))
+    monkeypatch.setattr(httpx, "get", request("GET"))
     real_parse = feedparser.parse
 
     def parse(url, *a, **kw):

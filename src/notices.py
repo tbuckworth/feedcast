@@ -6,7 +6,8 @@ markets.py a skipped market scan, failed market calls and cause lookups, and
 markets left out for want of a resolution sentence, market_charts.py market
 notes left out, lesswrong.py a failed date lookup, digest.py a failed digest,
 main.py an episode with passages narrated un-normalised, a post narrated from
-its feed body for want of LessWrong markdown, and a failed ntfy push. A backup
+its feed body for want of LessWrong markdown, a post held back because
+Substack could not say who may read it, and a failed ntfy push. A backup
 that quietly serves for weeks is a primary that has quietly died, so each one
 is worth a line.
 

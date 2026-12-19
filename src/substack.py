@@ -35,11 +35,6 @@ _POST_PATH = re.compile(r"/p/([^/]+)/?")
 _HEADERS = {"User-Agent": "Mozilla/5.0 (feedcast)"}
 
 
-def is_substack_feed(feed) -> bool:
-    """Whether a feedparser result is a Substack publication's feed."""
-    return feed.feed.get("generator") == GENERATOR
-
-
 def post_api_url(link: str) -> str:
     """The post API URL for the Substack post at `link` (https://<host>/p/<slug>)."""
     parts = urlsplit(link)

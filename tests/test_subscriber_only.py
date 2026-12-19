@@ -90,29 +90,34 @@ def test_a_feed_not_on_substack_is_not_asked(pipeline):
 
 
 @pytest.mark.parametrize("failure", [429, {}], ids=["refused", "no audience"])
-def test_a_feed_substack_cannot_answer_for_waits_for_the_next_run(pipeline, failure):
-    """Not knowing who may read a post is not "everyone": the feed's posts wait.
+def test_a_post_substack_cannot_answer_for_waits_for_the_next_run(pipeline, failure):
+    """Not knowing who may read a post is not "everyone": the post waits.
 
-    The feed is listed with the sources that returned nothing, as one that
-    could not be fetched is, and its posts are new again on the next run.
+    The email names it, the feed's other posts go on, and it is new again on
+    the next run.
     """
-    pipeline.feed("ACX", item("Paradoxes Of Prescriptivism", ACX + "paradoxes"),
-                  generator="Substack")
+    pipeline.feed("ACX", item("Paradoxes Of Prescriptivism", ACX + "paradoxes", hours_ago=5),
+                  item("Load-Bearing", ACX + "load-bearing"), generator="Substack")
     if failure == 429:
-        pipeline.answer = post_api({"paradoxes": 429})
+        pipeline.answer = post_api({"paradoxes": "everyone", "load-bearing": 429})
         reason = "HTTPStatusError: Client error '429 Too Many Requests'"
     else:
-        pipeline.answer = lambda request: httpx.Response(200, json=failure)
-        reason = f"ValueError: Substack's post API gave no audience for {ACX}paradoxes"
-    email = pipeline.run()
-    (source,) = listed(email, "Sources that returned nothing:")
-    assert source.startswith(f"ACX (could not ask Substack who may read its posts: {reason}")
-    assert "\n" not in source      # httpx's second line, a link to MDN, is left out
-    assert not pipeline.monitor.is_processed(link=ACX + "paradoxes")
-
-    pipeline.answer = post_api({"paradoxes": "everyone"})
+        answer = post_api({"paradoxes": "everyone"})
+        pipeline.answer = lambda request: (httpx.Response(200, json=failure)
+                                           if "load-bearing" in request.url.path
+                                           else answer(request))
+        reason = f"ValueError: Substack's post API gave no audience for {ACX}load-bearing"
     email = pipeline.run()
     assert "\nNew episode:\n* Paradoxes Of Prescriptivism\n" in email
+    (note,) = listed(email, "Fallbacks and skips this run:")
+    assert note.startswith("ACX: Load-Bearing held back for the next run: could not ask "
+                           f"Substack who may read it ({reason}")
+    assert "\n" not in note      # httpx's second line, a link to MDN, is left out
+    assert not pipeline.monitor.is_processed(link=ACX + "load-bearing")
+
+    pipeline.answer = post_api({"load-bearing": "everyone"})
+    email = pipeline.run()
+    assert "\nNew episode:\n* Load-Bearing\n" in email
 
 
 @pytest.mark.parametrize("link", [ACX + "load-bearing", ACX + "load-bearing/"])

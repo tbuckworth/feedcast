@@ -612,29 +612,34 @@ async def _leave_out_subscriber_only(
     narrates one post per feed a run: a paid post left in would hold back the
     free one before it, which can age out of the window while it waits. Only
     these few new posts are asked about, not every post a feed lists, because
-    Substack refuses a client that asks too often. A feed Substack cannot
-    answer for is treated as one that could not be fetched: the email lists
-    it, and its posts are new again on the next run. A reprocess, which
-    narrates the post it names, is not asked about.
+    Substack refuses a client that asks too often. A post Substack cannot
+    answer for is held back, named in the email, and new again on the next
+    run; the feed's other posts go on. A reprocess, which narrates the post it
+    names, is not asked about.
     """
     kept = []
     for fc, entries in fetched:
-        try:
-            audiences = [await asyncio.to_thread(substack.audience, e.link) if e.substack
-                         else substack.PUBLIC for e in entries]
-        except (httpx.HTTPError, ValueError) as exc:
-            # The first line only: httpx adds a second, a link to MDN's page on the status.
-            first_line = str(exc).split("\n")[0][:160]
-            why = (f"could not ask Substack who may read its posts: "
-                   f"{type(exc).__name__}: {first_line}")
-            print(f"  Warning: {fc.name}: {why}")
-            run.dead_sources.append(f"{fc.name} ({why})")
-            continue
-        for e, who in zip(entries, audiences):
-            if who != substack.PUBLIC:
+        public = []
+        for e in entries:
+            if e.generator != substack.GENERATOR:
+                public.append(e)
+                continue
+            try:
+                who = await asyncio.to_thread(substack.audience, e.link)
+            except (httpx.HTTPError, ValueError) as exc:
+                # The first line only: httpx adds a second, a link to MDN's page on the status.
+                first_line = str(exc).split("\n")[0][:160]
+                note = (f"{fc.name}: {e.title} held back for the next run: could not ask "
+                        f"Substack who may read it ({type(exc).__name__}: {first_line})")
+                print(f"  Warning: {note}")
+                notices.add(note)
+                continue
+            if who == substack.PUBLIC:
+                public.append(e)
+            else:
                 print(f"  {fc.name}: leaving out {e.title}: for subscribers only "
                       f"(Substack audience {who!r}) <{e.link}>")
-        kept.append((fc, [e for e, who in zip(entries, audiences) if who == substack.PUBLIC]))
+        kept.append((fc, public))
     return kept
 
 
