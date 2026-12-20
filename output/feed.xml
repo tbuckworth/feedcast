@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 19 Dec 2026 05:37:46 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 05:33:43 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-20</title>
+      <description>Daily News Briefing - 2026-12-20
+
+Topics covered:
+- Anthropic is deliberately limiting what its own models will do for AI research, and the backlash is fierce
+- On the interpretability front, Andrew Mack of Principles of Intelligence introduced SEAM, a weight-sparse architecture whose cost stays roughly flat as width grows
+- The AI-enabled hacking wave is stretching defenders past capacity
+- Europe's hybrid war with Moscow is sharpening
+- Finally, AI in critical infrastructure is drawing scrutiny closer to home
+- Anthropic's bet now is whether governments will turn its voluntary brakes into rules for everyone, or leave it standing alone</description>
+      <pubDate>Sun, 20 Dec 2026 05:32:29 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-20</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/390f91754f5d_daily_news_briefing_-_2026-12-20.mp3" type="audio/mpeg" length="3072812" />
+      <itunes:duration>00:05:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-20.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Trying to Avoid RSI and Misalignment</title>
+      <description>Audio version of “Trying to Avoid RSI and Misalignment” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sat, 19 Dec 2026 15:51:40 +0000</pubDate>
+      <guid isPermaLink="false">2833f29d-de0f-424f-8abc-6c1180dca4c2</guid>
+      <link>https://www.lesswrong.com/posts/hRfBFBkCDAQb64pfH/trying-to-avoid-rsi-and-misalignment</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/44888f4aa1d1_trying_to_avoid_rsi_and_misalignment_by_zvi.mp3" type="audio/mpeg" length="2696852" />
+      <itunes:duration>00:04:44</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-19</title>
       <description>Daily News Briefing - 2026-12-19
@@ -97,18 +128,6 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-18.txt" type="text/plain" />
     </item>
     <item>
-      <title>ACX: Load-Bearing</title>
-      <description>Audio version of Load-Bearing from Scott Alexander</description>
-      <pubDate>Thu, 17 Dec 2026 22:42:33 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/load-bearing</guid>
-      <link>https://www.astralcodexten.com/p/load-bearing</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/dfb9a5306f95_load-bearing.mp3" type="audio/mpeg" length="78404" />
-      <itunes:duration>00:00:10</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>Transformer: AI’s best case scenario is wildly unpopular</title>
       <description>Audio version of AI’s best case scenario is wildly unpopular by Celia Ford from Transformer</description>
       <pubDate>Thu, 17 Dec 2026 18:00:32 +0000</pubDate>
@@ -152,18 +171,6 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-17.txt" type="text/plain" />
     </item>
     <item>
-      <title>ACX: Supplements I’ve Stuck With</title>
-      <description>Audio version of Supplements I’ve Stuck With from Scott Alexander</description>
-      <pubDate>Thu, 17 Dec 2026 01:58:39 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/supplements-ive-stuck-with</guid>
-      <link>https://www.astralcodexten.com/p/supplements-ive-stuck-with</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4a01dd8c2e2e_supplements_ive_stuck_with.mp3" type="audio/mpeg" length="97244" />
-      <itunes:duration>00:00:12</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>ZVI: Dario Amodei Downplays Misalignment and Existential AI Risks</title>
       <description>Audio version of “Dario Amodei Downplays Misalignment and Existential AI Risks” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Wed, 16 Dec 2026 12:13:49 +0000</pubDate>
@@ -193,18 +200,6 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-16.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ACX: Why Catholic Conversions In Tech?</title>
-      <description>Audio version of Why Catholic Conversions In Tech? from Scott Alexander</description>
-      <pubDate>Wed, 16 Dec 2026 02:03:33 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/why-catholic-conversions-in-tech</guid>
-      <link>https://www.astralcodexten.com/p/why-catholic-conversions-in-tech</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/15a9738a4337_why_catholic_conversions_in_tech.mp3" type="audio/mpeg" length="115076" />
-      <itunes:duration>00:00:14</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>Transformer: ‘Unverifiable’ tasks won’t stop AI progress</title>
@@ -1405,30 +1400,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/c20971a473f1_ai_195_opening_bell_by_zvi.mp3" type="audio/mpeg" length="2393252" />
       <itunes:duration>00:04:13</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ACX: Varieties Of Discourseposting</title>
-      <description>Audio version of Varieties Of Discourseposting from Scott Alexander</description>
-      <pubDate>Wed, 18 Nov 2026 07:47:03 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/varieties-of-discourseposting</guid>
-      <link>https://www.astralcodexten.com/p/varieties-of-discourseposting</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/389c2fcb6542_varieties_of_discourseposting.mp3" type="audio/mpeg" length="5829308" />
-      <itunes:duration>00:10:28</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>LW: How To Get A Friend To Leave An Abusive Relationship</title>
-      <description>Audio version of How To Get A Friend To Leave An Abusive Relationship by jenn from LessWrong Curated</description>
-      <pubDate>Thu, 12 Nov 2026 17:33:07 +0000</pubDate>
-      <guid isPermaLink="false">2xaen4jJdnksfkCJx</guid>
-      <link>https://www.lesswrong.com/posts/2xaen4jJdnksfkCJx/how-to-get-a-friend-to-leave-an-abusive-relationship</link>
-      <itunes:author>jenn</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/8ed300d4fc25_how_to_get_a_friend_to_leave_an_abusive_relationsh.mp3" type="audio/mpeg" length="2858708" />
-      <itunes:duration>00:05:08</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
