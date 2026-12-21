@@ -49,7 +49,9 @@ from .chunking import drop_sentences, ends_a_sentence, sentences
 from .llm import complete, complete_with_web_search, extract_json
 
 POLYMARKET = "https://gamma-api.polymarket.com"
-POLY_CLOB = "https://clob.polymarket.com"
+# Price histories. The CLOB's /prices-history, which served them until
+# 11 Dec 2026, now answers 410 Gone and names this as its replacement.
+POLY_DATA = "https://data-api.polymarket.com/v2"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 MANIFOLD = "https://api.manifold.markets/v0"
 HEADERS = {"User-Agent": "feedcast (https://github.com/tbuckworth/feedcast)"}
@@ -273,36 +275,43 @@ async def manifold_rules(client: httpx.AsyncClient, market_id: str) -> str:
 class Resolution:
     """How finely a price history is fetched, and from when, in each platform's terms."""
 
-    polymarket_minutes: int       # Polymarket's `fidelity`: minutes between points
-    polymarket_whole_life: bool   # Polymarket's whole life (interval=max), not from `since`
+    polymarket_interval: str          # Polymarket's window: "1m" (the last 30 days) or "max"
+    polymarket_bucket_seconds: int    # Polymarket's `bucket_seconds`: seconds between points
     kalshi_minutes: int           # Kalshi's candlestick period
     manifold_pages: int           # pages of 1,000 Manifold bets, newest first
 
 
 # The 30-day history the writer's odds are read from.
-HOURLY = Resolution(polymarket_minutes=60, polymarket_whole_life=False, kalshi_minutes=60,
+HOURLY = Resolution(polymarket_interval="1m", polymarket_bucket_seconds=3600, kalshi_minutes=60,
                     manifold_pages=1)
 # The charts' line over a market's whole life: about two points a day. Three
 # pages of Manifold bets reach back far enough for all but the busiest markets.
-WHOLE_LIFE = Resolution(polymarket_minutes=720, polymarket_whole_life=True, kalshi_minutes=1440,
-                        manifold_pages=3)
+# Polymarket keeps twelve-hour points for a market's whole life, and finer
+# ones for the last 30 days only.
+WHOLE_LIFE = Resolution(polymarket_interval="max", polymarket_bucket_seconds=43200,
+                        kalshi_minutes=1440, manifold_pages=3)
 
 
 async def _fetch_points(client: httpx.AsyncClient, market: Market, since: datetime,
                         resolution: Resolution) -> list:
     """The market's prices from `since` to now, oldest first, as [(datetime, prob)].
 
-    Polymarket's whole-life history may start before `since`, and Manifold's
-    keeps the last bet before `since` as the window's starting price. Raises on
-    a failed request and on a platform it does not know.
+    Polymarket's history is fetched for the resolution's window and cut to
+    `since`: its absolute ranges span at most 15 days. Manifold's keeps the
+    last bet before `since` as the window's starting price. Raises on a failed
+    request, on a Polymarket history longer than one page, and on a platform
+    it does not know.
     """
     if market.platform == "Polymarket":
-        window = ({"interval": "max"} if resolution.polymarket_whole_life
-                  else {"startTs": int(since.timestamp())})
-        data = await _get(client, f"{POLY_CLOB}/prices-history", market=market.history_ref,
-                          **window, fidelity=resolution.polymarket_minutes)
-        points = [(datetime.fromtimestamp(h["t"], tz=timezone.utc), float(h["p"]))
-                  for h in data.get("history") or []]
+        data = await _get(client, f"{POLY_DATA}/prices-history", token_id=market.history_ref,
+                          interval=resolution.polymarket_interval,
+                          bucket_seconds=resolution.polymarket_bucket_seconds)
+        # A page holds 10,000 points; a year of twelve-hour points is 730.
+        if (data.get("pagination") or {}).get("has_more"):
+            raise ValueError(f"Polymarket's price history for {market.key} runs past one page")
+        points = [(datetime.fromtimestamp(h["timestamp"], tz=timezone.utc), float(h["price"]))
+                  for h in data.get("data") or []]
+        points = [pt for pt in points if pt[0] >= since]
     elif market.platform == "Kalshi":
         series, ticker = market.history_ref.split("|", 1)
         data = await _get(client, f"{KALSHI}/series/{series}/markets/{ticker}/candlesticks",

@@ -465,6 +465,14 @@ def _secs(when: datetime) -> int:
     return int(when.timestamp())
 
 
+def _polymarket_history(points: list[tuple[datetime, float]], has_more: bool = False) -> dict:
+    """Polymarket's data API reply to /v2/prices-history, as documented and as it answered on 21 Dec 2026."""
+    return {"data": [{"timestamp": _secs(t), "price": p, "resolution_seconds": 3600}
+                     for t, p in points],
+            "pagination": {"limit": 10000, "offset": 0, "has_more": has_more,
+                           "next_cursor": "c2" if has_more else None}}
+
+
 class TestPriceHistories:
     """Each platform's price history, as read from its own API's reply."""
 
@@ -480,10 +488,9 @@ class TestPriceHistories:
         def handler(request):
             requests.append(request)
             if request.url.path.endswith("/prices-history"):
-                return httpx.Response(200, json={"history": [
-                    {"t": _secs(NOW - timedelta(days=400)), "p": 0.2},
-                    {"t": _secs(NOW - timedelta(days=2)), "p": 0.4},
-                    {"t": _secs(NOW - timedelta(hours=1)), "p": 0.45}]})
+                return httpx.Response(200, json=_polymarket_history(
+                    [(NOW - timedelta(days=400), 0.2), (NOW - timedelta(days=2), 0.4),
+                     (NOW - timedelta(hours=1), 0.45)]))
             if request.url.path.endswith("/candlesticks"):
                 return httpx.Response(200, json={"candlesticks": [
                     {"end_period_ts": _secs(NOW - timedelta(days=2)),
@@ -518,13 +525,14 @@ class TestPriceHistories:
         pm, ks, mf = self._markets()
         asyncio.run(api.fetch(markets.fetch_history, [pm, ks, mf], since))
 
-        assert pm.history == [(NOW - timedelta(days=400), 0.2), (NOW - timedelta(days=2), 0.4),
-                              (NOW - timedelta(hours=1), 0.45)]
+        # Polymarket's month is cut to the window.
+        assert pm.history == [(NOW - timedelta(days=2), 0.4), (NOW - timedelta(hours=1), 0.45)]
         assert ks.history == [(NOW - timedelta(days=2), 0.30), (NOW - timedelta(days=1), 0.31)]
         # Manifold keeps the last bet before the window as its starting price.
         assert mf.history == [(NOW - timedelta(days=40), 0.35), (NOW - timedelta(hours=1), 0.5)]
+        assert api.requests[0].url.host == "data-api.polymarket.com"
         assert [(r.url.path, dict(r.url.params)) for r in api.requests] == [
-            ("/prices-history", {"market": "tok", "startTs": str(_secs(since)), "fidelity": "60"}),
+            ("/v2/prices-history", {"token_id": "tok", "interval": "1m", "bucket_seconds": "3600"}),
             ("/trade-api/v2/series/KXAI/markets/KXAI-1/candlesticks",
              {"start_ts": str(_secs(since)), "end_ts": str(_secs(NOW)), "period_interval": "60"}),
             ("/v0/bets", {"contractId": "abc", "limit": "1000"})]
@@ -539,7 +547,7 @@ class TestPriceHistories:
                                    (NOW - timedelta(hours=1), 0.5)]
         year_ago = NOW - timedelta(days=365)
         assert [(r.url.path, dict(r.url.params)) for r in api.requests] == [
-            ("/prices-history", {"market": "tok", "interval": "max", "fidelity": "720"}),
+            ("/v2/prices-history", {"token_id": "tok", "interval": "max", "bucket_seconds": "43200"}),
             ("/trade-api/v2/series/KXAI/markets/KXAI-1/candlesticks",
              {"start_ts": str(_secs(year_ago)), "end_ts": str(_secs(NOW)),
               "period_interval": "1440"}),
@@ -843,6 +851,19 @@ class TestLongHistoryCharts:
         assert _png_height(render_chart(line, NOW, zoom=line[-8:])) == 300
         assert render_chart(line[:1]) is None
 
+    def test_a_polymarket_history_past_one_page_raises_instead_of_being_cut_short(self):
+        def handler(request):
+            return httpx.Response(200, json=_polymarket_history([(NOW, 0.5)], has_more=True))
+
+        async def run():
+            async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+                pm = _m()
+                pm.history_ref = "tok"
+                await markets.fetch_long_history(client, pm)
+
+        with pytest.raises(ValueError, match="price history for .* runs past one page"):
+            asyncio.run(run())
+
     def test_thin_keeps_the_latest_point(self):
         pts = list(range(1000))
         thin = markets._thin(pts, 100)
@@ -855,9 +876,9 @@ class TestLongHistoryCharts:
         def handler(request):
             seen.append(request.url)
             if "prices-history" in str(request.url):
-                start = int((NOW - timedelta(days=200)).timestamp())
-                return httpx.Response(200, json={"history": [
-                    {"t": start + i * 43200, "p": 0.5} for i in range(400)]})
+                start = NOW - timedelta(days=200)
+                return httpx.Response(200, json=_polymarket_history(
+                    [(start + timedelta(hours=12 * i), 0.5) for i in range(400)]))
             # Manifold: a full page, then a short one.
             page = 1000 if "before" not in str(request.url) else 3
             return httpx.Response(200, json=[
