@@ -192,7 +192,8 @@ class TestFeedAuthor:
         assert clean_html(entry.content).split("\n") == ["By Ada Lovelace", "Text."]
 
     def test_with_no_author_and_no_byline_the_feed_is_credited(self, tmp_path):
-        assert self.fetch(tmp_path, None, "<p>Text.</p>").author == "Feed"
+        entry = self.fetch(tmp_path, None, "<p>Text.</p>")
+        assert (entry.author, entry.authors) == ("Feed", ["Feed"])
 
 
 # --- small_table_to_prose (src/html_text.py) ---

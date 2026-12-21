@@ -751,7 +751,8 @@ class FeedMonitor:
                           f"from the byline opening it")
             # The feed's name when nothing names the writer, so an episode is
             # never attributed to nobody.
-            author = format_authors(authors or [feed_name])
+            authors = authors or [feed_name]
+            author = format_authors(authors)
 
             entries.append(
                 FeedEntry(
