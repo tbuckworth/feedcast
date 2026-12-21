@@ -48,15 +48,12 @@ def format_authors(authors: list[str]) -> str:
     return ", ".join(shown[:-1]) + " and " + shown[-1]
 
 
-def extract_authors(entry, feed_name: str) -> list[str]:
-    """Pull every author name off a feedparser entry, in order.
+def extract_authors(entry) -> list[str]:
+    """Pull every author name off a feedparser entry, in order; [] when it names nobody.
 
     feedparser exposes `authors` as a list of dicts for feeds that publish
     several (LessWrong currently emits exactly one per post, but co-authored
-    posts and other feeds do not). Fall back to the single `author` string,
-    then to a byline opening the post (`opening_byline`: Transformer's guest
-    pieces name their writer only there), then to the feed name so an episode
-    is never attributed to nobody.
+    posts and other feeds do not). Fall back to the single `author` string.
 
     Deliberately does NOT truncate: capping is a rendering decision that
     belongs to format_authors, which needs the true count to know whether to
@@ -71,9 +68,7 @@ def extract_authors(entry, feed_name: str) -> list[str]:
         single = (entry.get("author") or "").strip()
         if single:
             names = [single]
-    if not names:
-        names = opening_byline(entry_html(entry))
-    return names or [feed_name]
+    return names
 
 
 def episode_id(entry_id: str) -> str:
@@ -222,13 +217,6 @@ def entry_published(entry) -> datetime | None:
         if parsed:
             return datetime(*parsed[:6])
     return None
-
-
-def entry_html(entry) -> str:
-    """A feedparser entry's full post where the feed carries it, else its entry_body."""
-    if entry.get("content"):
-        return entry["content"][0].get("value", "")
-    return entry_body(entry)
 
 
 def entry_body(entry) -> str:
@@ -702,7 +690,11 @@ class FeedMonitor:
             if self.is_processed(entry_id) or self.is_deferred(entry_id):
                 continue
 
-            content = entry_html(entry)
+            # The full post where the feed carries it, else its summary.
+            if hasattr(entry, "content") and entry.content:
+                content = entry.content[0].get("value", "")
+            else:
+                content = entry_body(entry)
 
             published = entry_published(entry)
 
@@ -749,8 +741,17 @@ class FeedMonitor:
                 already += 1
                 continue
 
-            authors = extract_authors(entry, feed_name)
-            author = format_authors(authors)
+            authors = extract_authors(entry)
+            if not authors:
+                # Transformer's guest pieces name their writer only in a byline
+                # opening the post. It goes, as the spoken intro names the author.
+                authors, content = opening_byline(content)
+                if authors:
+                    print(f"  {feed_name}: crediting {title} to {format_authors(authors)}, "
+                          f"from the byline opening it")
+            # The feed's name when nothing names the writer, so an episode is
+            # never attributed to nobody.
+            author = format_authors(authors or [feed_name])
 
             entries.append(
                 FeedEntry(

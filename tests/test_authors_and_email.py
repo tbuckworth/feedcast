@@ -40,37 +40,29 @@ class TestFormatAuthors:
 class TestExtractAuthors:
     def test_reads_authors_list(self):
         entry = {"authors": [{"name": "Ada"}, {"name": "Grace"}]}
-        assert extract_authors(entry, "Feed") == ["Ada", "Grace"]
+        assert extract_authors(entry) == ["Ada", "Grace"]
 
     def test_keeps_every_author_capping_is_the_formatters_job(self):
         entry = {"authors": [{"name": f"P{i}"} for i in range(9)]}
-        assert len(extract_authors(entry, "Feed")) == 9
-        assert format_authors(extract_authors(entry, "Feed")).count(",") == MAX_AUTHORS - 1
+        assert len(extract_authors(entry)) == 9
+        assert format_authors(extract_authors(entry)).count(",") == MAX_AUTHORS - 1
 
     def test_dedupes(self):
         entry = {"authors": [{"name": "Ada"}, {"name": "Ada"}, {"name": "Grace"}]}
-        assert extract_authors(entry, "Feed") == ["Ada", "Grace"]
+        assert extract_authors(entry) == ["Ada", "Grace"]
 
     def test_falls_back_to_author_string(self):
-        assert extract_authors({"author": "Scott Alexander"}, "Feed") == ["Scott Alexander"]
+        assert extract_authors({"author": "Scott Alexander"}) == ["Scott Alexander"]
 
-    def test_falls_back_to_feed_name(self):
-        assert extract_authors({}, "LessWrong Frontpage") == ["LessWrong Frontpage"]
+    def test_names_nobody_when_the_feed_names_nobody(self):
+        assert extract_authors({}) == []
 
     def test_ignores_blank_names(self):
         entry = {"authors": [{"name": "  "}, {"name": "Ada"}]}
-        assert extract_authors(entry, "Feed") == ["Ada"]
+        assert extract_authors(entry) == ["Ada"]
 
     def test_blank_author_string_falls_through(self):
-        assert extract_authors({"author": "   "}, "Feed") == ["Feed"]
-
-    def test_falls_back_to_a_byline_opening_the_post(self):
-        entry = {"content": [{"value": "<p>By Ada Lovelace and Grace Hopper</p><p>Text.</p>"}]}
-        assert extract_authors(entry, "Feed") == ["Ada Lovelace", "Grace Hopper"]
-
-    def test_the_feeds_author_wins_over_a_byline(self):
-        entry = {"author": "Scott Alexander", "content": [{"value": "<p>By Ada Lovelace</p>"}]}
-        assert extract_authors(entry, "Feed") == ["Scott Alexander"]
+        assert extract_authors({"author": "   "}) == []
 
 
 class TestEmailReport:
@@ -331,7 +323,7 @@ class TestRegressions:
         """extract_authors must not pre-truncate, or 'and others' is unreachable
         and the sixth co-author vanishes without trace."""
         entry = {"authors": [{"name": n} for n in ["A", "B", "C", "D", "E", "F"]]}
-        names = extract_authors(entry, "Feed")
+        names = extract_authors(entry)
         assert len(names) == 6, "extraction must keep every author"
         assert format_authors(names) == "A, B, C, D, E and others"
 

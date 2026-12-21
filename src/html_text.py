@@ -75,24 +75,26 @@ def drop_captions(html_content: str) -> tuple[str, int]:
     return str(soup), len(captions)
 
 
-def opening_byline(html_content: str) -> list[str]:
+def opening_byline(html_content: str) -> tuple[list[str], str]:
     """The writers a post's first paragraph names when it is a byline, such as
-    "By Ada Lovelace and Grace Hopper"; [] when it is not.
+    "By Ada Lovelace and Grace Hopper", and the post without that paragraph;
+    ([], `html_content`) when it is not one.
 
-    Each name must be one to five words, the first and last capitalised, so
+    Each name must be two to five words, the first and last capitalised, so
     a sentence that happens to begin "By" is not taken for a byline.
     """
     soup = BeautifulSoup(html_content, "html.parser")
-    first = next((text for p in soup.find_all("p") if (text := _block_text(p))), "")
-    match = re.fullmatch(r"By (.+)", first)
+    first = next((p for p in soup.find_all("p") if _block_text(p)), None)
+    match = re.fullmatch(r"By (.+?)\.?", _block_text(first)) if first else None
     if not match:
-        return []
+        return [], html_content
     names = re.split(r",? and |, ", match.group(1))
     for name in names:
         words = name.split()
-        if not (1 <= len(words) <= 5 and words[0][0].isupper() and words[-1][0].isupper()):
-            return []
-    return names
+        if not (2 <= len(words) <= 5 and words[0][0].isupper() and words[-1][0].isupper()):
+            return [], html_content
+    first.decompose()
+    return names, str(soup)
 
 
 def _block_text(block: Tag) -> str:

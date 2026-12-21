@@ -125,7 +125,7 @@ class NewsAggregator:
                     "url": entry.get("link", ""),
                     # The byline, so the writer can name the person behind a
                     # first-person post. [] when the feed gives none (BBC).
-                    "authors": [a for a in extract_authors(entry, "") if a],
+                    "authors": extract_authors(entry),
                 })
             report_skipped(source["name"], self.lookback_hours, stale=stale, undated=undated,
                            already=0, skipped=0)

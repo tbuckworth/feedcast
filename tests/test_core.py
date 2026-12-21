@@ -153,19 +153,46 @@ class TestDropCaptions:
 
 
 class TestOpeningByline:
-    @pytest.mark.parametrize("html, names", [
-        ("<p>By Steven Hsieh</p><p>The city manager needed an ordinance.</p>", ["Steven Hsieh"]),
-        ("<p><em>By Ada Lovelace, Grace Hopper and Mary Somerville</em></p>",
-         ["Ada Lovelace", "Grace Hopper", "Mary Somerville"]),
-        ("<p>By Ada Lovelace, and Grace Hopper</p>", ["Ada Lovelace", "Grace Hopper"]),
-        ("<p></p><p>By Yoshua Bengio</p>", ["Yoshua Bengio"]),  # the first paragraph with text
-        ("<p>Intro.</p><p>By Steven Hsieh</p>", []),
-        ("<p>By the end of the year, it had shipped.</p>", []),
-        ("<p>The story.</p>", []),
-        ("", []),
+    @pytest.mark.parametrize("html, names, rest", [
+        ("<p>By Steven Hsieh</p><p>The city manager needed an ordinance.</p>", ["Steven Hsieh"],
+         "<p>The city manager needed an ordinance.</p>"),
+        ("<p><em>By Ada Lovelace, Grace Hopper and Mary Somerville.</em></p>",
+         ["Ada Lovelace", "Grace Hopper", "Mary Somerville"], ""),
+        ("<p>By Ada Lovelace, and Grace Hopper</p>", ["Ada Lovelace", "Grace Hopper"], ""),
+        ("<p></p><p>By Yoshua Bengio</p>", ["Yoshua Bengio"], "<p></p>"),  # the first with text
     ])
-    def test_reads_names_only_from_a_first_paragraph_that_is_a_byline(self, html, names):
-        assert opening_byline(html) == names
+    def test_takes_the_names_and_the_paragraph_from_a_byline(self, html, names, rest):
+        assert opening_byline(html) == (names, rest)
+
+    @pytest.mark.parametrize("html", [
+        "<p>Intro.</p><p>By Steven Hsieh</p>",
+        "<p>By the end of the year, it had shipped.</p>",
+        "<p>By Default, Models Refuse</p>",
+        "<p>The story.</p>",
+        "",
+    ])
+    def test_leaves_a_post_whose_first_paragraph_is_no_byline_as_it_was(self, html):
+        assert opening_byline(html) == ([], html)
+
+
+class TestFeedAuthor:
+    """Who fetch_feed credits a post to."""
+
+    @staticmethod
+    def fetch(tmp_path, author, body):
+        by = f"<author>{author}</author>" if author else ""
+        xml = rss("Feed", f"<item><title>Post</title><link>https://example.com/p</link>{by}"
+                  f"<description><![CDATA[{body}]]></description></item>")
+        (entry,) = FeedMonitor(tmp_path / "posts.db").fetch_feed(xml, "Feed", None, max_age_hours=None)
+        return entry
+
+    def test_the_feeds_author_wins_and_the_byline_stays(self, tmp_path):
+        entry = self.fetch(tmp_path, "Scott Alexander", "<p>By Ada Lovelace</p><p>Text.</p>")
+        assert entry.author == "Scott Alexander"
+        assert clean_html(entry.content).split("\n") == ["By Ada Lovelace", "Text."]
+
+    def test_with_no_author_and_no_byline_the_feed_is_credited(self, tmp_path):
+        assert self.fetch(tmp_path, None, "<p>Text.</p>").author == "Feed"
 
 
 # --- small_table_to_prose (src/html_text.py) ---
@@ -412,9 +439,10 @@ class TestTransformerStripPatterns:
     def test_a_guest_piece_is_credited_to_its_byline_without_its_picture_credit(self, tmp_path, capsys):
         entry = self.fetch(tmp_path, self.GUEST)
         assert entry.author == "Steven Hsieh"
-        assert clean_html(entry.content).split("\n") == [
-            "By Steven Hsieh", "The city manager needed an ordinance."]
-        assert "Transformer: left 1 picture captions out of Post" in capsys.readouterr().out
+        assert clean_html(entry.content).split("\n") == ["The city manager needed an ordinance."]
+        out = capsys.readouterr().out
+        assert "Transformer: left 1 picture captions out of Post" in out
+        assert "Transformer: crediting Post to Steven Hsieh, from the byline opening it" in out
 
     def test_leaves_out_the_subscribe_lines_and_the_meme(self, tmp_path):
         entry = self.fetch(tmp_path, self.WEEKLY)
