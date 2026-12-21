@@ -31,6 +31,7 @@ BACKUP = "#9a5b00"
 DEFAULT_PORT = 587
 
 from .bounces import bounced
+from .digest import bullet_leaves, bullet_parts
 from .env import env_flag
 from .llm import model_name
 from .verify import fidelity_summary, material_flags
@@ -130,13 +131,6 @@ def format_published(when: datetime | None) -> str:
     return when.strftime("%d %b %Y") if when else ""
 
 
-def bullet_parts(b) -> tuple[str, str]:
-    """Normalise a stored bullet to (text, url). Old rows are bare strings."""
-    if isinstance(b, dict):
-        return str(b.get("text", "")), str(b.get("url", ""))
-    return str(b), ""
-
-
 def bullet_urls(b) -> list[str]:
     """Every link a top-level bullet carries: its own, then its sub-bullets'."""
     subs = (b.get("sub") or []) if isinstance(b, dict) else []
@@ -198,16 +192,6 @@ _STOP = {"that", "this", "with", "from", "have", "were", "been", "their", "which
 
 def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 4 and w not in _STOP}
-
-
-def bullet_leaves(bullets: list):
-    """Every bullet and sub-bullet, as (text, is_sub)."""
-    for b in bullets:
-        text, _ = bullet_parts(b)
-        yield text, False
-        if isinstance(b, dict):
-            for sb in b.get("sub", []) or []:
-                yield bullet_parts(sb)[0], True
 
 
 def checker_notes(fid: dict | None) -> list[dict]:

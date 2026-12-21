@@ -1,11 +1,9 @@
 """A feed's news roundup is summarised without what recent episodes covered (src/roundup.py).
 
-Transformer's Weekly Briefing ran 30 to 40 minutes read in full, and a quarter
-to a third of it was news Feedcast's other episodes had already given that
-week (docs/transformer-weekly-overlap-2026-12-19.md). The feed's `roundup`
-setting picks the Weekly out by its description, and the writer is told what
-the last week's episodes covered, through their digests, so it can leave that
-out. The feed's other posts keep its mode.
+The feed's `roundup` setting picks a roundup out by its description, and the
+writer is told what the last days' episodes covered, through their digests, so
+it can leave that out. The feed's other posts keep its mode. Why Transformer's
+Weekly is one: docs/transformer-weekly-overlap-2026-12-19.md.
 """
 
 import sqlite3
@@ -71,12 +69,10 @@ class TestTheFeedsRoundup:
         assert system == "\n\n".join([
             load_config().default_prompt.strip(), ROUNDUP["instructions"],
             COVERED_HEADER.format(days=7),
-            "### Daily News Briefing: Daily News Briefing - 2026-12-18 (heard "
-            f"{datetime.now() - timedelta(days=2):%Y-%m-%d})\n"
-            "- Lutnick testified on chip smuggling.\n"
-            "    - He promised chip tracking rules.\n"
-            "- The G20 discussed AI.\n"
-            "    - Trump sent mixed messages."])
+            "Daily News Briefing: Daily News Briefing - 2026-12-18 (heard "
+            f"{datetime.now() - timedelta(days=2):%Y-%m-%d}). Lutnick testified on chip "
+            "smuggling. He promised chip tracking rules. The G20 discussed AI. Trump sent "
+            "mixed messages."])
         # The checker reads the script against the post alone, not the digests.
         assert post.startswith("Title: Anthropic looks like the bad guy")
         assert "Anthropic is not a typical company." in post and "Lutnick" not in post

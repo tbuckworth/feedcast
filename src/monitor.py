@@ -751,7 +751,7 @@ class FeedMonitor:
                     authors=authors,
                     feed_date=published,
                     generator=generator,
-                    description=clean_html(entry.get("summary", "")),
+                    description=clean_html(entry_body(entry)),
                 )
             )
 

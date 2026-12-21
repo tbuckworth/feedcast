@@ -452,7 +452,9 @@ class Run:
 
         The feed's mode and prompt, except that the post a reprocess asked to
         hear in full is read out verbatim, and a post the feed's `roundup`
-        setting matches is summarised as a roundup (src/roundup.py).
+        setting matches is summarised as a roundup (src/roundup.py): its prompt
+        carries the digests of the episodes of the last `covered_days` days,
+        read from the database now.
         """
         prompt = feed.prompt or self.config.default_prompt
         if self.options.forces_verbatim(entry):
