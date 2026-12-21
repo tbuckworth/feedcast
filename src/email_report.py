@@ -200,7 +200,7 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 4 and w not in _STOP}
 
 
-def _leaves(bullets: list):
+def bullet_leaves(bullets: list):
     """Every bullet and sub-bullet, as (text, is_sub)."""
     for b in bullets:
         text, _ = bullet_parts(b)
@@ -239,7 +239,7 @@ def flag_marks(bullets: list, notes: list[dict]) -> dict[str, int]:
     weak match marks nothing rather than the wrong bullet.
     """
     marks: dict[str, int] = {}
-    leaves = [t for t, _ in _leaves(bullets)]
+    leaves = [t for t, _ in bullet_leaves(bullets)]
     for i, note in enumerate(notes, 1):
         target = _words(note.get("script_quote", ""))
         if not target:

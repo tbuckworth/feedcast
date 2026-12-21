@@ -185,7 +185,8 @@ def rss(title: str, *items: str, generator: str | None = None) -> str:
     Substack publication's feed names "Substack".
     """
     made_by = f"<generator>{generator}</generator>" if generator else ""
-    return ("<?xml version='1.0'?><rss version='2.0'><channel>"
+    return ("<?xml version='1.0'?><rss version='2.0' "
+            "xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>"
             f"<title>{title}</title>{made_by}" + "".join(items) + "</channel></rss>")
 
 
@@ -387,17 +388,22 @@ class Model(FakeApi):
 
 
 def item(title: str, link: str, hours_ago: float = 1.0, body: str = "",
-         guid: str | None = None) -> str:
+         guid: str | None = None, description: str | None = None) -> str:
     """One RSS item, its guid `link` unless `guid` is given.
 
     Its body, an HTML paragraph, is a sentence about land value taxes unless
-    `body` (HTML) is given.
+    `body` (HTML) is given. The body is the item's <description>, as in a feed
+    without full text, unless `description` is given: then, as in a Substack
+    feed, the body is the <content:encoded> and `description` (text, entities
+    allowed) the <description>.
     """
     when = datetime.now(timezone.utc) - timedelta(hours=hours_ago)
-    body = body or f"{title}: land value taxes work, and here is why."
+    body = f"<p>{body or f'{title}: land value taxes work, and here is why.'}</p>"
+    texts = (f"<description><![CDATA[{body}]]></description>" if description is None else
+             f"<description>{description}</description>"
+             f"<content:encoded><![CDATA[{body}]]></content:encoded>")
     return (f"<item><title>{title}</title><link>{link}</link><guid>{guid or link}</guid>"
-            f"<description><![CDATA[<p>{body}</p>]]></description>"
-            f"<pubDate>{rfc822(when)}</pubDate></item>")
+            f"{texts}<pubDate>{rfc822(when)}</pubDate></item>")
 
 
 class Pipeline:
@@ -417,11 +423,13 @@ class Pipeline:
         self.monitor = FeedMonitor(root / "data" / "posts.db")
 
     def feed(self, name: str, *items: str, mode: str = "verbatim",
-             generator: str | None = None) -> None:
+             generator: str | None = None, **settings) -> None:
+        """A feed of `items` in config.yaml, with any other feed `settings` (`roundup`...)."""
         path = self.root / "feeds" / f"{name}.xml"
         path.parent.mkdir(exist_ok=True)
         path.write_text(rss(name, *items, generator=generator))
-        self.feeds.append({"name": name, "title_prefix": name, "url": str(path), "mode": mode})
+        self.feeds.append({"name": name, "title_prefix": name, "url": str(path), "mode": mode,
+                           **settings})
 
     def news(self, *items: str) -> None:
         """The news briefing's one source, a local feed of `items`.

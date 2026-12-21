@@ -150,16 +150,30 @@ feeds:
     prompt: null
 
   # Transformer (Shakeel Hashim, Veronica Irwin, Celia Ford), AI policy news:
-  # the Weekly Briefing on Friday afternoons (~3,900 words, ~30 min read in
-  # full) and two or three essays and scoops a week (3 to 17 min). Free, with
-  # the full text in the feed, on its own domain. Read in full, not "auto":
-  # auto would summarise the Weekly in the weeks it runs past
-  # auto_verbatim_limit and read it in the others.
+  # the Weekly Briefing on Friday afternoons (4,000 to 5,400 words, 30 to 40
+  # min read in full) and two or three essays and scoops a week (7 to 22 min).
+  # Free, with the full text in the feed, on its own domain. The essays and
+  # scoops are read in full; the Weekly is summarised as a roundup. Not
+  # "auto", which would summarise the essays that run past auto_verbatim_limit
+  # and read the Weeklies that fall short of it.
   - name: "Transformer"
     title_prefix: "Transformer"
     url: "https://www.transformernews.ai/feed"
     mode: "verbatim"
     prompt: null
+    # The Weekly: every issue's subtitle, the feed's description of it, opens
+    # "Transformer Weekly:". A tenth of it is the lead essay, and a quarter to
+    # a third news Feedcast's other episodes had already given that week
+    # (docs/transformer-weekly-overlap-2026-12-19.md).
+    roundup:
+      description_pattern: "^Transformer Weekly:"
+      covered_days: 7
+      instructions: |
+        This post is Transformer's Weekly Briefing: a lead essay under THE BIG STORY, then short items of the week's AI policy and industry news.
+
+        Open with the lead essay: its argument and its main evidence, given as the author's. Then give the news the listener has not already heard, most important first. Leave out the list of Transformer's own posts under THIS WEEK ON TRANSFORMER (the listener hears those in full), minor items such as routine job moves and quotes that carry no news, and requests for donations.
+
+        Aim for about five minutes of speaking (~650 words) rather than two or three, and say less in a quiet week.
     # The Weekly's opening and closing "forwarded this email, click here to
     # subscribe" lines, and its last section: a picture, so all a listener
     # would hear is the heading and the picture's credit line.

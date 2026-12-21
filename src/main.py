@@ -32,6 +32,7 @@ from .monitor import (FeedEntry, FeedMonitor, briefing_id, entry_from_row, episo
 from .news import NewsAggregator
 from .normalizer import TextNormalizer
 from .processor import ContentProcessor
+from .roundup import roundup_prompt
 from .run_report import (build_run_report, failure_report, preview_report, stored_verdict,
                          surfaced_date)
 
@@ -446,9 +447,27 @@ class Run:
         """Whether this run already narrates the entry with this id."""
         return any(e.id == entry_id for e, _m, _p in self.entries)
 
-    def add(self, entry: FeedEntry, feed: FeedConfig, mode: str) -> None:
-        """Narrate a feed's entry this run, in `mode`, with the feed's prompt."""
-        self.entries.append((entry, mode, feed.prompt or self.config.default_prompt))
+    def add(self, entry: FeedEntry, feed: FeedConfig) -> str:
+        """Narrate a feed's entry this run, and return the mode it is narrated in.
+
+        The feed's mode and prompt, except that the post a reprocess asked to
+        hear in full is read out verbatim, and a post the feed's `roundup`
+        setting matches is summarised as a roundup (src/roundup.py).
+        """
+        prompt = feed.prompt or self.config.default_prompt
+        if self.options.forces_verbatim(entry):
+            print(f"    Overriding mode to verbatim (force_verbatim)")
+            mode = "verbatim"
+        elif feed.roundup and feed.roundup.matches(entry.description):
+            covered = self.monitor.recent_digests(feed.roundup.covered_days)
+            mode, prompt = "summarize", roundup_prompt(prompt, feed.roundup, covered)
+            print(f"    {entry.title}: a roundup, so summarised without what the {len(covered)} "
+                  f"episode{'' if len(covered) == 1 else 's'} of the last "
+                  f"{feed.roundup.covered_days} days covered")
+        else:
+            mode = feed.mode
+        self.entries.append((entry, mode, prompt))
+        return mode
 
     def can_retry(self, entry: FeedEntry) -> bool:
         """Whether a failed entry is queued for the next run.
@@ -670,11 +689,7 @@ def _take_newest(run: Run, fetched: list[tuple[FeedConfig, list[FeedEntry]]]) ->
         seen_texts.append(runs)
         if entry.link:
             seen_links.add(entry.link)
-        mode = feed_config.mode
-        if run.options.forces_verbatim(entry):
-            print(f"    Overriding mode to verbatim (force_verbatim)")
-            mode = "verbatim"
-        run.add(entry, feed_config, mode)
+        run.add(entry, feed_config)
 
 
 async def _find_reprocessed(run: Run, replaced: dict | None) -> None:
@@ -691,8 +706,7 @@ async def _find_reprocessed(run: Run, replaced: dict | None) -> None:
     if isinstance(found, tuple):
         fc, e = found
         if not run.has(e.id):
-            mode = "verbatim" if run.options.forces_verbatim(e) else fc.mode
-            run.add(e, fc, mode)
+            mode = run.add(e, fc)
             print(f"  Reprocessing: {e.title} ({fc.name}, mode {mode})")
         return
     missing = (f"a feed could not be read ({found}), so the post was not looked "
@@ -729,7 +743,7 @@ async def _requeue_failures(run: Run) -> None:
             run.monitor.clear_failure(row["id"])
             continue
         fc, e = found
-        run.add(e, fc, fc.mode)
+        run.add(e, fc)
         attempt = run.attempts[e.id] = Attempt.from_row(row, number=row["attempts"] + 1)
         print(f"  Retrying from an earlier run: {e.title} "
               f"(attempt {attempt.number} of {run.monitor.MAX_ATTEMPTS}"
