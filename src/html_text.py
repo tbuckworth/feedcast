@@ -60,11 +60,46 @@ def drop_blocks(html_content: str, patterns: list[str]) -> tuple[str, int]:
     soup = BeautifulSoup(html_content, "html.parser")
     dropped = 0
     for block in soup.find_all(_BLOCKS):
-        text = " ".join(block.get_text(" ").split())
-        if any(re.fullmatch(p, text, re.IGNORECASE) for p in patterns):
+        if any(re.fullmatch(p, _block_text(block), re.IGNORECASE) for p in patterns):
             block.decompose()
             dropped += 1
     return str(soup), dropped
+
+
+def drop_captions(html_content: str) -> tuple[str, int]:
+    """`html_content` without its picture captions (<figcaption>), and the number dropped."""
+    soup = BeautifulSoup(html_content, "html.parser")
+    captions = soup.find_all("figcaption")
+    for caption in captions:
+        caption.decompose()
+    return str(soup), len(captions)
+
+
+def opening_byline(html_content: str) -> tuple[list[str], str]:
+    """The writers a post's first paragraph names when it is a byline, such as
+    "By Ada Lovelace and Grace Hopper", and the post without that paragraph;
+    ([], `html_content`) when it is not one.
+
+    Each name must be two to five words, the first and last capitalised, so
+    a sentence that happens to begin "By" is not taken for a byline.
+    """
+    soup = BeautifulSoup(html_content, "html.parser")
+    first = next((p for p in soup.find_all("p") if _block_text(p)), None)
+    match = re.fullmatch(r"By (.+?)\.?", _block_text(first)) if first else None
+    if not match:
+        return [], html_content
+    names = re.split(r",? and |, ", match.group(1))
+    for name in names:
+        words = name.split()
+        if not (2 <= len(words) <= 5 and words[0][0].isupper() and words[-1][0].isupper()):
+            return [], html_content
+    first.decompose()
+    return names, str(soup)
+
+
+def _block_text(block: Tag) -> str:
+    """A block's text with its whitespace collapsed to single spaces."""
+    return " ".join(block.get_text(" ").split())
 
 
 def small_table_to_prose(table: Tag) -> str:

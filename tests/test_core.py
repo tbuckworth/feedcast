@@ -12,7 +12,7 @@ from src.audio import split_into_chunks
 from src.config import PodcastMetaConfig, load_config
 from src.feed import FeedGenerator
 from src.env import env_flag
-from src.html_text import clean_html, drop_blocks, small_table_to_prose
+from src.html_text import clean_html, drop_blocks, drop_captions, opening_byline, small_table_to_prose
 from src.monitor import FeedMonitor, briefing_id, episode_id, is_briefing
 from src.news import PREVIOUS_BRIEFINGS_HEADER, NewsAggregator
 from tests.conftest import FakeApi, feed_xml, needs_ffmpeg, rss, silent_mp3
@@ -130,6 +130,70 @@ class TestDropBlocks:
     def test_matches_across_inline_markup_and_line_breaks(self):
         html = "<p><em>If you were sent this,\n<a href='#'>click here</a> to subscribe.</em></p>"
         assert drop_blocks(html, ["If you were sent this, click here to subscribe."]) == ("", 1)
+
+
+class TestDropCaptions:
+    def test_drops_every_caption_and_keeps_the_pictures_and_the_text(self):
+        html = ('<figure><img src="a.png"/><figcaption>Credit: Getty</figcaption></figure>'
+                "<p>The story.</p>"
+                '<figure><img src="b.png"/><figcaption>Illustration by Ann Lee</figcaption></figure>')
+        assert drop_captions(html) == (
+            '<figure><img src="a.png"/></figure><p>The story.</p><figure><img src="b.png"/></figure>', 2)
+
+    def test_a_feed_without_strip_captions_keeps_its_captions(self, tmp_path):
+        """Other feeds' captions carry content, such as a figure's finding."""
+        body = ("<figure><img src='f.png'/><figcaption>Figure 1: accuracy rises with model size."
+                "</figcaption></figure><p>The paper.</p>")
+        xml = rss("Owain Evans", "<item><title>Paper</title><link>https://example.com/p</link>"
+                  f"<description><![CDATA[{body}]]></description></item>")
+        (entry,) = FeedMonitor(tmp_path / "posts.db").fetch_feed(
+            xml, "Owain Evans", None, max_age_hours=None)
+        assert clean_html(entry.content).split("\n") == [
+            "Figure 1: accuracy rises with model size.", "The paper."]
+
+
+class TestOpeningByline:
+    @pytest.mark.parametrize("html, names, rest", [
+        ("<p>By Steven Hsieh</p><p>The city manager needed an ordinance.</p>", ["Steven Hsieh"],
+         "<p>The city manager needed an ordinance.</p>"),
+        ("<p><em>By Ada Lovelace, Grace Hopper and Mary Somerville.</em></p>",
+         ["Ada Lovelace", "Grace Hopper", "Mary Somerville"], ""),
+        ("<p>By Ada Lovelace, and Grace Hopper</p>", ["Ada Lovelace", "Grace Hopper"], ""),
+        ("<p></p><p>By Yoshua Bengio</p>", ["Yoshua Bengio"], "<p></p>"),  # the first with text
+    ])
+    def test_takes_the_names_and_the_paragraph_from_a_byline(self, html, names, rest):
+        assert opening_byline(html) == (names, rest)
+
+    @pytest.mark.parametrize("html", [
+        "<p>Intro.</p><p>By Steven Hsieh</p>",
+        "<p>By the end of the year, it had shipped.</p>",
+        "<p>By Default, Models Refuse</p>",
+        "<p>The story.</p>",
+        "",
+    ])
+    def test_leaves_a_post_whose_first_paragraph_is_no_byline_as_it_was(self, html):
+        assert opening_byline(html) == ([], html)
+
+
+class TestFeedAuthor:
+    """Who fetch_feed credits a post to."""
+
+    @staticmethod
+    def fetch(tmp_path, author, body):
+        by = f"<author>{author}</author>" if author else ""
+        xml = rss("Feed", f"<item><title>Post</title><link>https://example.com/p</link>{by}"
+                  f"<description><![CDATA[{body}]]></description></item>")
+        (entry,) = FeedMonitor(tmp_path / "posts.db").fetch_feed(xml, "Feed", None, max_age_hours=None)
+        return entry
+
+    def test_the_feeds_author_wins_and_the_byline_stays(self, tmp_path):
+        entry = self.fetch(tmp_path, "Scott Alexander", "<p>By Ada Lovelace</p><p>Text.</p>")
+        assert entry.author == "Scott Alexander"
+        assert clean_html(entry.content).split("\n") == ["By Ada Lovelace", "Text."]
+
+    def test_with_no_author_and_no_byline_the_feed_is_credited(self, tmp_path):
+        entry = self.fetch(tmp_path, None, "<p>Text.</p>")
+        assert (entry.author, entry.authors) == ("Feed", ["Feed"])
 
 
 # --- small_table_to_prose (src/html_text.py) ---
@@ -329,7 +393,7 @@ class TestSkipPatterns:
 
 
 class TestTransformerStripPatterns:
-    """config.yaml's Transformer strip_patterns, run through the real feed filter."""
+    """config.yaml's Transformer strip_patterns and strip_captions, run through the real feed filter."""
 
     # A Weekly Briefing cut down to its first and last sections, in the
     # feed's own markup (6 Nov 2026).
@@ -350,13 +414,39 @@ class TestTransformerStripPatterns:
         "receive future editions. Have a great weekend.</em></p>"
     )
 
-    def test_leaves_out_the_subscribe_lines_and_the_meme(self, tmp_path):
+    # A guest piece's opening, in the feed's own markup (25 Nov 2026): a
+    # picture captioned with its credit, then the byline. The feed names no
+    # author.
+    GUEST = (
+        "<div class='captioned-image-container'><figure><a class='image-link' href='#'>"
+        "<img src='kingsland.png' alt=''/></a><figcaption class='image-caption'>Credit: "
+        "<a href='#'>DanTD</a>. Adapted for Transformer under a Creative Commons Licence."
+        "</figcaption></figure></div>"
+        "<p>By Steven Hsieh</p>"
+        "<p>The city manager needed an ordinance.</p>"
+    )
+
+    @staticmethod
+    def fetch(tmp_path, body):
+        """The post with `body` as Transformer's feed filter, configured as config.yaml says, passes it."""
         (transformer,) = [f for f in load_config().feeds if f.name == "Transformer"]
-        xml = rss("Transformer", "<item><title>Weekly</title><link>https://example.com/w</link>"
-                  f"<description><![CDATA[{self.WEEKLY}]]></description></item>")
+        xml = rss("Transformer", "<item><title>Post</title><link>https://example.com/p</link>"
+                  f"<description><![CDATA[{body}]]></description></item>")
         (entry,) = FeedMonitor(tmp_path / "posts.db").fetch_feed(
             xml, transformer.name, transformer.skip_patterns, max_age_hours=None,
-            strip_patterns=transformer.strip_patterns)
+            strip_patterns=transformer.strip_patterns, strip_captions=transformer.strip_captions)
+        return entry
+
+    def test_a_guest_piece_is_credited_to_its_byline_without_its_picture_credit(self, tmp_path, capsys):
+        entry = self.fetch(tmp_path, self.GUEST)
+        assert entry.author == "Steven Hsieh"
+        assert clean_html(entry.content).split("\n") == ["The city manager needed an ordinance."]
+        out = capsys.readouterr().out
+        assert "Transformer: left 1 picture captions out of Post" in out
+        assert "Transformer: crediting Post to Steven Hsieh, from the byline opening it" in out
+
+    def test_leaves_out_the_subscribe_lines_and_the_meme(self, tmp_path):
+        entry = self.fetch(tmp_path, self.WEEKLY)
         assert clean_html(entry.content).split("\n") == [
             "Housekeeping: The Weekly Briefing is off next week for our team retreat.",
             "NEED TO KNOW",

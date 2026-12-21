@@ -13,7 +13,7 @@ import feedparser
 
 from .bundle import bundle_path
 from .duplicates import same_text, word_runs
-from .html_text import clean_html, drop_blocks
+from .html_text import clean_html, drop_blocks, drop_captions, opening_byline
 
 
 MAX_AUTHORS = 5
@@ -48,13 +48,12 @@ def format_authors(authors: list[str]) -> str:
     return ", ".join(shown[:-1]) + " and " + shown[-1]
 
 
-def extract_authors(entry, feed_name: str) -> list[str]:
-    """Pull every author name off a feedparser entry, in order.
+def extract_authors(entry) -> list[str]:
+    """Pull every author name off a feedparser entry, in order; [] when it names nobody.
 
     feedparser exposes `authors` as a list of dicts for feeds that publish
     several (LessWrong currently emits exactly one per post, but co-authored
-    posts and other feeds do not). Fall back to the single `author` string,
-    then to the feed name so an episode is never attributed to nobody.
+    posts and other feeds do not). Fall back to the single `author` string.
 
     Deliberately does NOT truncate: capping is a rendering decision that
     belongs to format_authors, which needs the true count to know whether to
@@ -69,7 +68,7 @@ def extract_authors(entry, feed_name: str) -> list[str]:
         single = (entry.get("author") or "").strip()
         if single:
             names = [single]
-    return names or [feed_name]
+    return names
 
 
 def episode_id(entry_id: str) -> str:
@@ -654,12 +653,14 @@ class FeedMonitor:
 
     def fetch_feed(self, url: str, feed_name: str, skip_patterns: list[str] | None = None,
                    *, max_age_hours: float | None,
-                   strip_patterns: list[str] | None = None) -> list[FeedEntry]:
+                   strip_patterns: list[str] | None = None,
+                   strip_captions: bool = False) -> list[FeedEntry]:
         """Fetch and parse an RSS feed, returning new entries newer than the cutoff.
 
         `max_age_hours` is config.yaml's window. None disables the cutoff, which
         only reprocessing an old post on purpose should ever want.
-        `skip_patterns` and `strip_patterns` are the feed's settings of those names.
+        `skip_patterns`, `strip_patterns` and `strip_captions` are the feed's
+        settings of those names.
         """
         feed = feedparser.parse(url)
         if warn_if_dead(feed, feed_name, url) and feed_name not in self.dead_feeds:
@@ -725,6 +726,10 @@ class FeedMonitor:
                 if dropped:
                     print(f"  {feed_name}: left {dropped} paragraphs matching "
                           f"strip_patterns out of {title}")
+            if strip_captions:
+                content, dropped = drop_captions(content)
+                if dropped:
+                    print(f"  {feed_name}: left {dropped} picture captions out of {title}")
 
             # A repost under a new link: see src/duplicates.py.
             if stored is None:
@@ -736,7 +741,17 @@ class FeedMonitor:
                 already += 1
                 continue
 
-            authors = extract_authors(entry, feed_name)
+            authors = extract_authors(entry)
+            if not authors:
+                # Transformer's guest pieces name their writer only in a byline
+                # opening the post. It goes, as the spoken intro names the author.
+                authors, content = opening_byline(content)
+                if authors:
+                    print(f"  {feed_name}: crediting {title} to {format_authors(authors)}, "
+                          f"from the byline opening it")
+            # The feed's name when nothing names the writer, so an episode is
+            # never attributed to nobody.
+            authors = authors or [feed_name]
             author = format_authors(authors)
 
             entries.append(
