@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sun, 20 Dec 2026 05:36:21 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:34:22 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,37 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-21</title>
+      <description>Daily News Briefing - 2026-12-21
+
+Topics covered:
+- OpenAI has disclosed another internal safety incident, and this one reads like science fiction
+- Mathematics may have lost another of its great unsolved problems
+- That vetting strain is acute in cybersecurity
+- In Washington, the Senate unanimously passed an export-control package early Sunday that would give Congress power over advanced chip exports and require tracking to combat smuggling
+- Europe's confrontation with Moscow escalated further
+- Watch today's House vote, and whether OpenAI's EIM1 review says how much of that agent behaviour emerged on its own</description>
+      <pubDate>Mon, 21 Dec 2026 05:33:20 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-21</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/6cb12c5dd5cd_daily_news_briefing_-_2026-12-21.mp3" type="audio/mpeg" length="3137012" />
+      <itunes:duration>00:05:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-21.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Lack of Observed Active Damage From AI Misalignment Is Not Evidence of Lower Future Risk from Misalignment</title>
+      <description>Audio version of “Lack of Observed Active Damage From AI Misalignment Is Not Evidence of Lower Future Risk from Misalignment” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sun, 20 Dec 2026 13:51:35 +0000</pubDate>
+      <guid isPermaLink="false">46ad1d90-0537-4c09-a26c-de2d4b5033ae</guid>
+      <link>https://www.lesswrong.com/posts/n8fz4L8vsauQHy6zm/lack-of-observed-active-damage-from-ai-misalignment-is-not</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/8107bbe9f61a_lack_of_observed_active_damage_from_ai_misalignme.mp3" type="audio/mpeg" length="2436956" />
+      <itunes:duration>00:04:17</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-20</title>
       <description>Daily News Briefing - 2026-12-20
@@ -1342,25 +1373,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-21</title>
-      <description>Daily News Briefing - 2026-11-21
-
-Topics covered:
-- An Anthropic mathematician, Levent Alpöge, says he has solved the Riemann hypothesis, the problem about the hidden structure of prime numbers that dates back to eighteen fifty-nine and is one of the Millennium Prize problems
-- On safety, OpenAI has described how it fights adversarial distillation, where someone trains a model on a frontier model's outputs and gets its capabilities without its safeguards
-- Signal, meanwhile, is blocking screenshots by default on iOS and Android to stop operating-system agents like Siri and Gemini from reading chats
-- The listing glow faded fast
-- That subpoena is the Nvidia story's next front
-- In Ukraine, Russia launched what Zelensky called the biggest attack this year: one hundred ten missiles and more than four hundred drones</description>
-      <pubDate>Sat, 21 Nov 2026 05:32:50 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-21</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5759a916ccf3_daily_news_briefing_-_2026-11-21.mp3" type="audio/mpeg" length="3567140" />
-      <itunes:duration>00:06:18</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-21.txt" type="text/plain" />
-    </item>
-    <item>
       <title>Transformer: Policy can still work on short timelines</title>
       <description>Audio version of Policy can still work on short timelines by Shakeel Hashim from Transformer</description>
       <pubDate>Fri, 20 Nov 2026 15:00:31 +0000</pubDate>
@@ -1369,49 +1381,6 @@ Topics covered:
       <itunes:author>Shakeel Hashim</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/263f2bc9ebc5_policy_can_still_work_on_short_timelines.mp3" type="audio/mpeg" length="17802788" />
       <itunes:duration>00:31:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-20</title>
-      <description>Daily News Briefing - 2026-11-20
-
-Topics covered:
-- Anthropic is now a public company, and its chief executive used the opening bell to make a promise
-- The market was less steady than the message
-- The Verge's Hayden Field asks who can actually hold Anthropic to that pacing pledge
-- Human control also made it into Shenzhen
-- Nvidia's troubles have a new front
-- The International Monetary Fund's Kristalina Georgieva says demand for AI hardware is now pushing up prices worldwide</description>
-      <pubDate>Fri, 20 Nov 2026 05:33:29 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-20</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/d89ee44cc199_daily_news_briefing_-_2026-11-20.mp3" type="audio/mpeg" length="3387476" />
-      <itunes:duration>00:06:02</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-20.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ACX: The AI Forecasting Agenda</title>
-      <description>Audio version of The AI Forecasting Agenda from Scott Alexander</description>
-      <pubDate>Thu, 19 Nov 2026 20:29:45 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/the-ai-forecasting-agenda</guid>
-      <link>https://www.astralcodexten.com/p/the-ai-forecasting-agenda</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/27acb36d3bb7_the_ai_forecasting_agenda.mp3" type="audio/mpeg" length="13923404" />
-      <itunes:duration>00:24:43</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: AI #195: Opening Bell</title>
-      <description>Audio version of “AI #195: Opening Bell” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Thu, 19 Nov 2026 12:02:15 +0000</pubDate>
-      <guid isPermaLink="false">efe3c3d2-042b-4cb1-b00a-8c172b56a179</guid>
-      <link>https://www.lesswrong.com/posts/De5LBagrSCKd3Q9cs/ai-195-opening-bell</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c20971a473f1_ai_195_opening_bell_by_zvi.mp3" type="audio/mpeg" length="2393252" />
-      <itunes:duration>00:04:13</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
