@@ -127,6 +127,23 @@ def _indent_of(line: str) -> int:
     return len(m.group(1).expandtabs(4)) if m else -1
 
 
+def bullet_parts(b) -> tuple[str, str]:
+    """Normalise a stored bullet to (text, url). Old rows are bare strings."""
+    if isinstance(b, dict):
+        return str(b.get("text", "")), str(b.get("url", ""))
+    return str(b), ""
+
+
+def bullet_leaves(bullets: list):
+    """Every bullet and sub-bullet, as (text, is_sub)."""
+    for b in bullets:
+        text, _ = bullet_parts(b)
+        yield text, False
+        if isinstance(b, dict):
+            for sb in b.get("sub", []) or []:
+                yield bullet_parts(sb)[0], True
+
+
 def parse_bullets(raw: str, allowed_urls: set[str] | None = None) -> list:
     """Turn a model response into clean bullets, dropping anything odd.
 

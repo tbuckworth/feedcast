@@ -11,9 +11,10 @@
    Then link rather than narrate posts too mathematical to follow by ear, and
    replace excerpt-only feed bodies with the full post. An injected URL
    (`INJECT_URL`) replaces this phase with one page extracted from the web.
-2. Make episodes, concurrently. The writer role summarises a post and the
-   checker role reads the summary against its source, or the post is cleaned
-   to be read in full. The normalizer role rewrites the script for speech,
+2. Make episodes, concurrently. The writer role summarises a post (a news
+   roundup without what the last days' episodes covered) and the checker role
+   reads the summary against its source, or the post is cleaned to be read in
+   full. The normalizer role rewrites the script for speech,
    and text-to-speech (TTS) narrates it in chunks that ffmpeg joins into an
    MP3. Meanwhile the bullets role digests the script for the email. An entry
    that fails is retried once, serially, from the stage that failed; if it
@@ -46,6 +47,7 @@ The modules, roughly in the order a run uses them:
 - fulltext: a post's full text when its feed ships only an excerpt.
 - html_text: plain text from HTML, and small tables as prose, with no model calls.
 - processor: an entry's script, written by the writer role or cleaned to be read in full.
+- roundup: the writer's prompt for a feed's news roundup, which leaves out what recent episodes covered.
 - verify: the fidelity check of a written script against its source, and its one revision.
 - llm: the model roles, their fallbacks, and every model call.
 - notices: what a run fell back on or skipped, for the email.

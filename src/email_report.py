@@ -31,6 +31,7 @@ BACKUP = "#9a5b00"
 DEFAULT_PORT = 587
 
 from .bounces import bounced
+from .digest import bullet_leaves, bullet_parts
 from .env import env_flag
 from .llm import model_name
 from .verify import fidelity_summary, material_flags
@@ -130,13 +131,6 @@ def format_published(when: datetime | None) -> str:
     return when.strftime("%d %b %Y") if when else ""
 
 
-def bullet_parts(b) -> tuple[str, str]:
-    """Normalise a stored bullet to (text, url). Old rows are bare strings."""
-    if isinstance(b, dict):
-        return str(b.get("text", "")), str(b.get("url", ""))
-    return str(b), ""
-
-
 def bullet_urls(b) -> list[str]:
     """Every link a top-level bullet carries: its own, then its sub-bullets'."""
     subs = (b.get("sub") or []) if isinstance(b, dict) else []
@@ -200,16 +194,6 @@ def _words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 4 and w not in _STOP}
 
 
-def _leaves(bullets: list):
-    """Every bullet and sub-bullet, as (text, is_sub)."""
-    for b in bullets:
-        text, _ = bullet_parts(b)
-        yield text, False
-        if isinstance(b, dict):
-            for sb in b.get("sub", []) or []:
-                yield bullet_parts(sb)[0], True
-
-
 def checker_notes(fid: dict | None) -> list[dict]:
     """The checker's complaints worth showing: what is still wrong after revision,
     or what was flagged when nothing was revised."""
@@ -239,7 +223,7 @@ def flag_marks(bullets: list, notes: list[dict]) -> dict[str, int]:
     weak match marks nothing rather than the wrong bullet.
     """
     marks: dict[str, int] = {}
-    leaves = [t for t, _ in _leaves(bullets)]
+    leaves = [t for t, _ in bullet_leaves(bullets)]
     for i, note in enumerate(notes, 1):
         target = _words(note.get("script_quote", ""))
         if not target:

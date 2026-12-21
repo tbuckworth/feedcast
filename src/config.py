@@ -6,12 +6,13 @@ out means "none" or "off". Unknown keys are refused, so a misspelt setting
 fails loading instead of quietly being ignored.
 """
 
+import re
 from datetime import time
 from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, PositiveFloat, PositiveInt
+from pydantic import BaseModel, ConfigDict, PositiveFloat, PositiveInt, field_validator
 
 # The repository root. config.yaml lives here, and its paths are relative to it.
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,32 @@ class VerbatimSection(_Strict):
     introduction: str
 
 
+class Roundup(_Strict):
+    """A feed's news roundups: summarised without what Feedcast already narrated (src/roundup.py)."""
+
+    # A regular expression searched for in the feed's description of a post
+    # (FeedEntry.description; a Substack post's subtitle). A post it matches
+    # is a roundup, whatever the feed's mode.
+    description_pattern: str
+    # How many days back the episodes the writer is told to leave out go.
+    covered_days: PositiveInt
+    # Added to the feed's prompt for a roundup: what to keep and how long to be.
+    instructions: str
+
+    @field_validator("description_pattern")
+    @classmethod
+    def _compiles(cls, pattern: str) -> str:
+        try:
+            re.compile(pattern)
+        except re.error as e:  # not a ValueError, so pydantic would not report it
+            raise ValueError(f"not a regular expression: {e}") from e
+        return pattern
+
+    def matches(self, description: str) -> bool:
+        """Whether a post with this description is a roundup."""
+        return re.search(self.description_pattern, description) is not None
+
+
 class FeedConfig(_Strict):
     """Configuration for a single feed."""
 
@@ -41,6 +68,7 @@ class FeedConfig(_Strict):
     skip_patterns: list[str] | None = None
     strip_patterns: list[str] | None = None
     verbatim_section: VerbatimSection | None = None
+    roundup: Roundup | None = None
 
 
 class PodcastMetaConfig(_Strict):

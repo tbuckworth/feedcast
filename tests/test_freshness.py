@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from src.digest import parse_bullets
+from src.digest import bullet_parts, parse_bullets
 from src.email_report import (ReportEpisode, RunReport, build_html, build_text,
-                              bullet_parts, format_published)
+                              format_published)
 from src.config import load_config
 from src.monitor import FeedMonitor
 from src.news import NewsAggregator

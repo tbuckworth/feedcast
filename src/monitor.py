@@ -13,7 +13,7 @@ import feedparser
 
 from .bundle import bundle_path
 from .duplicates import same_text, word_runs
-from .html_text import drop_blocks
+from .html_text import clean_html, drop_blocks
 
 
 MAX_AUTHORS = 5
@@ -138,6 +138,11 @@ class FeedEntry:
     # for a Substack publication, whose post API says who may read the post
     # (src/substack.py).
     generator: Optional[str] = None
+    # The feed's description of the post, as text: beside a full text, a
+    # Substack feed puts the post's subtitle there. A feed whose description
+    # is the post itself gives the post. Decides whether a post is one of the
+    # feed's roundups (config.Roundup).
+    description: str = ""
 
 
 def entry_to_dict(entry: FeedEntry) -> dict:
@@ -746,6 +751,7 @@ class FeedMonitor:
                     authors=authors,
                     feed_date=published,
                     generator=generator,
+                    description=clean_html(entry_body(entry)),
                 )
             )
 
@@ -767,6 +773,22 @@ class FeedMonitor:
                 (date, text, datetime.now().isoformat()),
             )
             conn.commit()
+
+    def recent_digests(self, days: int) -> list[dict]:
+        """The episodes processed in the last `days` days that have a digest, oldest first.
+
+        Each is its feed_name, title, processed_at and bullets (the email's
+        digest, which says what the audio said: src/digest.py).
+        """
+        cutoff = (datetime.now() - timedelta(days=days)).isoformat()
+        with sqlite3.connect(self.db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = [dict(r) for r in conn.execute(
+                "SELECT id, feed_name, title, processed_at, bullets FROM processed_posts "
+                "WHERE processed_at >= ? AND bullets != '' ORDER BY processed_at", (cutoff,))]
+        for row in rows:
+            row["bullets"] = stored_json(row, "bullets", list)
+        return rows
 
     def get_recent_briefings(self, days: int = 5) -> list[dict]:
         """Get recent news briefings for dedup context."""
