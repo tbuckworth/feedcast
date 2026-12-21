@@ -351,7 +351,7 @@ class TestFailuresReachTheEmail:
                 if request.url.params["series_ticker"] == "KXBAD":
                     return httpx.Response(503)
                 return httpx.Response(200, json={"events": []})
-            return httpx.Response(502)          # the CLOB's price history
+            return httpx.Response(502)          # Polymarket's price history
         _market_api(monkeypatch, handler)
         routes["anthropic"] = FakeApi(["Sorry, I can only answer in prose."])   # the checker
         monkeypatch.setenv("ANTHROPIC_API_KEY", "key")
@@ -400,7 +400,7 @@ class TestFailuresReachTheEmail:
                 return httpx.Response(200, json={**manifold(mid),
                                                  "textDescription": descriptions[mid]})
             return httpx.Response(200, json=[] if host == "api.manifold.markets"
-                                  else {"history": []})
+                                  else _polymarket_history([]))
         _market_api(monkeypatch, handler)
         # The checker: one story's queries, then two markets for each story.
         routes["anthropic"] = FakeApi([

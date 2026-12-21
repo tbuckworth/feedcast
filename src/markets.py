@@ -26,7 +26,7 @@ The writer says it in a sentence of its own that begins RESOLUTION_OPENER, so
 the email's bullets and the transcript carry it while the narration leaves it
 out (`spoken_briefing`): a listener hears the question, the odds and the move.
 
-Public read APIs only, no keys: Polymarket (Gamma + CLOB), Kalshi (trade API
+Public read APIs only, no keys: Polymarket (Gamma + data API), Kalshi (trade API
 v2) and Manifold (play money, so context only, never a "move"). Every network
 call is bounded and every failure degrades to "no market data", never to a
 failed briefing. Failed Kalshi series scans, searches, rules lookups and price
@@ -49,9 +49,7 @@ from .chunking import drop_sentences, ends_a_sentence, sentences
 from .llm import complete, complete_with_web_search, extract_json
 
 POLYMARKET = "https://gamma-api.polymarket.com"
-# Price histories. The CLOB's /prices-history, which served them until
-# 11 Dec 2026, now answers 410 Gone and names this as its replacement.
-POLY_DATA = "https://data-api.polymarket.com/v2"
+POLY_DATA = "https://data-api.polymarket.com/v2"   # price histories
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 MANIFOLD = "https://api.manifold.markets/v0"
 HEADERS = {"User-Agent": "feedcast (https://github.com/tbuckworth/feedcast)"}
@@ -281,7 +279,10 @@ class Resolution:
     manifold_pages: int           # pages of 1,000 Manifold bets, newest first
 
 
-# The 30-day history the writer's odds are read from.
+# The days of hourly history the writer's odds are read from (MarketScout
+# fetches this far back). Polymarket's "1m" window below is the same 30 days
+# and no more: longer would need a wider window there.
+HOURLY_DAYS = 30
 HOURLY = Resolution(polymarket_interval="1m", polymarket_bucket_seconds=3600, kalshi_minutes=60,
                     manifold_pages=1)
 # The charts' line over a market's whole life: about two points a day. Three
@@ -307,10 +308,10 @@ async def _fetch_points(client: httpx.AsyncClient, market: Market, since: dateti
                           interval=resolution.polymarket_interval,
                           bucket_seconds=resolution.polymarket_bucket_seconds)
         # A page holds 10,000 points; a year of twelve-hour points is 730.
-        if (data.get("pagination") or {}).get("has_more"):
+        if data["pagination"]["has_more"]:
             raise ValueError(f"Polymarket's price history for {market.key} runs past one page")
         points = [(datetime.fromtimestamp(h["timestamp"], tz=timezone.utc), float(h["price"]))
-                  for h in data.get("data") or []]
+                  for h in data["data"]]
         points = [pt for pt in points if pt[0] >= since]
     elif market.platform == "Kalshi":
         series, ticker = market.history_ref.split("|", 1)
@@ -919,7 +920,7 @@ class MarketScout:
                                    recently_reported=self.recently_reported)
 
             await self._keep_markets_with_a_resolution(client, ctx)
-            since = now - timedelta(days=30)
+            since = now - timedelta(days=HOURLY_DAYS)
             everything = ctx.markets()
             fetched = await asyncio.gather(*[fetch_history(client, m, since) for m in everything],
                                            *[fetch_long_history(client, m) for m in everything],
