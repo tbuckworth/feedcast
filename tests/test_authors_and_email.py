@@ -64,6 +64,14 @@ class TestExtractAuthors:
     def test_blank_author_string_falls_through(self):
         assert extract_authors({"author": "   "}, "Feed") == ["Feed"]
 
+    def test_falls_back_to_a_byline_opening_the_post(self):
+        entry = {"content": [{"value": "<p>By Ada Lovelace and Grace Hopper</p><p>Text.</p>"}]}
+        assert extract_authors(entry, "Feed") == ["Ada Lovelace", "Grace Hopper"]
+
+    def test_the_feeds_author_wins_over_a_byline(self):
+        entry = {"author": "Scott Alexander", "content": [{"value": "<p>By Ada Lovelace</p>"}]}
+        assert extract_authors(entry, "Feed") == ["Scott Alexander"]
+
 
 class TestEmailReport:
     def _ep(self, **kw):

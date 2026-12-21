@@ -181,6 +181,10 @@ feeds:
       - ".*If you.ve been forwarded this email, click here to subscribe.*"
       - "MEME OF THE WEEK"
       - "(Source|Credit): \\S+( \\S+)?"
+    # Its picture captions only credit or describe the picture ("Credit:
+    # Getty/J Studios", "Illustration by Rebecca Hendin"), and many posts
+    # open with one.
+    strip_captions: true
 
   # The community's own highlights: curation is a few posts a week, chosen by
   # the moderators, where frontpage-rss carries every post promoted off

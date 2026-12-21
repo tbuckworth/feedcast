@@ -67,6 +67,7 @@ class FeedConfig(_Strict):
     prompt: str | None = None
     skip_patterns: list[str] | None = None
     strip_patterns: list[str] | None = None
+    strip_captions: bool = False
     verbatim_section: VerbatimSection | None = None
     roundup: Roundup | None = None
 

@@ -13,7 +13,7 @@ import feedparser
 
 from .bundle import bundle_path
 from .duplicates import same_text, word_runs
-from .html_text import clean_html, drop_blocks
+from .html_text import clean_html, drop_blocks, drop_captions, opening_byline
 
 
 MAX_AUTHORS = 5
@@ -54,7 +54,9 @@ def extract_authors(entry, feed_name: str) -> list[str]:
     feedparser exposes `authors` as a list of dicts for feeds that publish
     several (LessWrong currently emits exactly one per post, but co-authored
     posts and other feeds do not). Fall back to the single `author` string,
-    then to the feed name so an episode is never attributed to nobody.
+    then to a byline opening the post (`opening_byline`: Transformer's guest
+    pieces name their writer only there), then to the feed name so an episode
+    is never attributed to nobody.
 
     Deliberately does NOT truncate: capping is a rendering decision that
     belongs to format_authors, which needs the true count to know whether to
@@ -69,6 +71,8 @@ def extract_authors(entry, feed_name: str) -> list[str]:
         single = (entry.get("author") or "").strip()
         if single:
             names = [single]
+    if not names:
+        names = opening_byline(entry_html(entry))
     return names or [feed_name]
 
 
@@ -218,6 +222,13 @@ def entry_published(entry) -> datetime | None:
         if parsed:
             return datetime(*parsed[:6])
     return None
+
+
+def entry_html(entry) -> str:
+    """A feedparser entry's full post where the feed carries it, else its entry_body."""
+    if entry.get("content"):
+        return entry["content"][0].get("value", "")
+    return entry_body(entry)
 
 
 def entry_body(entry) -> str:
@@ -654,12 +665,14 @@ class FeedMonitor:
 
     def fetch_feed(self, url: str, feed_name: str, skip_patterns: list[str] | None = None,
                    *, max_age_hours: float | None,
-                   strip_patterns: list[str] | None = None) -> list[FeedEntry]:
+                   strip_patterns: list[str] | None = None,
+                   strip_captions: bool = False) -> list[FeedEntry]:
         """Fetch and parse an RSS feed, returning new entries newer than the cutoff.
 
         `max_age_hours` is config.yaml's window. None disables the cutoff, which
         only reprocessing an old post on purpose should ever want.
-        `skip_patterns` and `strip_patterns` are the feed's settings of those names.
+        `skip_patterns`, `strip_patterns` and `strip_captions` are the feed's
+        settings of those names.
         """
         feed = feedparser.parse(url)
         if warn_if_dead(feed, feed_name, url) and feed_name not in self.dead_feeds:
@@ -689,11 +702,7 @@ class FeedMonitor:
             if self.is_processed(entry_id) or self.is_deferred(entry_id):
                 continue
 
-            # The full post where the feed carries it, else its summary.
-            if hasattr(entry, "content") and entry.content:
-                content = entry.content[0].get("value", "")
-            else:
-                content = entry_body(entry)
+            content = entry_html(entry)
 
             published = entry_published(entry)
 
@@ -725,6 +734,10 @@ class FeedMonitor:
                 if dropped:
                     print(f"  {feed_name}: left {dropped} paragraphs matching "
                           f"strip_patterns out of {title}")
+            if strip_captions:
+                content, dropped = drop_captions(content)
+                if dropped:
+                    print(f"  {feed_name}: left {dropped} picture captions out of {title}")
 
             # A repost under a new link: see src/duplicates.py.
             if stored is None:
