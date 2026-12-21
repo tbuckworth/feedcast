@@ -25,6 +25,7 @@ INK = "#1a1a1a"
 MUTED = "#6b6b6b"
 RULE = "#e3e3e3"
 ACCENT = "#1f5f8b"
+CHART_WIDTH = 560   # how wide the email shows a market chart, in CSS pixels
 # A backup model wrote the script: noticeable on a second look, not an alarm.
 BACKUP = "#9a5b00"
 
@@ -318,7 +319,7 @@ def _market_note_text(n: MarketNote, indent: str) -> list[str]:
 
 
 def _market_note_html(n: MarketNote) -> str:
-    chart = (f'<img src="cid:{escape(n.cid, quote=True)}" width="560" '
+    chart = (f'<img src="cid:{escape(n.cid, quote=True)}" width="{CHART_WIDTH}" '
              f'alt="{escape(n.title, quote=True)}" style="display:block;max-width:100%;height:auto;">'
              if n.cid else "")
     return (f'<div style="margin:6px 0 12px 0;padding:8px 10px;border:1px solid {RULE};'
