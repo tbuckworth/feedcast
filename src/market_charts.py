@@ -19,7 +19,7 @@ import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 from . import notices  # noqa: E402
-# The email's palette: the charts appear only in it.
+# The email's palette and chart width: the charts appear only in it.
 from .email_report import (ACCENT, CHART_WIDTH, MUTED, RULE, MarketNote,  # noqa: E402
                            bullet_urls)
 from .monitor import FeedEntry  # noqa: E402
