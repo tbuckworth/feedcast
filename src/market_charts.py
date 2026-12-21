@@ -20,10 +20,15 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from . import notices  # noqa: E402
 # The email's palette: the charts appear only in it.
-from .email_report import ACCENT, MUTED, RULE, MarketNote, bullet_urls  # noqa: E402
+from .email_report import (ACCENT, CHART_WIDTH, MUTED, RULE, MarketNote,  # noqa: E402
+                           bullet_urls)
 from .monitor import FeedEntry  # noqa: E402
 
 MARK = "#b5532c"
+# Screen pixels per CSS pixel on the sharpest screens the email is read on:
+# phones draw each CSS pixel with three. A chart is drawn this many times
+# larger than the email shows it, so that it stays sharp there.
+PIXEL_RATIO = 3
 ZOOM_DAYS = 7
 # The 7-day zoom only for a market whose history goes back more than this
 # (three months). Younger ones get the one panel.
@@ -93,8 +98,7 @@ def _plot(ax, history, story_time, label_end: bool) -> None:
 
 
 def render_chart(history: list[tuple[datetime, float]], story_time: datetime | None = None,
-                 zoom: list[tuple[datetime, float]] | None = None,
-                 width_px: int = 560) -> bytes | None:
+                 zoom: list[tuple[datetime, float]] | None = None) -> bytes | None:
     """One market's odds as a PNG, or None when there is too little history to draw.
 
     `zoom`, when given (at least two points), adds a "last 7 days" panel.
@@ -103,13 +107,13 @@ def render_chart(history: list[tuple[datetime, float]], story_time: datetime | N
     if len(history) < 2:
         return None
     zoom = sorted(zoom) if zoom and len(zoom) >= 2 else None
-    dpi = 100
-    height_px = 300 if zoom else 190
+    dpi = 100   # laid out in CSS pixels, at one per 1/100 inch
+    height = 300 if zoom else 190
     if zoom:
-        fig, (ax, az) = plt.subplots(2, 1, figsize=(width_px / dpi, height_px / dpi), dpi=dpi,
+        fig, (ax, az) = plt.subplots(2, 1, figsize=(CHART_WIDTH / dpi, height / dpi), dpi=dpi,
                                      gridspec_kw={"height_ratios": [3, 2], "hspace": 0.55})
     else:
-        fig, ax = plt.subplots(figsize=(width_px / dpi, height_px / dpi), dpi=dpi)
+        fig, ax = plt.subplots(figsize=(CHART_WIDTH / dpi, height / dpi), dpi=dpi)
         az = None
     try:
         _style(ax, [p * 100 for _, p in history], full_range=True,
@@ -122,7 +126,7 @@ def render_chart(history: list[tuple[datetime, float]], story_time: datetime | N
             az.set_title(f"Last {ZOOM_DAYS} days", fontsize=8, color=MUTED, loc="left", pad=3)
         fig.subplots_adjust(left=0.08, right=0.93, top=0.95, bottom=0.12 if zoom else 0.14)
         buf = io.BytesIO()
-        fig.savefig(buf, format="png")
+        fig.savefig(buf, format="png", dpi=dpi * PIXEL_RATIO)
         return buf.getvalue()
     finally:
         plt.close(fig)

@@ -4,6 +4,7 @@ network: every API reply here is a fixture."""
 
 import asyncio
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
@@ -651,6 +652,20 @@ class TestMarketNotesInTheEmail:
         assert html.index("Prediction markets") < html.index("cid:c1@f")
         assert "cid:" not in build_html(self._report(), datetime(2026, 9, 19))
 
+    def test_a_chart_is_drawn_three_times_wider_than_the_email_shows_it(self):
+        # Phones draw a CSS pixel with three screen pixels, so a chart drawn at the
+        # width the email shows it looks soft there.
+        from src.market_charts import render_chart
+        report = self._report()
+        report.market_notes = [
+            MarketNote(cid="c0@f", title="Democrats win Ohio?", platform="Polymarket",
+                       url="https://pm/ohio", caption="Now 62%", resolves=OHIO_RESOLVES,
+                       anchor="https://news/ohio")]
+        html = build_html(report, datetime(2026, 9, 19))
+        shown = int(re.search(r'<img src="cid:c0@f" width="(\d+)"', html).group(1))
+        line = [(NOW - timedelta(days=d), 0.4) for d in range(30, -1, -1)]
+        assert _png_size(render_chart(line, NOW))[0] == 3 * shown
+
     def test_every_note_says_how_its_market_resolves_in_both_versions(self):
         report = self._report()
         report.market_notes = [
@@ -838,8 +853,15 @@ def test_preview_writes_a_briefing_and_emails_it_without_publishing(tmp_path, mo
     assert monitor.get_processed_entries() == [] and monitor.get_recent_briefings() == []
 
 
-def _png_height(png: bytes) -> int:
-    return int.from_bytes(png[20:24], "big")   # IHDR height
+def _png_size(png: bytes) -> tuple[int, int]:
+    """A PNG's width and height in pixels, from its IHDR chunk."""
+    return int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")
+
+
+def _shown_height(png: bytes) -> int:
+    """How tall the email shows a chart, in CSS pixels."""
+    from src.market_charts import PIXEL_RATIO
+    return _png_size(png)[1] // PIXEL_RATIO
 
 
 class TestLongHistoryCharts:
@@ -847,8 +869,8 @@ class TestLongHistoryCharts:
     def test_zoom_panel_only_when_asked_and_short_history_draws_nothing(self):
         from src.market_charts import render_chart
         line = [(NOW - timedelta(days=d), 0.4) for d in range(90, -1, -1)]
-        assert _png_height(render_chart(line, NOW)) == 190
-        assert _png_height(render_chart(line, NOW, zoom=line[-8:])) == 300
+        assert _shown_height(render_chart(line, NOW)) == 190
+        assert _shown_height(render_chart(line, NOW, zoom=line[-8:])) == 300
         assert render_chart(line[:1]) is None
 
     def test_a_polymarket_history_past_one_page_raises_instead_of_being_cut_short(self):
@@ -938,7 +960,7 @@ class TestLongHistoryCharts:
                              bullets=[{"text": "Ohio", "url": "https://news/ohio", "sub": cites}],
                              markets=ctx.to_dict())
         found, images = market_notes_for_report(briefing)
-        return {c.title.split("(")[1].rstrip(")?"): _png_height(images[c.cid]) for c in found}
+        return {c.title.split("(")[1].rstrip(")?"): _shown_height(images[c.cid]) for c in found}
 
     def test_zoom_only_on_markets_older_than_three_months(self, capsys):
         heights = self._chart_heights({
@@ -972,7 +994,7 @@ class TestLongHistoryCharts:
                              markets=ctx.to_dict())
         _, images = market_notes_for_report(briefing)
         (png,) = images.values()
-        assert _png_height(png) == 190
+        assert _shown_height(png) == 190
 
 
 class TestSpokenBriefing:
