@@ -153,9 +153,9 @@ feeds:
   # the Weekly Briefing on Friday afternoons (4,000 to 5,400 words, 30 to 40
   # min read in full) and two or three essays and scoops a week (7 to 22 min).
   # Free, with the full text in the feed, on its own domain. The essays and
-  # scoops are read in full; the Weekly is summarised as a roundup. Not
-  # "auto", which would summarise the essays that run past auto_verbatim_limit
-  # and read the Weeklies that fall short of it.
+  # scoops are read in full; the roundup setting below summarises the Weekly
+  # whatever the mode. Not "auto", which would summarise the essays that run
+  # past auto_verbatim_limit.
   - name: "Transformer"
     title_prefix: "Transformer"
     url: "https://www.transformernews.ai/feed"
