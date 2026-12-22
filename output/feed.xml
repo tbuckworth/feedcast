@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Tue, 22 Dec 2026 05:33:37 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 05:35:38 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -50,6 +50,18 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/f4347b90bb4b_write_wedding_by_zvi.mp3" type="audio/mpeg" length="2247572" />
       <itunes:duration>00:04:00</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Transformer is hiring</title>
+      <description>Audio version of Transformer is hiring by Shakeel Hashim from Transformer</description>
+      <pubDate>Mon, 21 Dec 2026 15:55:06 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/transformer-hiring-staff-writer-dc-london-uk</guid>
+      <link>https://www.transformernews.ai/p/transformer-hiring-staff-writer-dc-london-uk</link>
+      <itunes:author>Shakeel Hashim</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f9823a6f9213_transformer_is_hiring.mp3" type="audio/mpeg" length="2791220" />
+      <itunes:duration>00:04:59</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
