@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 23 Dec 2026 11:36:20 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:41:52 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,18 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>lesswrong.com: Fear and hate impair truth-seeking in AI discourse</title>
+      <description>Audio version of Fear and hate impair truth-seeking in AI discourse by Fiora Starlight from www.lesswrong.com</description>
+      <pubDate>Wed, 23 Dec 2026 11:40:46 +0000</pubDate>
+      <guid isPermaLink="false">injected-033d4fcda0f05743</guid>
+      <link>https://www.lesswrong.com/posts/EzZCxpbJdTWobnwzd/fear-and-hate-impair-truth-seeking-in-ai-discourse</link>
+      <itunes:author>Fiora Starlight</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f3d06eac9381_fear_and_hate_impair_truth-seeking_in_ai_discourse.mp3" type="audio/mpeg" length="2516444" />
+      <itunes:duration>00:04:26</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>metr.org: Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models</title>
       <description>Audio version of Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models by METR from metr.org</description>
