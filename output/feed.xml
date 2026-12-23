@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 23 Dec 2026 05:34:53 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:38:35 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -42,6 +42,18 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-23.txt" type="text/plain" />
     </item>
     <item>
+      <title>Buck: My personal takes on METR’s alignment assessment of Anthropic models</title>
+      <description>Audio version of My personal takes on METR’s alignment assessment of Anthropic models by Buck from Buck Shlegeris</description>
+      <pubDate>Wed, 23 Dec 2026 03:38:42 +0000</pubDate>
+      <guid isPermaLink="false">bn2tAgg5SH6ghbygM</guid>
+      <link>https://www.lesswrong.com/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of</link>
+      <itunes:author>Buck</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/bcefeca3834e_my_personal_takes_on_metrs_alignment_assessment_o.mp3" type="audio/mpeg" length="13818428" />
+      <itunes:duration>00:24:13</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Greenblatt: Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]</title>
       <description>Audio version of Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov] by ryan_greenblatt from Ryan Greenblatt</description>
       <pubDate>Tue, 22 Dec 2026 23:39:44 +0000</pubDate>
@@ -54,6 +66,18 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
+      <title>ACX: The Terrible Two</title>
+      <description>Audio version of The Terrible Two from Scott Alexander</description>
+      <pubDate>Tue, 22 Dec 2026 21:45:26 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/the-terrible-two</guid>
+      <link>https://www.astralcodexten.com/p/the-terrible-two</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/26ca0fa210da_the_terrible_two.mp3" type="audio/mpeg" length="9529652" />
+      <itunes:duration>00:17:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>ZVI: Claude Opus 5.6 and Sonnet 5.6: The System Card</title>
       <description>Audio version of “Claude Opus 5.6 and Sonnet 5.6: The System Card” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Tue, 22 Dec 2026 21:33:19 +0000</pubDate>
@@ -62,6 +86,18 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/1896a1932250_claude_opus_56_and_sonnet_56_the_system_card.mp3" type="audio/mpeg" length="2559572" />
       <itunes:duration>00:04:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Transformer: How do we pace the AI frontier?</title>
+      <description>Audio version of How do we pace the AI frontier? by Veronica Irwin from Transformer</description>
+      <pubDate>Tue, 22 Dec 2026 16:02:09 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/how-do-we-pace-the-ai-frontier-pacing-rsi-pause-compute-limits-safety</guid>
+      <link>https://www.transformernews.ai/p/how-do-we-pace-the-ai-frontier-pacing-rsi-pause-compute-limits-safety</link>
+      <itunes:author>Veronica Irwin</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/12b8e1bd2b53_how_do_we_pace_the_ai_frontier.mp3" type="audio/mpeg" length="14224052" />
+      <itunes:duration>00:25:08</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
