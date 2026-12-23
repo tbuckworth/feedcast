@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 23 Dec 2026 05:38:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:36:20 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,18 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>metr.org: Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models</title>
+      <description>Audio version of Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models by METR from metr.org</description>
+      <pubDate>Wed, 23 Dec 2026 11:35:39 +0000</pubDate>
+      <guid isPermaLink="false">injected-94957862d4830341</guid>
+      <link>https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#summary-of-why-the-worst-misbehavior-we-detected-might-understate-the-plausible-worst-case</link>
+      <itunes:author>METR</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/eae33f8256bc_independent_assessment_of_plausible_worst-case_mis.mp3" type="audio/mpeg" length="2279132" />
+      <itunes:duration>00:04:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-23</title>
       <description>Daily News Briefing - 2026-12-23
