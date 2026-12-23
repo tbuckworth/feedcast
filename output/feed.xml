@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Tue, 22 Dec 2026 05:35:38 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:34:53 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,61 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-23</title>
+      <description>Daily News Briefing - 2026-12-23
+
+Topics covered:
+- OpenAI has published its most detailed account yet of how it gates its own research
+- On independent oversight, METR has posted an assessment of plausible worst-case misalignment in Anthropic models, covering October through early November
+- The AI math boom is hitting a credibility wall
+- The same capability is reopening the crypto wars
+- Congress's chip package now sits on Donald Trump's desk
+- In the Middle East, Iran has vowed "painful revenge" after an American strike in Iraq killed three Iranians and a Kataib Hezbollah commander</description>
+      <pubDate>Wed, 23 Dec 2026 05:33:41 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-23</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/994075ff6e8a_daily_news_briefing_-_2026-12-23.mp3" type="audio/mpeg" length="3226076" />
+      <itunes:duration>00:05:41</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-23.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Greenblatt: Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov]</title>
+      <description>Audio version of Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models [METR; Oct-early Nov] by ryan_greenblatt from Ryan Greenblatt</description>
+      <pubDate>Tue, 22 Dec 2026 23:39:44 +0000</pubDate>
+      <guid isPermaLink="false">FGdMJgonhrwewLJne</guid>
+      <link>https://www.lesswrong.com/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment</link>
+      <itunes:author>ryan_greenblatt</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/18f83f349960_independent_assessment_of_plausible_worst-case_mis.mp3" type="audio/mpeg" length="2581124" />
+      <itunes:duration>00:04:32</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ZVI: Claude Opus 5.6 and Sonnet 5.6: The System Card</title>
+      <description>Audio version of “Claude Opus 5.6 and Sonnet 5.6: The System Card” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Tue, 22 Dec 2026 21:33:19 +0000</pubDate>
+      <guid isPermaLink="false">3bd72b07-1b66-4d3d-9efd-916a24f98efc</guid>
+      <link>https://www.lesswrong.com/posts/RDK3b9TAWhvS3iMAW/claude-opus-5-6-and-sonnet-5-6-the-system-card</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/1896a1932250_claude_opus_56_and_sonnet_56_the_system_card.mp3" type="audio/mpeg" length="2559572" />
+      <itunes:duration>00:04:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Leicht: Notes on 2027</title>
+      <description>Audio version of Notes on 2027 from Anton Leicht</description>
+      <pubDate>Tue, 22 Dec 2026 14:06:41 +0000</pubDate>
+      <guid>https://writing.antonleicht.me/p/notes-on-2027</guid>
+      <link>https://writing.antonleicht.me/p/notes-on-2027</link>
+      <itunes:author>Anton Leicht</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/0b58ae6435a9_notes_on_2027.mp3" type="audio/mpeg" length="2258732" />
+      <itunes:duration>00:03:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-22</title>
       <description>Daily News Briefing - 2026-12-22
@@ -1350,37 +1405,6 @@ Topics covered:
       <itunes:author>Jack Clark</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/2eed9ed8727a_import_ai_482_huawei_kernel_benchmarks_airborne.mp3" type="audio/mpeg" length="5268140" />
       <itunes:duration>00:09:23</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-23</title>
-      <description>Daily News Briefing - 2026-11-23
-
-Topics covered:
-- OpenAI's chief scientist, Jakub Pachocki, has proposed a way to measure how fast AI is advancing, which is the first step toward limiting it
-- The cost of AI-speed security is already visible
-- The Nvidia affair has reached the Sunday shows
-- The war in Ukraine has reached the Mediterranean
-- In Antalya, the longest climate summit ever ended without its main deal
-- Next comes Huang's December first testimony, now set against a Democratic Congress eager to investigate</description>
-      <pubDate>Mon, 23 Nov 2026 05:32:41 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-23</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f5856933640d_daily_news_briefing_-_2026-11-23.mp3" type="audio/mpeg" length="3207788" />
-      <itunes:duration>00:05:39</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-23.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ACX: Suggest Questions For The 2027 ACX/Metaculus Prediction Contest</title>
-      <description>Audio version of Suggest Questions For The 2027 ACX/Metaculus Prediction Contest from Scott Alexander</description>
-      <pubDate>Sat, 21 Nov 2026 19:00:45 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/suggest-questions-for-the-2027-acxmetaculus</guid>
-      <link>https://www.astralcodexten.com/p/suggest-questions-for-the-2027-acxmetaculus</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e37ef3500dde_suggest_questions_for_the_2027_acxmetaculus_predi.mp3" type="audio/mpeg" length="902132" />
-      <itunes:duration>00:01:37</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
