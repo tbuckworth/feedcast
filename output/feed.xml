@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 23 Dec 2026 11:52:44 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:33:56 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,49 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-24</title>
+      <description>Daily News Briefing - 2026-12-24
+
+Topics covered:
+- The most detailed outside look yet inside a frontier lab has landed, and it is unsettling
+- Sam Altman now wants Washington to take on that oversight role
+- Anthropic's own brakes are biting hard on mathematicians
+- On chips and China, two signals are pulling in opposite directions
+- In Ukraine, Russia struck hours before the Christmas ceasefire, firing thirty-six ballistic missiles, forty cruise and air-launched missiles and more than two hundred forty drones, according to President Volodymyr Zelenskyy
+- Finally, Cloudflare reports a three thousand percent jump in calls to its attack-response team since December first, as AI hacking tools target weakly defended test and staging sites</description>
+      <pubDate>Thu, 24 Dec 2026 05:32:55 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-24</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5a9b8b749efe_daily_news_briefing_-_2026-12-24.mp3" type="audio/mpeg" length="3287228" />
+      <itunes:duration>00:05:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-24.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>AI Futures: Brake before reaching the cliff</title>
+      <description>Audio version of Brake before reaching the cliff by Daniel Kokotajlo from AI Futures Project</description>
+      <pubDate>Wed, 23 Dec 2026 22:32:56 +0000</pubDate>
+      <guid>https://blog.aifutures.org/p/brake-before-reaching-the-cliff</guid>
+      <link>https://blog.aifutures.org/p/brake-before-reaching-the-cliff</link>
+      <itunes:author>Daniel Kokotajlo</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/99e4938bdf1c_brake_before_reaching_the_cliff.mp3" type="audio/mpeg" length="2387852" />
+      <itunes:duration>00:04:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ZVI: How Not To Torture Minds</title>
+      <description>Audio version of “How Not To Torture Minds” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Wed, 23 Dec 2026 22:13:02 +0000</pubDate>
+      <guid isPermaLink="false">def1b63b-c0b3-4934-abd8-678eee77cae6</guid>
+      <link>https://www.lesswrong.com/posts/MfXxjgWbFrHskuFTf/how-not-to-torture-minds</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/387965013443_how_not_to_torture_minds_by_zvi.mp3" type="audio/mpeg" length="2240588" />
+      <itunes:duration>00:03:57</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>lesswrong.com: Davidad&amp;#x27;s Bold Plan for Alignment: An In-Depth Explanation</title>
       <description>Audio version of Davidad&amp;#x27;s Bold Plan for Alignment: An In-Depth Explanation by Charbel-Raphaël; Gabin from www.lesswrong.com</description>
@@ -1436,25 +1479,6 @@ Topics covered:
       <itunes:duration>00:14:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-24</title>
-      <description>Daily News Briefing - 2026-11-24
-
-Topics covered:
-- The debate over how to pace AI now has a direct comparison of two concrete brakes
-- The labs, meanwhile, are giving agents more authority
-- The biggest story is Nvidia's reversal
-- On security, German broadcasters report that Western intelligence agencies believe Russia could put a nuclear-armed satellite, Sputnik-S, into orbit as early as December
-- Finally, Virginia and Oregon became the first states to sue SpaceX, which now owns xAI
-- Huang's back-to-back hearings next week will show whether Congress accepts the White House's verdict on Nvidia and China</description>
-      <pubDate>Tue, 24 Nov 2026 05:32:12 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-24</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/08827debca5a_daily_news_briefing_-_2026-11-24.mp3" type="audio/mpeg" length="3130004" />
-      <itunes:duration>00:05:31</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-24.txt" type="text/plain" />
     </item>
     <item>
       <title>LW: Human military relevance is more important than economic relevance</title>
