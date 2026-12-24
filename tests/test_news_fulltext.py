@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from src import news, notices
+from src.config import load_config
 from src.extractor import ExtractionError
 from src.llm import EmptyCompletion
 from src.markets import MarketContext, MarketRules, MarketScout
@@ -226,6 +227,16 @@ def test_writer_input_has_full_text_for_chosen_and_headlines_for_the_rest():
     assert "## Other headlines" in formatted and "Story 1" in formatted and "Blurb 1" not in formatted
     # No selection: exactly the old blurb listing.
     assert agg._format_briefing_input(arts, []) == agg._format_articles_for_prompt(arts)
+
+
+def test_a_headline_without_its_article_is_not_to_be_told():
+    """A bare headline misleads: "Death toll from Nepal flood disaster rises to
+    4,568" was about missing people declared dead four months after the flood."""
+    arts = _articles(3)
+    assert "## Other headlines" in _agg(None)._format_briefing_input(arts, [arts[0]]).splitlines()
+    prompt = " ".join(load_config().news_briefing.prompt.split())
+    assert "Of the articles, tell only the selected stories." in prompt
+    assert "so give none of them a sentence" in prompt
 
 
 def test_generate_briefing_wires_select_fetch_write(monkeypatch):
