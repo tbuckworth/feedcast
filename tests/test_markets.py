@@ -266,7 +266,7 @@ class TestWriterInput:
                 return SimpleNamespace(choices=[SimpleNamespace(
                     message=SimpleNamespace(content="Briefing."), finish_reason="stop")])
 
-        agg = NewsAggregator(sources=[], prompt="Write.", lookback_hours=24,
+        agg = NewsAggregator(sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24,
                              full_text_stories=12, max_article_chars=6000,
                              author="Feedcast Bot", verify=False)
         agg.client = Client()
@@ -281,7 +281,7 @@ class TestWriterInput:
         assert sent[2].index("prediction markets") < sent[2].index("## Today's articles:")
 
     def test_briefing_input_carries_the_odds_and_the_moves(self):
-        agg = NewsAggregator(sources=[], prompt="Write.", lookback_hours=24,
+        agg = NewsAggregator(sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24,
                              full_text_stories=12, max_article_chars=6000,
                              author="Feedcast Bot", verify=False)
         story = {"title": "Brown runs on datacenters", "source": "Guardian", "category": "politics",

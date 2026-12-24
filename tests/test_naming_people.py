@@ -87,7 +87,7 @@ class TestAuthorNames:
 
 
 def _agg() -> NewsAggregator:
-    return NewsAggregator(sources=[], prompt="Write.", lookback_hours=24, full_text_stories=12,
+    return NewsAggregator(sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=12,
                           max_article_chars=6000, author="Feedcast Bot", verify=False)
 
 

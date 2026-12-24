@@ -466,6 +466,7 @@ class TestNewsBriefingDedup:
         return NewsAggregator(
             sources=[],
             prompt="Test prompt",
+            coverage="Cover AI.",
             lookback_hours=24,
             full_text_stories=12,
             max_article_chars=6000,

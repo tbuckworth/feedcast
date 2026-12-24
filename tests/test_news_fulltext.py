@@ -32,7 +32,7 @@ def _articles(n):
 
 
 def _agg(client, **kw):
-    settings = dict(lookback_hours=24, full_text_stories=12, max_article_chars=6000,
+    settings = dict(coverage="Cover AI.", lookback_hours=24, full_text_stories=12, max_article_chars=6000,
                     author="Feedcast Bot", verify=False) | kw
     agg = NewsAggregator(sources=[], prompt="Write the briefing.", **settings)
     agg.client = client
@@ -45,7 +45,30 @@ def test_selection_keeps_only_known_urls_in_order_and_caps_n():
     agg = _agg(client, full_text_stories=2)
     chosen = asyncio.run(agg.select_stories(_articles(5)))
     assert [a["url"] for a in chosen] == ["https://example.com/3", "https://example.com/1"]
-    assert "Pick the 2 most worth covering" in client.calls[0]["messages"][0]["content"]
+    system = client.calls[0]["messages"][0]["content"]
+    assert "Pick 2 stories" in system and "Cover AI." in system
+
+
+def test_the_selection_reads_the_previous_briefings_before_the_articles():
+    """Without them it picked the same war every day: it could not know it had run yesterday."""
+    client = FakeClient(['["https://example.com/3"]'])
+    agg = _agg(client, full_text_stories=2,
+               recent_briefings=[{"date": "2026-12-23", "briefing_text": "Told yesterday."}])
+    asyncio.run(agg.select_stories(_articles(5)))
+    asked = client.calls[0]["messages"][1]["content"]
+    assert asked.startswith(f"{news.PREVIOUS_BRIEFINGS_HEADER}\n### 2026-12-23\nTold yesterday.\n")
+    assert asked.index("Told yesterday.") < asked.index(news.ARTICLES_HEADING) < asked.index("Story 0")
+
+
+def test_an_article_in_two_feeds_is_listed_once():
+    now = datetime.now(timezone.utc)
+    agg = _agg(None)
+    agg.sources = [
+        {"name": "BBC World", "category": "world", "url": feed_xml(("Shared", now), ("World", now))},
+        {"name": "BBC Africa", "category": "world", "url": feed_xml(("Shared", now), ("Africa", now))}]
+    articles = asyncio.run(agg.fetch_all_sources())
+    assert [(a["source"], a["title"]) for a in articles] == [
+        ("BBC World", "Shared"), ("BBC World", "World"), ("BBC Africa", "Africa")]
 
 
 @pytest.mark.parametrize("reply, urls, problem", [
@@ -68,7 +91,7 @@ def test_the_briefing_writer_reads_the_date_history_instructions_then_articles(r
     asyncio.run(agg.synthesize_briefing("ARTICLES", "EXTRA INSTRUCTIONS"))
     (call,) = routes["anthropic"].calls
     assert call["messages"] == [
-        {"role": "system", "content": "Write the briefing."},
+        {"role": "system", "content": "Write the briefing.\n\nCover AI."},
         {"role": "user", "content":
             f"Today is {datetime.now():%A, %d %B %Y}. Use this date when you open the briefing, "
             f"not a date taken from any article.\n\n{news.PREVIOUS_BRIEFINGS_HEADER}\n"
@@ -121,7 +144,7 @@ def test_a_news_source_whose_fetch_raises_is_a_dead_source(monkeypatch):
     monkeypatch.setattr(feedparser, "parse", parse)
     agg = NewsAggregator(sources=[{"name": "BBC World", "url": "https://bbc.example/rss",
                                    "category": "world"}],
-                         prompt="Write.", lookback_hours=24, full_text_stories=0,
+                         prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                          max_article_chars=6000, author="Feedcast Bot", verify=False)
     assert asyncio.run(agg.fetch_all_sources()) == []
     assert agg.dead_sources == ["BBC World (TimeoutError: timed out)"]

@@ -52,7 +52,8 @@ def test_a_misspelt_key_fails_loading(tmp_path, path):
     ("max_age_hours",), ("retention_days",), ("auto_verbatim_limit",), ("fidelity_check",),
     ("podcast", "category"), ("podcast", "language"), ("feeds", 0, "mode"),
     ("maths_filter", "threshold_per_1k"), ("news_briefing", "lookback_hours"),
-    ("news_briefing", "full_text_stories"), ("news_briefing", "max_article_chars"),
+    ("news_briefing", "full_text_stories"), ("news_briefing", "coverage"),
+    ("news_briefing", "max_article_chars"),
     ("prediction_markets", "move"), ("prediction_markets", "polymarket_tags"),
     ("tts", "voice_sample"),
 ])

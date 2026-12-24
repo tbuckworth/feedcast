@@ -157,7 +157,8 @@ async def main() -> None:
     is_briefing = news.ARTICLES_HEADING in user
     if args.current_prompts and is_briefing:
         if not args.system_file:
-            system = load_config().news_briefing.prompt
+            briefing = load_config().news_briefing
+            system = news.writer_prompt(briefing.prompt, briefing.coverage)
         user = re.sub(r"^## Previous briefings.*$", lambda _: news.PREVIOUS_BRIEFINGS_HEADER, user,
                       count=1, flags=re.M)
     sources = selected_sources(user) if is_briefing else []

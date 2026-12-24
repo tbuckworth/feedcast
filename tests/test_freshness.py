@@ -76,7 +76,7 @@ class TestFreshnessWindow:
         xml = feed_xml(("Fresh", self._now() - timedelta(hours=1)), ("Undated", None),
                        ("Old", self._now() - timedelta(hours=30)))
         agg = NewsAggregator(sources=[{"name": "BBC World", "url": xml, "category": "world"}],
-                             prompt="Write.", lookback_hours=24, full_text_stories=0,
+                             prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                              max_article_chars=6000, author="Feedcast Bot", verify=False)
         articles = asyncio.run(agg.fetch_all_sources())
         assert [a["title"] for a in articles] == ["Fresh"]

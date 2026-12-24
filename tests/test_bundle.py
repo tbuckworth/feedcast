@@ -109,7 +109,7 @@ def test_a_summary_keeps_its_checked_script_bundle_and_fidelity(routes):
 
 def test_a_briefing_keeps_its_checked_script_bundle_and_fidelity(routes, monkeypatch):
     routes["anthropic"] = FakeApi(CHECKED)
-    agg = NewsAggregator(sources=[], prompt="Brief.", lookback_hours=24, full_text_stories=0,
+    agg = NewsAggregator(sources=[], prompt="Brief.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                          max_article_chars=6000, author="Feedcast Bot", verify=True)
     article = {"title": "A plan", "source": "BBC", "category": "politics",
                "summary": "Zvi disagrees with the plan.", "url": "https://e.com/plan",
@@ -124,7 +124,7 @@ def test_a_briefing_keeps_its_checked_script_bundle_and_fidelity(routes, monkeyp
     assert entry.bundle.startswith(f"# Daily News Briefing - {today:%Y-%m-%d}\n\n"
                                    "Writer: claude-opus-5-5 via anthropic\n\n")
     assert read_bundle(entry.bundle) == {
-        SYSTEM_PROMPT: "Brief.",
+        SYSTEM_PROMPT: "Brief.\n\nCover AI.",
         WRITER_INPUT: f"Today is {today:%A, %d %B %Y}. Use this date when you open the "
                       "briefing, not a date taken from any article.\n\n## Today's articles:\n"
                       "## POLITICS\n- [BBC] A plan\n  URL: https://e.com/plan\n"
