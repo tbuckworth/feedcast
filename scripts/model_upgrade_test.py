@@ -15,8 +15,8 @@ each role in `llm.ROLES`; a candidate setup names only the roles it changes.
         uv run python -m scripts.model_upgrade_test data/sources/<id>.md --out DIR'
 
 `--system-file` replaces the bundle's system prompt, and `--current-prompts`
-swaps in today's briefing prompt and previous-briefings header, to test a
-prompt change on the same input; `--setups` picks which setups to run. DIR
+swaps in today's briefing prompt, coverage rules and previous-briefings header,
+to test a prompt change on the same input; `--setups` picks which setups to run. DIR
 gets run.json (the arguments, the system prompt and user message sent, and
 each setup's targets) and one <setup>.json of results per setup. The meter
 reads each call's `Completion.usage`, so it counts the reply that served the
@@ -138,7 +138,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                     help=f"comma-separated, from: {', '.join(SETUPS)}")
     ap.add_argument("--system-file", type=Path)
     ap.add_argument("--current-prompts", action="store_true",
-                    help="briefing: today's config.yaml prompt and previous-briefings header")
+                    help="briefing: today's config.yaml prompt and coverage, and previous-briefings header")
     args = ap.parse_args(argv)
     args.setups = args.setups.split(",")
     unknown = [s for s in args.setups if s not in SETUPS]

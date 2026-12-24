@@ -17,7 +17,7 @@ from src import news
 from src.config import load_config
 from src.monitor import FeedMonitor
 from src.news import NewsAggregator
-from tests.conftest import feed_xml
+from tests.conftest import feed_xml, rss
 
 # The production window, from config.yaml.
 MAX_AGE = load_config().max_age_hours
@@ -85,18 +85,16 @@ class TestFreshnessWindow:
 
     def test_a_date_without_a_time_counts_as_the_whole_day(self, monkeypatch):
         """Nature dates its items by day alone. Read as midnight, everything it
-        published yesterday was already over 24 hours old by the morning run."""
+        published yesterday is over 24 hours old by the morning run."""
         class MorningRun(datetime):
             @classmethod
             def now(cls, tz=None):
                 return datetime(2026, 12, 24, 5, 30, tzinfo=tz)
         monkeypatch.setattr(news, "datetime", MorningRun)
-        items = "".join(f"<item><title>{t}</title><link>https://example.com/{t}</link>"
-                        f"<dc:date>{d}</dc:date></item>" for t, d in [
-                            ("Yesterday", "2026-12-23"), ("DayBefore", "2026-12-22"),
-                            ("YesterdayAtTwo", "2026-12-23T02:00:00Z")])
-        xml = ('<?xml version="1.0"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">'
-               f"<channel><title>Nature</title>{items}</channel></rss>")
+        xml = rss("Nature", *(f"<item><title>{t}</title><link>https://example.com/{t}</link>"
+                              f"<pubDate>{d}</pubDate></item>" for t, d in [
+                                  ("Yesterday", "2026-12-23"), ("DayBefore", "2026-12-22"),
+                                  ("YesterdayAtTwo", "2026-12-23T02:00:00Z")]))
         agg = NewsAggregator(sources=[{"name": "Nature", "url": xml, "category": "technology"}],
                              prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                              max_article_chars=6000, author="Feedcast Bot", verify=False)

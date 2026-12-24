@@ -96,11 +96,9 @@ class NewsAggregator:
         # Credited as the briefing's author: the podcast's own (config.yaml).
         self.author = author
         # Two calls. The writer first picks the stories worth covering from
-        # each item's RSS blurb (a title and up to 500 characters the publisher
-        # wrote), then writes from those articles' full text, so the detail
-        # comes from the articles rather than the model's memory. Roughly
-        # three times the tokens of writing from the blurbs; a tenth of
-        # fetching every article.
+        # each item's RSS blurb (BLURB_CHARS), then writes from those articles'
+        # full text, so the detail comes from the articles rather than the
+        # model's memory, without the cost of reading every article.
         self.full_text_stories = full_text_stories
         self.max_article_chars = max_article_chars
         self.verify = verify
@@ -164,6 +162,7 @@ class NewsAggregator:
 
         all_articles: list[dict] = []
         seen: set[str] = set()   # one publisher's feeds overlap (BBC World and BBC Africa)
+        repeats = 0
         for source, result in zip(self.sources, results):
             if isinstance(result, Exception):
                 # feedparser raises on a socket timeout; the source returned
@@ -173,9 +172,12 @@ class NewsAggregator:
                 continue
             for article in result:
                 if article["url"] and article["url"] in seen:
+                    repeats += 1
                     continue
                 seen.add(article["url"])
                 all_articles.append(article)
+        if repeats:
+            print(f"  Left out {repeats} articles another source had already listed")
 
         return all_articles
 
@@ -367,7 +369,7 @@ class NewsAggregator:
             authors=[self.author],
             # For the email's per-bullet links: only the stories the writer
             # was given in full. Every headline would let the digest lift a story
-            # the briefing never told, and cost ~4k tokens a call for the list.
+            # the briefing never told.
             sources=[{"title": a["title"], "url": a["url"], "source": a["source"]}
                      for a in (selected or articles) if a.get("url")] + markets.sources(),
             markets=markets.to_dict() if markets else None,

@@ -13,7 +13,7 @@ from src.extractor import ExtractionError
 from src.llm import EmptyCompletion
 from src.markets import MarketContext, MarketRules, MarketScout
 from src.news import NewsAggregator
-from tests.conftest import FakeApi, feed_xml
+from tests.conftest import FakeApi, feed_xml, rfc822, rss
 
 
 class FakeClient:
@@ -51,7 +51,7 @@ def test_selection_keeps_only_known_urls_in_order_and_caps_n():
 
 
 def test_the_selection_reads_the_previous_briefings_before_the_articles():
-    """Without them it picked the same war every day: it could not know it had run yesterday."""
+    """Without them it cannot know that a story ran yesterday, and picks it again."""
     client = FakeClient(['["https://example.com/3"]'])
     agg = _agg(client, full_text_stories=2,
                recent_briefings=[{"date": "2026-12-23", "briefing_text": "Told yesterday."}])
@@ -61,7 +61,7 @@ def test_the_selection_reads_the_previous_briefings_before_the_articles():
     assert asked.index("Told yesterday.") < asked.index(news.ARTICLES_HEADING) < asked.index("Story 0")
 
 
-def test_an_article_in_two_feeds_is_listed_once():
+def test_an_article_in_two_feeds_is_listed_once(capsys):
     now = datetime.now(timezone.utc)
     agg = _agg(None)
     agg.sources = [
@@ -70,6 +70,7 @@ def test_an_article_in_two_feeds_is_listed_once():
     articles = asyncio.run(agg.fetch_all_sources())
     assert [(a["source"], a["title"]) for a in articles] == [
         ("BBC World", "Shared"), ("BBC World", "World"), ("BBC Africa", "Africa")]
+    assert "Left out 1 articles another source had already listed" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("reply, urls, problem", [
@@ -169,16 +170,13 @@ def test_a_refused_page_is_replaced_by_the_article_in_its_feed(monkeypatch):
     def refuse(url):
         raise ExtractionError("403")
     monkeypatch.setattr(news, "extract_article", refuse)
-    now = f"{datetime.now(timezone.utc):%a, %d %b %Y %H:%M:%S +0000}"
     whole = "<p>" + "A sentence of the article. " * 40 + "</p>"
-    item = ("<item><title>{0}</title><link>https://example.com/{0}</link><pubDate>" + now +
-            "</pubDate><description>A blurb.</description>{1}</item>")
+    item = ("<item><title>{0}</title><link>https://example.com/{0}</link><pubDate>"
+            + rfc822(datetime.now(timezone.utc)) + "</pubDate><description>A blurb.</description>{1}</item>")
     agg = _agg(FakeClient([]), max_article_chars=900)
-    agg.sources = [{"name": "MIT", "category": "technology", "url":
-                    '<?xml version="1.0"?><rss version="2.0" '
-                    'xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>T</title>'
-                    + item.format("whole", f"<content:encoded><![CDATA[{whole}]]></content:encoded>")
-                    + item.format("blurb", "") + "</channel></rss>"}]
+    agg.sources = [{"name": "MIT", "category": "technology", "url": rss(
+        "MIT", item.format("whole", f"<content:encoded><![CDATA[{whole}]]></content:encoded>"),
+        item.format("blurb", ""))}]
     articles = asyncio.run(agg.fetch_all_sources())
     # The selection still reads blurbs: whole articles from every feed would swamp it.
     assert [a["summary"] for a in articles] == ["A blurb.", "A blurb."]

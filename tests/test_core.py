@@ -336,7 +336,7 @@ class TestBuildBriefingDescription:
         assert result == "Title"
 
     def test_every_story_is_listed(self):
-        """A cap of six left out the end of the briefing, where the good news is."""
+        """A cap would leave out the end of the briefing, where the good news is."""
         paragraphs = ["Opener paragraph."] + [f"Topic {i} happened. More details." for i in range(10)]
         content = "\n\n".join(paragraphs)
         result = FeedGenerator._build_briefing_description("Title", content)

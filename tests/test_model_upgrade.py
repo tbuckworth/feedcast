@@ -18,7 +18,8 @@ from anthropic.types import Message
 from openai import InternalServerError
 from openai.types.chat import ChatCompletion
 
-from src import bundle, digest, llm, verify
+from src import bundle, digest, llm, news, verify
+from src.config import load_config
 from src.llm import Target
 from tests.conftest import provider_error
 
@@ -165,16 +166,33 @@ def test_parse_args_refuses_an_unknown_setup_before_any_call(upgrade, capsys):
     assert "unknown setup(s) nope" in capsys.readouterr().err
 
 
-def test_main_records_its_inputs_in_run_json(upgrade, api, tmp_path, monkeypatch):
-    saved = tmp_path / "ep.md"
+def run_main(upgrade, tmp_path, monkeypatch, user, *flags):
+    """The script run on a saved bundle whose writer read `user`: the bundle and the output folder."""
+    saved, out = tmp_path / "ep.md", tmp_path / "out"
     saved.write_text(bundle.writer_bundle(title="A lab ships a model", model="claude-opus-5-5",
-                                          system_prompt=SYSTEM, user_message=USER,
+                                          system_prompt=SYSTEM, user_message=user,
                                           response="Production's script."), encoding="utf-8")
-    out = tmp_path / "out"
     monkeypatch.setattr(sys, "argv", ["model_upgrade_test", str(saved), "--out", str(out),
-                                      "--setups", "current"])
-
+                                      "--setups", "current", *flags])
     asyncio.run(upgrade.main())
+    return saved, out
+
+
+def test_current_prompts_sends_todays_briefing_prompt_coverage_and_header(upgrade, api, tmp_path,
+                                                                          monkeypatch):
+    user = f"## Previous briefings (old wording):\n### 2026-12-23\nTold.\n\n{news.ARTICLES_HEADING}\nA story."
+    _, out = run_main(upgrade, tmp_path, monkeypatch, user, "--current-prompts")
+
+    run = json.loads((out / "run.json").read_text())
+    briefing = load_config().news_briefing
+    assert run["system"] == news.writer_prompt(briefing.prompt, briefing.coverage)
+    assert briefing.prompt.strip() in run["system"] and briefing.coverage in run["system"]
+    assert run["user"] == user.replace("## Previous briefings (old wording):",
+                                       news.PREVIOUS_BRIEFINGS_HEADER)
+
+
+def test_main_records_its_inputs_in_run_json(upgrade, api, tmp_path, monkeypatch):
+    saved, out = run_main(upgrade, tmp_path, monkeypatch, USER)
 
     run = json.loads((out / "run.json").read_text())
     assert run["args"] == {"bundle": str(saved), "out": str(out), "setups": ["current"],

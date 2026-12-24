@@ -43,7 +43,7 @@ def test_caps_the_count_and_dedupes():
 
 
 def test_the_briefing_asks_for_a_bullet_per_story():
-    """It asked for "4 to 6", so a briefing of nine stories lost some or had two glued together."""
+    """A fixed number smaller than the briefing's makes the model drop stories or join two in one."""
     def asked(is_briefing):
         return build_messages("Script.", is_briefing)[0][0]["content"]
     assert "Top level: one bullet for every story the briefing tells, one sentence each" in asked(True)
