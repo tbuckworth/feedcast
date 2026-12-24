@@ -100,7 +100,7 @@ class FeedEntry:
     authors: list[str] = field(default_factory=list)
     # Read-not-heard digest for the email. Filled in during Phase 2. Each item
     # is either a plain string or {"text": ..., "url": ...} when the bullet can
-    # be traced to one source article (the news briefing).
+    # be traced to one source article (the briefings).
     bullets: list = field(default_factory=list)
     # The articles a synthesised entry was built from: {"title", "url",
     # "source"}. Empty for ordinary posts, which are their own source.
@@ -118,7 +118,7 @@ class FeedEntry:
     # Which model wrote the script (llm.Completion.credit()), for the email's
     # "Written by" line. None for verbatim episodes.
     writer: Optional[dict] = None
-    # The briefing's prediction-market context (MarketContext.to_dict()), for
+    # The daily briefing's prediction-market context (MarketContext.to_dict()), for
     # the email's market notes and for not reporting a move twice.
     markets: Optional[dict] = None
     # What the entry's feed names as its <generator>, if anything: "Substack"
@@ -343,7 +343,7 @@ class FeedMonitor:
                 )
             """)
             # Posts read out in full, held back from the first publish so a
-            # long one cannot delay the briefing and the summaries, or time
+            # long one cannot delay the briefings and the summaries, or time
             # the whole run out.
             # The first pass cleans and digests them and parks them here; a
             # second pass narrates them and publishes again. The row is the
@@ -363,7 +363,7 @@ class FeedMonitor:
                     deferred_at TEXT NOT NULL
                 )
             """)
-            # Prediction-market moves the briefing has reported, so a market
+            # Prediction-market moves the daily briefing has reported, so a market
             # that keeps drifting is not announced every morning: it comes
             # back only once it has moved another threshold's worth.
             conn.execute("""

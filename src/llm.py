@@ -16,7 +16,7 @@ the OpenAI chat-completions shape, so one SDK covers them; the per-route quirks
 Roles, and why each model:
 
 - writer (Claude Opus 5.5, effort low): prose a person listens to: summaries,
-  the daily briefing, story selection, table descriptions, and the one
+  the briefings, story selection, table descriptions, and the one
   revision after the fidelity check. Opus writes a more concrete, listenable
   script than GPT-5.6 Sol, and on a maths post it puts no raw LaTeX into the
   spoken script where Gemini 3 Flash put 14 expressions. Against Opus 4.6

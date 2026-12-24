@@ -69,7 +69,7 @@ class ContentProcessor:
         """Whether `process` will read this entry out in full rather than summarise it.
 
         Decides which publish an episode goes out in: everything a writer
-        produced (summaries, the briefing) first, full readings after.
+        produced (summaries, the briefings) first, full readings after.
         """
         return self._reads_verbatim(entry, mode)[0]
 

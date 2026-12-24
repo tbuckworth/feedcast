@@ -92,10 +92,10 @@ def assess(runs: list[Run], briefing_problem: str, broken_audio: list[str],
     if emailed and not briefing_problem:
         if any(run.status != "completed" for run in runs):
             if now >= cfg.stop_watching_at:
-                return Verdict("launch", "the email and the briefing are out, but a run "
+                return Verdict("launch", "the email and every briefing due are out, but a run "
                                          f"is still going at {cfg.stop_watching_at:%H:%M}: "
                                + ", ".join(r.url for r in runs if r.status != "completed"))
-            return Verdict("wait", "the email and the briefing are out; a run is still going")
+            return Verdict("wait", "the email and every briefing due are out; a run is still going")
         if broken_audio:
             return Verdict("launch", "episodes in the live feed whose audio does not answer: "
                            + "; ".join(broken_audio))

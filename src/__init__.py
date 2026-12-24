@@ -44,7 +44,7 @@ The modules, roughly in the order a run uses them:
 - extractor: an article's text and metadata from any URL, for injected URLs.
 - briefing_kinds: the briefings Feedcast writes itself, and their entry ids.
 - news: an edition of a briefing, written from its configured news sources.
-- markets: prediction-market odds, big moves and how each market resolves, for the briefing.
+- markets: prediction-market odds, big moves and how each market resolves, for the daily briefing.
 - mathiness: whether a post is too mathematical to follow by ear.
 - fulltext: a post's full text when its feed ships only an excerpt.
 - html_text: plain text from HTML, and small tables as prose, with no model calls.
@@ -59,7 +59,7 @@ The modules, roughly in the order a run uses them:
 - digest: the email's two-level bullet digest of each episode.
 - bundle: the per-episode record of what the writer saw and wrote, under data/sources/.
 - feed: feed.xml, the site's index and episode pages, and the briefings' transcripts.
-- market_charts: the email's notes on the markets the briefing's digest cites, with their price charts.
+- market_charts: the email's notes on the markets the daily briefing's digest cites, with their price charts.
 - run_report: the run report, assembled from what the run did and the rows it stored.
 - email_report: the run report email.
 - bounces: whether the mail server refused an email after accepting it.

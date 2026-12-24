@@ -245,7 +245,7 @@ async def _backfill_bullets(monitor: FeedMonitor, rows: list[dict]) -> list[tupl
     email's failures.
 
     Digests the post's own text rather than the spoken script, because scripts
-    are not kept for anything but the briefing. For a summarised post that
+    are not kept for anything but the briefings. For a summarised post that
     means bullets drawn from the whole article instead of from its 450-word
     summary, which is if anything the better source. It does mean running
     the full-text recovery first, or a Zvi post would be digested from the

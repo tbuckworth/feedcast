@@ -136,7 +136,7 @@ class BriefingConfig(_Strict):
 
 
 class PredictionMarketsConfig(_Strict):
-    """Prediction-market odds on the briefing's stories, and big unexplained moves.
+    """Prediction-market odds on the daily briefing's stories, and big unexplained moves.
 
     See src/markets.py. The rest of the rules (volume floors, exclusions,
     topics) live in MarketRules, with defaults from a 30-day backtest.

@@ -114,7 +114,7 @@ class RunReport:
     feed_url: str = ""
     site_url: str = ""
     total_in_feed: int = 0
-    # The briefing's prediction markets (market_charts.market_notes_for_report).
+    # The daily briefing's prediction markets (market_charts.market_notes_for_report).
     market_notes: list[MarketNote] = field(default_factory=list)
 
 

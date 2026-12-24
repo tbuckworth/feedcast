@@ -237,7 +237,7 @@ jobs:
       pages: write
       id-token: write
 
-  # The slow half: posts read out in full, narrated after the briefing and the
+  # The slow half: posts read out in full, narrated after the briefings and the
   # summaries are already published and emailed. On 2026-09-26 a 113-chunk
   # book review ran into the pipeline timeout and took the day's briefing and
   # summary down with it; here it can only take itself. Runs alongside the

@@ -202,7 +202,7 @@ feeds:
     mode: "auto"
     prompt: null
 
-# Every written script (summaries, the briefing) is read against its source by
+# Every written script (summaries, the briefings) is read against its source by
 # a second model and corrected once if it misattributes, distorts or invents.
 fidelity_check: true
 
