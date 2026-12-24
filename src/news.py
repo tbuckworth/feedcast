@@ -26,7 +26,7 @@ PREVIOUS_BRIEFINGS_HEADER = (
 # Headings of the writer's input. scripts/model_upgrade_test.py finds them in
 # a saved writer bundle, so it reads them from here.
 SELECTED_STORIES_HEADING = "## Selected stories (full text where available)"
-OTHER_HEADLINES_HEADING = "## Other headlines (not selected; mention only if essential)"
+OTHER_HEADLINES_HEADING = "## Other headlines"
 ARTICLES_HEADING = "## Today's articles:"
 
 # How much of a feed's description the selection reads.

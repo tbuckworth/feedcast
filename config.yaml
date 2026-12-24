@@ -300,6 +300,9 @@ news_briefing:
     Be factual. Attribute major claims to their source. Skip trivial or redundant articles.
     Use only what the articles below say. Do not add names, numbers, quotes or
     background from memory: if an article does not say it, the briefing does not either.
+    Tell only the selected stories. You have not read the articles behind the other
+    headlines, and a headline alone misleads (its death toll may be from a flood
+    months ago), so give none of them a sentence, however important it looks.
 
     Naming people: the listener may know them. Name every AI safety, alignment,
     interpretability, control or evaluations researcher, and anyone at an AI
