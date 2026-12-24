@@ -1,13 +1,14 @@
 """config.yaml is the one place each setting lives, and a bad one fails loading.
 
 The code used to carry its own copy of most settings as defaults, and they had
-drifted: NewsBriefingConfig said 48 hours of news where config.yaml said 24.
+drifted: the briefing's schema said 48 hours of news where config.yaml said 24.
 A misspelt key was silently ignored, so the setting it meant fell back to the
 code's value without a word.
 """
 
 import copy
 import json
+from datetime import date, timedelta
 from urllib.parse import urljoin, urlparse
 
 import pytest
@@ -15,6 +16,7 @@ import yaml
 from pydantic import ValidationError
 
 from src import main
+from src.briefing_kinds import DAILY_NEWS, GOOD_NEWS
 from src.config import CONFIG_PATH, ROOT, load_config
 
 REAL = yaml.safe_load(CONFIG_PATH.read_text())
@@ -39,7 +41,7 @@ def test_the_real_config_loads():
 
 @pytest.mark.parametrize("path", [
     (), ("podcast",), ("feeds", 0), ("maths_filter",), ("prediction_markets",),
-    ("news_briefing",), ("news_briefing", "sources", 0), ("tts",),
+    ("news_briefing",), ("news_briefing", "sources", 0), ("good_news_briefing",), ("tts",),
 ])
 def test_a_misspelt_key_fails_loading(tmp_path, path):
     data = copy.deepcopy(REAL)
@@ -53,7 +55,7 @@ def test_a_misspelt_key_fails_loading(tmp_path, path):
     ("podcast", "category"), ("podcast", "language"), ("feeds", 0, "mode"),
     ("maths_filter", "threshold_per_1k"), ("news_briefing", "lookback_hours"),
     ("news_briefing", "full_text_stories"), ("news_briefing", "coverage"),
-    ("news_briefing", "max_article_chars"),
+    ("news_briefing", "max_article_chars"), ("news_briefing", "recall_days"),
     ("prediction_markets", "move"), ("prediction_markets", "polymarket_tags"),
     ("tts", "voice_sample"),
 ])
@@ -64,6 +66,29 @@ def test_a_missing_setting_fails_loading_rather_than_taking_a_code_default(tmp_p
         _load(tmp_path, data)
 
 
+def test_the_good_news_comes_out_on_sundays_and_the_daily_news_every_day():
+    config = load_config()
+    days = [date(2026, 12, 21) + timedelta(days=n) for n in range(7)]   # Monday to Sunday
+    assert [list(config.briefings_due(day)) for day in days] == [
+        [DAILY_NEWS]] * 6 + [[DAILY_NEWS, GOOD_NEWS]]
+
+
+def test_a_briefing_switched_off_is_never_due(tmp_path):
+    data = copy.deepcopy(REAL)
+    data["good_news_briefing"]["enabled"] = False
+    config = _load(tmp_path, data)
+    assert list(config.briefings) == [DAILY_NEWS]
+    assert list(config.briefings_due(date(2026, 12, 27))) == [DAILY_NEWS]
+
+
+def test_a_misspelt_weekday_fails_loading(tmp_path):
+    """It would otherwise be a briefing that never comes out."""
+    data = copy.deepcopy(REAL)
+    data["good_news_briefing"]["weekday"] = "Sunday "
+    with pytest.raises(ValidationError, match="weekday"):
+        _load(tmp_path, data)
+
+
 def test_no_feed_is_read_from_a_substack_com_address():
     """Substack answers GitHub's runners with HTTP 403 on its *.substack.com hosts.
 
@@ -71,7 +96,8 @@ def test_no_feed_is_read_from_a_substack_com_address():
     with a custom domain may stay; one on substack.com would never arrive.
     Import AI is read from jack-clark.net, which carries the same issues.
     """
-    urls = [f["url"] for f in REAL["feeds"]] + [s["url"] for s in REAL["news_briefing"]["sources"]]
+    urls = [f["url"] for f in REAL["feeds"]] + [
+        s["url"] for key in ("news_briefing", "good_news_briefing") for s in REAL[key]["sources"]]
     hosts = {u: urlparse(u).hostname for u in urls}
     assert all(hosts.values()), f"a URL with no host: {hosts}"
     assert [u for u, h in hosts.items() if h.split(".")[-2:] == ["substack", "com"]] == []

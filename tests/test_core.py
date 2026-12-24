@@ -8,12 +8,13 @@ from datetime import datetime
 
 import pytest
 
+from src.briefing_kinds import DAILY_NEWS, GOOD_NEWS, briefing_kind, is_briefing
 from src.audio import split_into_chunks
 from src.config import PodcastMetaConfig, load_config
 from src.feed import FeedGenerator
 from src.env import env_flag
 from src.html_text import clean_html, drop_blocks, drop_captions, opening_byline, small_table_to_prose
-from src.monitor import FeedMonitor, briefing_id, episode_id, is_briefing
+from src.monitor import FeedMonitor, episode_id
 from src.news import PREVIOUS_BRIEFINGS_HEADER, NewsAggregator
 from tests.conftest import FakeApi, feed_xml, needs_ffmpeg, rss, silent_mp3
 
@@ -284,13 +285,16 @@ class TestEpisodeId:
         assert episode_id(entry_id) == expected
 
 
-# --- briefing_id, is_briefing (src/monitor.py) ---
+# --- src/briefing_kinds.py ---
 
 
-def test_a_briefing_is_known_by_the_id_it_was_given():
-    assert briefing_id("2026-10-30") == "news-briefing-2026-10-30"
-    assert is_briefing(briefing_id("2026-10-30"))
-    assert not is_briefing("https://www.astralcodexten.com/p/news-briefing-2026-10-30")
+@pytest.mark.parametrize("kind, entry_id", [(DAILY_NEWS, "news-briefing-2026-10-30"),
+                                            (GOOD_NEWS, "good-news-briefing-2026-10-30")])
+def test_a_briefing_is_known_by_the_id_its_edition_was_given(kind, entry_id):
+    assert kind.entry_id("2026-10-30") == entry_id
+    assert briefing_kind(entry_id) is kind and is_briefing(entry_id)
+    post = f"https://www.astralcodexten.com/p/{entry_id}"
+    assert briefing_kind(post) is None and not is_briefing(post)
 
 
 # --- env_flag (src/env.py) ---
@@ -465,7 +469,7 @@ class TestNewsBriefingDedup:
 
     def _make_aggregator(self, recent_briefings=None):
         return NewsAggregator(
-            sources=[],
+            kind=DAILY_NEWS, sources=[],
             prompt="Test prompt",
             coverage="Cover AI.",
             lookback_hours=24,

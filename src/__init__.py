@@ -1,4 +1,4 @@
-"""Feedcast: RSS feeds and a daily news briefing, narrated as a podcast.
+"""Feedcast: RSS feeds and the briefings it writes, narrated as a podcast.
 
 `python -m src.main` runs the pipeline in three phases:
 
@@ -7,7 +7,8 @@
    feed's newest unseen entry within `max_age_hours`, deduplicating by id, by
    link and by text in config order. Add the entries that failed on earlier runs
    (table `failed_entries`, found again with the age cutoff off, up to
-   `FeedMonitor.MAX_ATTEMPTS` attempts) and write the day's news briefing.
+   `FeedMonitor.MAX_ATTEMPTS` attempts) and write the briefings due
+   that day (the daily news, and once a week the good news).
    Then link rather than narrate posts too mathematical to follow by ear, and
    replace excerpt-only feed bodies with the full post. An injected URL
    (`INJECT_URL`) replaces this phase with one page extracted from the web.
@@ -24,7 +25,7 @@
    output/, push an injection's outcome to ntfy.sh, and email the run report.
 
 `FEEDCAST_PASS` splits a run into two publishes, so that a long reading cannot
-delay the briefing and the summaries. `first` publishes the briefing and the
+delay the briefings and the summaries. `first` publishes the briefings and the
 summaries and sends the email; posts read out in full
 (`ContentProcessor.reads_verbatim`) are only cleaned and digested, listed in
 the email with a link to their episode page, and parked in table
@@ -41,8 +42,9 @@ The modules, roughly in the order a run uses them:
 - substack: who may read a Substack post: everyone, or only subscribers.
 - lesswrong: a LessWrong or Alignment Forum post's markdown, posting date and authors' full names, over GraphQL.
 - extractor: an article's text and metadata from any URL, for injected URLs.
-- news: the daily news briefing, from the configured news sources.
-- markets: prediction-market odds, big moves and how each market resolves, for the briefing.
+- briefing_kinds: the briefings Feedcast writes itself, and their entry ids.
+- news: an edition of a briefing, written from its configured news sources.
+- markets: prediction-market odds, big moves and how each market resolves, for the daily briefing.
 - mathiness: whether a post is too mathematical to follow by ear.
 - fulltext: a post's full text when its feed ships only an excerpt.
 - html_text: plain text from HTML, and small tables as prose, with no model calls.
@@ -57,7 +59,7 @@ The modules, roughly in the order a run uses them:
 - digest: the email's two-level bullet digest of each episode.
 - bundle: the per-episode record of what the writer saw and wrote, under data/sources/.
 - feed: feed.xml, the site's index and episode pages, and the briefings' transcripts.
-- market_charts: the email's notes on the markets the briefing's digest cites, with their price charts.
+- market_charts: the email's notes on the markets the daily briefing's digest cites, with their price charts.
 - run_report: the run report, assembled from what the run did and the rows it stored.
 - email_report: the run report email.
 - bounces: whether the mail server refused an email after accepting it.

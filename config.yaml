@@ -202,7 +202,7 @@ feeds:
     mode: "auto"
     prompt: null
 
-# Every written script (summaries, the briefing) is read against its source by
+# Every written script (summaries, the briefings) is read against its source by
 # a second model and corrected once if it misattributes, distorts or invents.
 fidelity_check: true
 
@@ -244,7 +244,7 @@ pronunciations:
   Hormuz: Hormooz          # modest: more "hor-mooz", fewer "hoh-mer"
   GitHub: Git Hub          # modest: keeps the h more often
 
-# Prediction-market odds on the briefing's stories ("Polymarket had this at
+# Prediction-market odds on the daily briefing's stories ("Polymarket had this at
 # twenty percent a week ago"), and a closing segment on big 24-hour moves in AI
 # markets that none of the day's stories explains, with the cause found by a
 # web search. Both are left out on days with nothing. Thresholds come from a
@@ -264,6 +264,7 @@ prediction_markets:
 news_briefing:
   enabled: true
   lookback_hours: 24
+  recall_days: 5
   # The writer picks this many stories from the blurbs, then writes from
   # their full text (capped per article). 0 = blurbs only.
   full_text_stories: 14
@@ -366,26 +367,26 @@ news_briefing:
     - { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", category: "world" }
     - { name: "Guardian World", url: "https://www.theguardian.com/world/rss", category: "world" }
     # The BBC's regional and subject feeds carry stories its World feed leaves out.
-    - { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml", category: "world" }
-    - { name: "BBC Asia", url: "https://feeds.bbci.co.uk/news/world/asia/rss.xml", category: "world" }
-    - { name: "BBC Latin America", url: "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml", category: "world" }
-    - { name: "BBC Science", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", category: "science_and_health" }
-    - { name: "BBC Health", url: "https://feeds.bbci.co.uk/news/health/rss.xml", category: "science_and_health" }
+    - &bbc_africa { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml", category: "world" }
+    - &bbc_asia { name: "BBC Asia", url: "https://feeds.bbci.co.uk/news/world/asia/rss.xml", category: "world" }
+    - &bbc_latin_america { name: "BBC Latin America", url: "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml", category: "world" }
+    - &bbc_science { name: "BBC Science", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", category: "science_and_health" }
+    - &bbc_health { name: "BBC Health", url: "https://feeds.bbci.co.uk/news/health/rss.xml", category: "science_and_health" }
     - { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", category: "world" }
     - { name: "France 24", url: "https://www.france24.com/en/rss", category: "world" }
     - { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-top", category: "world" }
-    - { name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", category: "world" }
+    - &un_news { name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", category: "world" }
     - { name: "Guardian Business", url: "https://www.theguardian.com/business/rss", category: "economics" }
     - { name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", category: "technology" }
     - { name: "TechCrunch", url: "https://techcrunch.com/feed/", category: "technology" }
     - { name: "BBC Technology", url: "https://feeds.bbci.co.uk/news/technology/rss.xml", category: "technology" }
     - { name: "Guardian Technology", url: "https://www.theguardian.com/technology/rss", category: "technology" }
-    - { name: "MIT Technology Review", url: "https://www.technologyreview.com/feed/", category: "technology" }
-    - { name: "IEEE Spectrum", url: "https://spectrum.ieee.org/feeds/feed.rss", category: "technology" }
+    - &mit_technology_review { name: "MIT Technology Review", url: "https://www.technologyreview.com/feed/", category: "technology" }
+    - &ieee_spectrum { name: "IEEE Spectrum", url: "https://spectrum.ieee.org/feeds/feed.rss", category: "technology" }
     - { name: "Rest of World", url: "https://restofworld.org/feed/latest/", category: "technology" }
     # Nature's pages refuse programs, so the writer has only the feed's summary
     # of two or three sentences.
-    - { name: "Nature", url: "https://www.nature.com/nature.rss", category: "science_and_health" }
+    - &nature { name: "Nature", url: "https://www.nature.com/nature.rss", category: "science_and_health" }
     - { name: "The Verge AI", url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", category: "ai_news" }
     - { name: "The Decoder", url: "https://the-decoder.com/feed/", category: "ai_news" }
     - { name: "Alignment Forum", url: "https://www.alignmentforum.org/feed.xml?view=frontpage-rss", category: "ai_safety" }
@@ -395,17 +396,105 @@ news_briefing:
     # Much of what good-news sites carry is heartwarming rather than important,
     # so these are the ones with evidence behind their stories, and the
     # coverage rules above hold them to it.
-    - { name: "Squirrel News", url: "https://squirrel-news.net/feed/", category: "good_news" }
-    - { name: "Reasons to be Cheerful", url: "https://reasonstobecheerful.world/feed/", category: "good_news" }
-    - { name: "Human Progress", url: "https://humanprogress.org/feed/", category: "good_news" }
-    - { name: "Good News Network", url: "https://www.goodnewsnetwork.org/feed/", category: "good_news" }
+    - &squirrel_news { name: "Squirrel News", url: "https://squirrel-news.net/feed/", category: "good_news" }
+    - &reasons_to_be_cheerful { name: "Reasons to be Cheerful", url: "https://reasonstobecheerful.world/feed/", category: "good_news" }
+    - &human_progress { name: "Human Progress", url: "https://humanprogress.org/feed/", category: "good_news" }
+    - &good_news_network { name: "Good News Network", url: "https://www.goodnewsnetwork.org/feed/", category: "good_news" }
     # Import AI is a feed of its own above. Left here too, the Tuesday briefing
     # would retell a story from that morning's Import AI episode (it picked an
     # issue 3 weeks in 4 and told one of its stories on 13 and 20 Oct).
 
+# A second briefing, once a week: what has got better. It is an episode of its
+# own and a section of that day's email.
+good_news_briefing:
+  enabled: true
+  weekday: sunday
+  lookback_hours: 168
+  # Its last four editions.
+  recall_days: 28
+  full_text_stories: 12
+  max_article_chars: 6000
+  prompt: |
+    You present a short weekly programme of good news for a technically
+    sophisticated audience that has had its fill of bad news and would see through
+    cheerleading.
+
+    HARD LIMIT: 650 words (~4.5 minutes spoken).
+
+    From the articles below, all from the past seven days, tell the 5 or 6 best
+    stories of the week.
+
+    Structure:
+    1. Open with "Here is the good news for the week ending [today's date]."
+    2. The story that matters to the most people first
+    3. For each story, a paragraph of two to four sentences: what has got better,
+       by how much and for whom, how it was done, and what is still unsolved or
+       uncertain, where the article says so
+    4. Natural spoken English, no bullet points, lists, or formatting
+    5. End on the last story, with no summing up and no moral
+
+    Tone: plain and exact. The facts carry the cheer. No "heartwarming",
+    "inspiring" or "in a world of bad news", no exclamation marks.
+
+    Be factual. Attribute major claims to their source. Use only what the articles
+    below say. Do not add names, numbers, quotes or background from memory: if an
+    article does not say it, the programme does not either. State a place, a cause
+    or a share no more exactly than the article does.
+    Tell only the selected stories: of the others you have read the headline alone.
+    Write out numbers, dates, and percentages in spoken form (e.g., "forty-five percent" not "45%").
+    Spell out abbreviations (e.g., "for example" not "e.g.").
+
+  coverage: |
+    What the programme covers:
+
+    Something that has got better for many people or for nature. It has already
+    happened, and the article gives a figure or a named result for it: a disease
+    beaten back, a treatment that worked in a trial, deaths or poverty falling, a
+    species or habitat recovering, clean power switched on, a right won.
+
+    Look for it under every heading, not only GOOD NEWS: the best is often reported
+    as ordinary news. Judge a story by how many it helps and how solid the evidence
+    is. Spread the stories over at least three regions of the world and at least
+    three of health, poverty and education, nature, energy and climate, science and
+    technology, rights and peace.
+
+    These do not count: one person's kindness or luck, a fundraiser, an
+    anniversary, a plan or promise, a company praising itself, an opinion, a
+    lifestyle tip, "news of the year" lists, and a result in animals or in the
+    laboratory told as if it were a cure.
+
+  sources:
+    # Also sources of the daily briefing, defined there.
+    - *bbc_africa
+    - *bbc_asia
+    - *bbc_latin_america
+    - *bbc_science
+    - *bbc_health
+    - *un_news
+    - *mit_technology_review
+    - *ieee_spectrum
+    - *nature
+    - *squirrel_news
+    - *reasons_to_be_cheerful
+    - *human_progress
+    - *good_news_network
+    # Sites that report progress with the data behind it. Too slow for the daily
+    # briefing, but each has something most weeks.
+    - { name: "Our World in Data", url: "https://ourworldindata.org/atom.xml", category: "good_news" }
+    - { name: "Our World in Data insights", url: "https://ourworldindata.org/atom-data-insights.xml", category: "good_news" }
+    - { name: "Fix the News", url: "https://fixthenews.com/feed", category: "good_news" }
+    - { name: "Optimist Daily", url: "https://www.optimistdaily.com/feed/", category: "good_news" }
+    - { name: "Vox Future Perfect", url: "https://www.vox.com/rss/future-perfect/index.xml", category: "good_news" }
+    - { name: "Mongabay", url: "https://news.mongabay.com/feed/", category: "environment" }
+    - { name: "Yale E360", url: "https://e360.yale.edu/feed.xml", category: "environment" }
+    - { name: "Canary Media", url: "https://www.canarymedia.com/rss.rss", category: "environment" }
+    - { name: "Guardian Environment", url: "https://www.theguardian.com/environment/rss", category: "environment" }
+    - { name: "Guardian Science", url: "https://www.theguardian.com/science/rss", category: "science_and_health" }
+    - { name: "Guardian Global Development", url: "https://www.theguardian.com/global-development/rss", category: "world" }
+
 # scripts/watchdog.py, run by the desktop crontab after scripts/cron-backstop.sh
 # dispatches the daily run, launches a Feedcast agent when that run fails, or
-# when the email or the briefing's audio is not out by late_after. Clock times
+# when the email or a briefing's audio is not out by late_after. Clock times
 # in `timezone`. Normal mornings (October-November 2026) had the email out by
 # 05:44 and every episode live by 05:47, and a recovery run takes about 10
 # minutes.

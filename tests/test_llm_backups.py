@@ -11,6 +11,7 @@ from datetime import datetime
 import pytest
 from openai import APIStatusError, BadRequestError, PermissionDeniedError, RateLimitError
 
+from src.briefing_kinds import DAILY_NEWS
 from src import llm, notices
 from src.email_report import ReportEpisode, RunReport, build_html, build_text, writer_line
 from src.feed import Episode
@@ -231,7 +232,7 @@ def test_a_completion_is_credited_against_the_role_it_was_made_for(routes):
 
 def _ep(**kw):
     base = dict(title="Daily News Briefing - 2026-10-10", author="", feed_name="Daily News Briefing",
-                link="", audio_url="https://f/a.mp3", duration_seconds=300, is_briefing=True,
+                link="", audio_url="https://f/a.mp3", duration_seconds=300, briefing=DAILY_NEWS,
                 bullets=["Something happened"])
     return ReportEpisode(**(base | kw))
 
@@ -286,7 +287,7 @@ def test_summary_and_briefing_record_their_writer(routes):
                                  auto_verbatim_limit=24000).summarize(entry))
     assert entry.writer["model"] == "gpt-6.1-sol" and entry.writer["backup"] is True
 
-    agg = NewsAggregator(sources=[], prompt="Brief.", coverage="Cover AI.", lookback_hours=24, full_text_stories=12,
+    agg = NewsAggregator(kind=DAILY_NEWS, sources=[], prompt="Brief.", coverage="Cover AI.", lookback_hours=24, full_text_stories=12,
                          max_article_chars=6000, author="Feedcast Bot", verify=False)
     briefing = asyncio.run(agg.synthesize_briefing("articles"))
     assert briefing.writer["model"] == "gpt-6.1-sol"

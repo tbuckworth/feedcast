@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from src.briefing_kinds import DAILY_NEWS
 from src.digest import bullet_parts, parse_bullets
 from src.email_report import (ReportEpisode, RunReport, build_html, build_text,
                               format_published)
@@ -76,7 +77,7 @@ class TestFreshnessWindow:
     def test_news_items_too_old_or_undated_are_counted_per_source(self, capsys):
         xml = feed_xml(("Fresh", self._now() - timedelta(hours=1)), ("Undated", None),
                        ("Old", self._now() - timedelta(hours=30)))
-        agg = NewsAggregator(sources=[{"name": "BBC World", "url": xml, "category": "world"}],
+        agg = NewsAggregator(kind=DAILY_NEWS, sources=[{"name": "BBC World", "url": xml, "category": "world"}],
                              prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                              max_article_chars=6000, author="Feedcast Bot", verify=False)
         articles = asyncio.run(agg.fetch_all_sources())
@@ -95,7 +96,7 @@ class TestFreshnessWindow:
                               f"<pubDate>{d}</pubDate></item>" for t, d in [
                                   ("Yesterday", "2026-12-23"), ("DayBefore", "2026-12-22"),
                                   ("YesterdayAtTwo", "2026-12-23T02:00:00Z")]))
-        agg = NewsAggregator(sources=[{"name": "Nature", "url": xml, "category": "technology"}],
+        agg = NewsAggregator(kind=DAILY_NEWS, sources=[{"name": "Nature", "url": xml, "category": "technology"}],
                              prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                              max_article_chars=6000, author="Feedcast Bot", verify=False)
         assert [a["title"] for a in asyncio.run(agg.fetch_all_sources())] == ["Yesterday"]
@@ -174,7 +175,7 @@ class TestReportShowsDates:
         assert "Older" in html and "27 Aug 2026" in html
 
     def test_a_linked_bullet_renders_as_a_link(self):
-        ep = self._ep(is_briefing=True, author="", bullets=[
+        ep = self._ep(briefing=DAILY_NEWS, author="", bullets=[
             {"text": "OpenAI unveiled a custom inference chip.",
              "url": "https://news.example.com/chips"}])
         html = build_html(RunReport(episodes=[ep]), datetime(2026, 8, 29))

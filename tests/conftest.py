@@ -412,7 +412,9 @@ class Pipeline:
     def __init__(self, root: Path, monkeypatch, sent: list):
         self.root, self.mp, self.sent = root, monkeypatch, sent
         self.feeds: list[dict] = []
-        self.briefing_sources: list[dict] = []
+        # The sources of each briefing that is switched on, and the settings a
+        # test gave it, by its key in config.yaml.
+        self.briefings: dict[str, dict] = {}
         self.maths = True
         # The RunReport main handed to send_report each time, and the keyword
         # arguments it sent it with, in step with each other.
@@ -438,13 +440,21 @@ class Pipeline:
         the network, so it finds no markets here; a test that wants some
         patches MarketScout._build after this.
         """
-        path = self.root / "news.xml"
-        path.write_text(rss("BBC", *items))
-        self.briefing_sources = [{"name": "BBC", "url": str(path), "category": "politics"}]
+        self._briefing("news_briefing", "BBC", items)
 
         async def no_markets(scout, selected):
             return MarketContext()
         self.mp.setattr(MarketScout, "_build", no_markets)
+
+    def good_news(self, *items: str, weekday: str) -> None:
+        """The weekly good-news briefing's one source, a local feed of `items`."""
+        self._briefing("good_news_briefing", "Mongabay", items, weekday=weekday)
+
+    def _briefing(self, key: str, source: str, items: tuple[str, ...], **settings) -> None:
+        path = self.root / f"{key}.xml"
+        path.write_text(rss(source, *items))
+        self.briefings[key] = {**settings, "sources": [
+            {"name": source, "url": str(path), "category": "politics"}]}
 
     def broken_feed(self, name: str) -> None:
         """A feed whose fetch raises, as feedparser does on a socket timeout."""
@@ -456,9 +466,10 @@ class Pipeline:
         data["feeds"] = self.feeds
         data["fidelity_check"] = False
         data["maths_filter"]["enabled"] = self.maths
-        data["news_briefing"].update(enabled=bool(self.briefing_sources),
-                                     sources=self.briefing_sources, full_text_stories=0)
-        data["prediction_markets"]["enabled"] = bool(self.briefing_sources)
+        for key in ("news_briefing", "good_news_briefing"):
+            data[key].update({"enabled": key in self.briefings, "full_text_stories": 0,
+                              **self.briefings.get(key, {})})
+        data["prediction_markets"]["enabled"] = "news_briefing" in self.briefings
         config = self.root / "config.yaml"
         config.write_text(yaml.safe_dump(data))
         for key, value in env.items():

@@ -6,10 +6,10 @@ after scripts/cron-backstop.sh dispatches the daily run. Every
 gh) and the live feed, and it stops at the first of these:
 
 - Healthy: a run's update job succeeded, so it published and sent the email.
-  Today's briefing is in the live feed and its audio answers. Every run has
-  finished, and every episode's audio answers.
+  Every briefing due today is in the live feed and its audio answers. Every
+  run has finished, and every episode's audio answers.
 - Launch: a job of today's runs failed, no run started by `no_run_after`, the
-  email or the briefing's audio was not out by `late_after`, a run was still
+  email or a briefing's audio was not out by `late_after`, a run was still
   going at `stop_watching_at`, or an episode's audio does not answer. It
   writes a brief from scripts/watchdog_brief.md to logs/watchdog/ and starts
   an agent on this checkout with agent-spawn.
@@ -38,7 +38,6 @@ import httpx
 
 from src.config import ROOT, WatchdogConfig, load_config
 from src.feed import feed_url
-from src.monitor import briefing_id
 
 log = logging.getLogger("watchdog")
 
@@ -74,8 +73,8 @@ def assess(runs: list[Run], briefing_problem: str, broken_audio: list[str],
            now: clock, cfg: WatchdogConfig) -> Verdict:
     """Decide from one look at today's runs and the live feed.
 
-    `briefing_problem` is "" when today's briefing is live (or none is
-    expected) and otherwise says what is wrong with it. `broken_audio` lists
+    `briefing_problem` is "" when every briefing due today is live, and
+    otherwise says what is wrong (briefing_problem()). `broken_audio` lists
     the episodes whose audio does not answer; it is checked only once every
     run has finished, so it is [] before then.
     """
@@ -93,10 +92,10 @@ def assess(runs: list[Run], briefing_problem: str, broken_audio: list[str],
     if emailed and not briefing_problem:
         if any(run.status != "completed" for run in runs):
             if now >= cfg.stop_watching_at:
-                return Verdict("launch", "the email and the briefing are out, but a run "
+                return Verdict("launch", "the email and every briefing due are out, but a run "
                                          f"is still going at {cfg.stop_watching_at:%H:%M}: "
                                + ", ".join(r.url for r in runs if r.status != "completed"))
-            return Verdict("wait", "the email and the briefing are out; a run is still going")
+            return Verdict("wait", "the email and every briefing due are out; a run is still going")
         if broken_audio:
             return Verdict("launch", "episodes in the live feed whose audio does not answer: "
                            + "; ".join(broken_audio))
@@ -138,13 +137,16 @@ def audio_status(client: httpx.Client, url: str) -> int:
     return client.head(url, follow_redirects=True).status_code
 
 
-def briefing_problem(client: httpx.Client, items: dict[str, str], day: date) -> str:
-    """What is wrong with today's briefing in the live feed; "" if nothing."""
-    url = items.get(briefing_id(day.isoformat()))
-    if url is None:
-        return f"today's briefing ({briefing_id(day.isoformat())}) is not in the live feed"
-    status = audio_status(client, url)
-    return "" if status == 200 else f"today's briefing audio answers {status}: {url}"
+def briefing_problem(client: httpx.Client, items: dict[str, str], due: list[str]) -> str:
+    """What is wrong in the live feed with the briefings `due` today, by entry id; "" if nothing."""
+    problems = []
+    for entry_id in due:
+        url = items.get(entry_id)
+        if url is None:
+            problems.append(f"today's briefing ({entry_id}) is not in the live feed")
+        elif (status := audio_status(client, url)) != 200:
+            problems.append(f"today's briefing audio answers {status}: {url}")
+    return " and ".join(problems)
 
 
 def broken_audio(client: httpx.Client, items: dict[str, str]) -> list[str]:
@@ -172,8 +174,10 @@ def launch(reason: str, runs: list[Run], day: date, cfg: WatchdogConfig, live_fe
 
 
 def look(client: httpx.Client, live_feed: str, day: date, now: clock, cfg: WatchdogConfig,
-         briefing_expected: bool) -> tuple[Verdict, list[Run]]:
+         due: list[str]) -> tuple[Verdict, list[Run]]:
     """One look at today's runs and the live feed, and what to do about them.
+
+    `due` is the entry ids of the briefings that come out today.
 
     A look that fails (GitHub or the site not answering) waits for the next
     poll, and from `late_after` on it is itself a launch.
@@ -184,7 +188,7 @@ def look(client: httpx.Client, live_feed: str, day: date, now: clock, cfg: Watch
         feed = client.get(live_feed, params={"watchdog": int(time.time())})
         feed.raise_for_status()
         items = enclosures(feed.text)
-        problem = briefing_problem(client, items, day) if briefing_expected else ""
+        problem = briefing_problem(client, items, due)
         done = bool(runs) and all(run.status == "completed" for run in runs)
         broken = broken_audio(client, items) if done else []
     except (subprocess.SubprocessError, httpx.HTTPError, ET.ParseError,
@@ -205,7 +209,8 @@ def main() -> int:
             day = datetime.now(UTC).date()
             now = datetime.now(ZoneInfo(cfg.timezone)).time()
             try:
-                verdict, runs = look(client, url, day, now, cfg, config.briefing_enabled)
+                due = [kind.entry_id(day.isoformat()) for kind in config.briefings_due(day)]
+                verdict, runs = look(client, url, day, now, cfg, due)
             except Exception as error:
                 # A watchdog that dies unseen is the failure it exists to
                 # prevent: launch, then fail as loudly as before.

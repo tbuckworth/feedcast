@@ -6,6 +6,7 @@ with llm_smoke_test=true to check the actual GitHub Actions secrets.
 
 import asyncio
 
+from src.briefing_kinds import DAILY_NEWS
 from src.config import load_config
 from src import notices
 from src.digest import safe_bullets
@@ -58,7 +59,7 @@ async def main():
     ]
     config = load_config()
     aggregator = NewsAggregator(
-        sources=[], full_text_stories=2,
+        kind=DAILY_NEWS, sources=[], full_text_stories=2,
         prompt="Write a short spoken briefing of at most 150 words from the supplied "
                "fictional test stories. Preserve the numbers; invent nothing.",
         coverage="Cover AI safety research and its funding.",

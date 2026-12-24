@@ -1,17 +1,18 @@
-"""Daily news briefing via RSS aggregation and LLM synthesis."""
+"""The briefings (src/briefing_kinds.py), via RSS aggregation and LLM synthesis."""
 
 import asyncio
 from datetime import datetime, time, timedelta, timezone
 
 import feedparser
 
+from .briefing_kinds import BriefingKind
 from .extractor import extract_article
 from .html_text import clean_html
 from .lesswrong import author_names
 from .llm import complete, extract_json
 from .markets import MarketContext, MarketScout
-from .monitor import (FeedEntry, briefing_id, entry_body, entry_published, extract_authors,
-                      format_authors, report_skipped, warn_if_dead)
+from .monitor import (FeedEntry, entry_body, entry_published, extract_authors, format_authors,
+                      report_skipped, warn_if_dead)
 from .verify import Written, write_checked
 
 # The previous briefings are there for dedup, but the writer also reads them
@@ -32,7 +33,7 @@ ARTICLES_HEADING = "## Today's articles:"
 # How much of a feed's description the selection reads.
 BLURB_CHARS = 500
 
-SELECT_PROMPT = """You are choosing which stories a daily news briefing will cover, from a list of RSS headlines with short blurbs, for a technically sophisticated audience.
+SELECT_PROMPT = """You are choosing which stories a {briefing} will cover, from a list of RSS headlines with short blurbs, for a technically sophisticated audience.
 
 {coverage}
 
@@ -71,13 +72,14 @@ def _feed_text(entry) -> str:
 
 
 class NewsAggregator:
-    """Aggregates news from multiple RSS sources and synthesizes a daily briefing."""
+    """Aggregates news from multiple RSS sources and synthesizes one edition of a briefing."""
 
     def __init__(
         self,
         sources: list[dict],
         prompt: str,
         *,
+        kind: BriefingKind,
         coverage: str,
         lookback_hours: int,
         full_text_stories: int,
@@ -87,6 +89,7 @@ class NewsAggregator:
         recent_briefings: list[dict] | None = None,
         markets: MarketScout | None = None,
     ):
+        self.kind = kind
         self.sources = sources
         self.prompt = prompt
         # What the briefing covers and what it leaves out. The story selection
@@ -227,7 +230,8 @@ class NewsAggregator:
             "writer", max_tokens=2000, client=self.client, label="story selection",
             check=lambda raw: _selection(raw, by_url)[1] or None,
             messages=[{"role": "system",
-                       "content": SELECT_PROMPT.format(n=n, coverage=self.coverage)},
+                       "content": SELECT_PROMPT.format(n=n, coverage=self.coverage,
+                                                       briefing=self.kind.name.lower())},
                       {"role": "user", "content": "\n".join([
                           *self._previous_briefings(), ARTICLES_HEADING,
                           self._format_articles_for_prompt(articles)])}])
@@ -325,33 +329,34 @@ class NewsAggregator:
 
         return await write_checked(
             writer_prompt(self.prompt, self.coverage), "\n".join(parts),
-            title=f"Daily News Briefing - {datetime.now():%Y-%m-%d}",
-            label="news briefing", check_label="news briefing", verify=self.verify,
+            title=self.kind.title(f"{datetime.now():%Y-%m-%d}"),
+            label=self.kind.name, check_label=self.kind.name, verify=self.verify,
             client=self.client)
 
     async def generate_briefing(self) -> FeedEntry | None:
         """Orchestrate fetch → format → synthesize, return a FeedEntry or None."""
-        print("  Fetching news sources...")
+        print(f"  {self.kind.name}: fetching news sources...")
         articles = await self.fetch_all_sources()
 
         if not articles:
-            print("  No recent articles found for news briefing")
+            print(f"  {self.kind.name}: no recent articles found")
             return None
 
-        print(f"  Found {len(articles)} recent articles across {len(self.sources)} sources")
+        print(f"  {self.kind.name}: found {len(articles)} recent articles across "
+              f"{len(self.sources)} sources")
 
         selected = await self.select_stories(articles)
         if selected:
             got = await self.fetch_full_text(selected)
             await self.resolve_bylines(selected)
-            print(f"  Selected {len(selected)} stories; full text for {got}")
+            print(f"  {self.kind.name}: selected {len(selected)} stories; full text for {got}")
         # The scout attaches odds to the stories the writer reads in full. With
         # full_text_stories at 0 the writer reads none in full, so the scout
         # gets no stories and only looks for unexplained moves.
         markets = (await self.markets.build(selected)
                    if self.markets else MarketContext())
         formatted = self._format_briefing_input(articles, selected, markets)
-        print("  Synthesizing briefing via LLM...")
+        print(f"  {self.kind.name}: synthesizing via LLM...")
         briefing = await self.synthesize_briefing(formatted, markets.instructions())
 
         today = datetime.now().strftime("%Y-%m-%d")
@@ -359,13 +364,13 @@ class NewsAggregator:
             bundle=briefing.bundle,
             fidelity=briefing.fidelity,
             writer=briefing.writer,
-            id=briefing_id(today),
-            title=f"Daily News Briefing - {today}",
+            id=self.kind.entry_id(today),
+            title=self.kind.title(today),
             link="",
             content=briefing.text,
             published=datetime.now(),
             author=self.author,
-            feed_name="Daily News Briefing",
+            feed_name=self.kind.name,
             authors=[self.author],
             # For the email's per-bullet links: only the stories the writer
             # was given in full. Every headline would let the digest lift a story

@@ -9,9 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
+from .briefing_kinds import is_briefing
 from .config import PodcastMetaConfig
-from .monitor import (episode_id, is_briefing, stored_author, title_without_byline,
-                      transcript_path)
+from .monitor import episode_id, stored_author, title_without_byline, transcript_path
 
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -114,7 +114,7 @@ class Episode:
 def source_prefix(entry_id: str, feed_name: str, prefixes: dict[str, str]) -> str:
     """The short source name for an episode's listed title.
 
-    The briefing has none. A configured feed has its `title_prefix`; any other
+    A briefing has none. A configured feed has its `title_prefix`; any other
     source, an injected page (whose feed name is its site's domain) or a feed
     since removed from config.yaml, its feed name, without a leading "www.".
     """

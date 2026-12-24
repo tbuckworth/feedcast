@@ -11,12 +11,13 @@ from pathlib import Path
 import httpx
 
 from .audio import AudioGenerator
+from .briefing_kinds import DAILY_NEWS, BriefingKind, is_briefing
 from .bundle import write_bundle
 from .chunking import SECTION_BREAK
-from .config import CONFIG_PATH, ROOT, Config, FeedConfig, load_config
+from .config import CONFIG_PATH, ROOT, BriefingConfig, Config, FeedConfig, load_config
 from .digest import safe_bullets
 from .duplicates import same_text, word_runs
-from .email_report import RunReport, send_report
+from .email_report import MarketNote, RunReport, send_report
 from .env import env_flag
 from .extractor import ExtractionError, url_to_feed_entry
 from .feed import Episode, FeedGenerator
@@ -27,8 +28,7 @@ from . import notices, substack
 from .market_charts import market_notes_for_report
 from .markets import MarketRules, MarketScout, spoken_briefing
 from .mathiness import MathsVerdict, assess
-from .monitor import (FeedEntry, FeedMonitor, briefing_id, entry_from_row, episode_id,
-                      is_briefing)
+from .monitor import FeedEntry, FeedMonitor, entry_from_row, episode_id
 from .news import NewsAggregator
 from .normalizer import TextNormalizer
 from .processor import ContentProcessor
@@ -245,7 +245,7 @@ async def _backfill_bullets(monitor: FeedMonitor, rows: list[dict]) -> list[tupl
     email's failures.
 
     Digests the post's own text rather than the spoken script, because scripts
-    are not kept for anything but the briefing. For a summarised post that
+    are not kept for anything but the briefings. For a summarised post that
     means bullets drawn from the whole article instead of from its 450-word
     summary, which is if anything the better source. It does mean running
     the full-text recovery first, or a Zvi post would be digested from the
@@ -419,7 +419,6 @@ class Run:
     # How far each entry has got. One that failed on an earlier run resumes
     # part-way through.
     attempts: dict[str, Attempt] = field(default_factory=dict)
-    briefing: FeedEntry | None = None
     # For the email.
     failures: list[tuple[str, str]] = field(default_factory=list)   # (title, why)
     dead_sources: list[str] = field(default_factory=list)
@@ -474,8 +473,8 @@ class Run:
     def can_retry(self, entry: FeedEntry) -> bool:
         """Whether a failed entry is queued for the next run.
 
-        Only feed entries can be found again tomorrow. A briefing is
-        regenerated daily anyway, and an injected URL has ntfy.
+        Only feed entries can be found again tomorrow. A briefing belongs to
+        its day, when a forced run writes it again, and an injected URL has ntfy.
         """
         return (entry.feed_name in {fc.name for fc in self.config.feeds}
                 and not is_briefing(entry.id))
@@ -498,7 +497,7 @@ async def async_main(config_path: Path | None = None) -> None:
                                 run.output_dir)
         return
     if options.preview:
-        await _preview_briefing(run.monitor, run.config)
+        await _preview_briefings(run.monitor, run.config)
         return
     workers = Workers.from_config(run.config)
 
@@ -511,7 +510,7 @@ async def async_main(config_path: Path | None = None) -> None:
             await _find_reprocessed(run, replaced)
         await _requeue_failures(run)
         await _correct_publication_dates([e for e, _m, _p in run.entries])
-        await _add_briefing(run)
+        await _add_briefings(run)
         # The feeds that returned nothing, to whichever fetch above.
         run.dead_sources += run.monitor.dead_feeds
     if options.filters_maths:
@@ -753,25 +752,35 @@ async def _requeue_failures(run: Run) -> None:
                  else ")"))
 
 
-async def _add_briefing(run: Run) -> None:
-    """Write today's news briefing, if configured, and narrate it first."""
-    config = run.config
-    if not config.briefing_enabled:
-        return
-    recent_briefings = run.monitor.get_recent_briefings(5)
-    aggregator = _make_aggregator(config, run.monitor, recent_briefings)
-    # Idempotent per day: the briefing id is date-keyed, so once it is in
-    # the database a second run today (a reprocess, a test run, the late
-    # GitHub fire) must not pay for selection, fetches, writing and
-    # checking again only to throw the result away.
-    today_id = briefing_id(f"{datetime.now():%Y-%m-%d}")
-    if run.monitor.is_processed(today_id):
-        print(f"  {today_id} already exists; skipping briefing generation")
-    else:
-        run.briefing = await aggregator.generate_briefing()
-        if run.briefing:
-            run.entries.insert(0, (run.briefing, "verbatim", config.default_prompt))
-    run.dead_sources += aggregator.dead_sources
+async def _add_briefings(run: Run) -> None:
+    """Write the briefings that come out today, at the same time, and narrate them first."""
+    today = datetime.now().date()
+    aggregators: dict[BriefingKind, NewsAggregator] = {}
+    for kind, settings in run.config.briefings_due(today).items():
+        # Idempotent per day: a briefing's id is date-keyed, so once it is in
+        # the database a second run today (a reprocess, a test run, the late
+        # GitHub fire) must not pay for selection, fetches, writing and
+        # checking again only to throw the result away.
+        edition = kind.entry_id(today.isoformat())
+        if run.monitor.is_processed(edition):
+            print(f"  {edition} already exists; skipping briefing generation")
+        else:
+            aggregators[kind] = _make_aggregator(kind, settings, run.config, run.monitor)
+    results = dict(zip(aggregators, await asyncio.gather(
+        *[a.generate_briefing() for a in aggregators.values()], return_exceptions=True)))
+    written = []
+    for kind, result in results.items():
+        if isinstance(result, BaseException):
+            _report_failure(kind.title(today.isoformat()), "write", result, run.failures)
+        elif result:
+            written.append((result, "verbatim", run.config.default_prompt))
+        run.dead_sources += aggregators[kind].dead_sources
+    # Without its news the day's run has failed, and the watchdog has it
+    # recovered. Any other briefing is an extra, which must not cost the day
+    # its email and episodes.
+    if isinstance(daily := results.get(DAILY_NEWS), BaseException):
+        raise daily
+    run.entries[:0] = written
 
 
 async def _filter_maths(run: Run) -> None:
@@ -847,7 +856,7 @@ async def _recover_full_text(run: Run) -> None:
 def _defer_full_readings(run: Run, processor: ContentProcessor) -> None:
     """Hold the posts read out in full back for the narration pass.
 
-    The briefing and the summaries are narrated and published first; posts
+    The briefings and the summaries are narrated and published first; posts
     read out in full wait for the narration pass (FEEDCAST_PASS=narrate) and
     a second publish, so a long one cannot hold the rest back.
     """
@@ -882,18 +891,14 @@ async def _narrate_entries(run: Run, workers: Workers) -> None:
 
 
 def _record_episode(run: Run, entry: FeedEntry, audio_path: Path) -> None:
-    """Store a finished episode: its row, its writer's bundle, and the briefing's memory."""
+    """Store a finished episode: its row, its writer's bundle, and the market moves it reported."""
     run.monitor.mark_processed(entry, audio_path.name, content=entry.content)
     run.monitor.clear_failure(entry.id)
     if entry.bundle:
         write_bundle(run.sources_dir, episode_id(entry.id), entry.bundle)
     run.new_ids.add(entry.id)
-    # Store news briefing text for future dedup context
-    if is_briefing(entry.id) and run.briefing:
-        today = datetime.now().strftime("%Y-%m-%d")
-        run.monitor.store_news_briefing(today, run.briefing.content)
-        if run.briefing.markets:
-            run.monitor.record_market_reports(run.briefing.markets["moves"])
+    if entry.markets:
+        run.monitor.record_market_reports(entry.markets["moves"])
 
 
 def _park_deferred(run: Run, prepared: list) -> None:
@@ -926,7 +931,7 @@ def _record_maths_skipped(run: Run) -> None:
 
 
 def _clean_up(run: Run) -> None:
-    """Forget old episodes with their files, old briefings and old failure records.
+    """Forget old episodes with their files, and old failure records.
 
     Runs BEFORE the feed is generated, so the feed never references
     audio/transcripts that cleanup deletes in this same run (otherwise the
@@ -938,9 +943,6 @@ def _clean_up(run: Run) -> None:
                                           sources_dir=run.sources_dir)
     if removed:
         print(f"  Cleaned up {removed} old entries")
-    removed_briefings = monitor.cleanup_old_briefings(days=7)
-    if removed_briefings:
-        print(f"  Cleaned up {removed_briefings} old news briefings")
     pruned = monitor.prune_failures(days=config.retention_days)
     if pruned:
         print(f"  Forgot {pruned} old failure records")
@@ -969,9 +971,8 @@ def _email_run(run: Run, episodes: list[Episode], db_entries: list[dict],
         return
     # Market notes first: a chart that fails is a notice, and the report takes
     # the notices as they stand when it is built.
-    briefing = run.briefing
-    market_notes, images = (market_notes_for_report(briefing)
-                            if briefing and briefing.id in run.new_ids else ([], {}))
+    market_notes, images = _market_notes(
+        [e for e, _m, _p in run.entries if e.id in run.new_ids])
     report = build_run_report(
         episodes, db_entries, run.new_ids, run.failures, run.config.podcast.base_url,
         run.maths_skipped, run.dead_sources, pending=waiting,
@@ -1027,53 +1028,63 @@ async def _correct_publication_dates(entries: list[FeedEntry]) -> None:
         entry.published = real
 
 
-def _make_aggregator(config: Config, monitor: FeedMonitor,
-                     recent_briefings: list[dict]) -> NewsAggregator:
-    """The briefing writer as configured, with the prediction-market scout if enabled."""
-    nb, pm = config.news_briefing, config.prediction_markets
+def _make_aggregator(kind: BriefingKind, settings: BriefingConfig, config: Config,
+                     monitor: FeedMonitor) -> NewsAggregator:
+    """A briefing's writer as configured; the daily news has the prediction-market scout too."""
+    pm = config.prediction_markets
     scout = MarketScout(
         rules=MarketRules(move=pm.move, major_move=pm.major_move, max_moves=pm.max_moves),
         polymarket_tags=pm.polymarket_tags, kalshi_series=pm.kalshi_series,
         recently_reported=monitor.recent_market_reports(),
-    ) if pm.enabled else None
+    ) if pm.enabled and kind is DAILY_NEWS else None
     return NewsAggregator(
-        sources=[s.model_dump() for s in nb.sources],
-        prompt=nb.prompt,
-        coverage=nb.coverage,
-        lookback_hours=nb.lookback_hours,
-        recent_briefings=recent_briefings,
-        full_text_stories=nb.full_text_stories,
-        max_article_chars=nb.max_article_chars,
+        kind=kind,
+        sources=[s.model_dump() for s in settings.sources],
+        prompt=settings.prompt,
+        coverage=settings.coverage,
+        lookback_hours=settings.lookback_hours,
+        recent_briefings=monitor.get_recent_briefings(kind, settings.recall_days),
+        full_text_stories=settings.full_text_stories,
+        max_article_chars=settings.max_article_chars,
         author=config.podcast.author,
         verify=config.fidelity_check,
         markets=scout,
     )
 
 
-async def _preview_briefing(monitor: FeedMonitor, config: Config) -> None:
-    """PREVIEW_BRIEFING: write a fresh briefing and email it. Publishes nothing.
+def _market_notes(entries: list[FeedEntry]) -> tuple[list[MarketNote], dict[str, bytes]]:
+    """The email's market notes and their charts, if the briefing with markets is among `entries`."""
+    briefing = next((e for e in entries if e.markets), None)
+    return market_notes_for_report(briefing) if briefing else ([], {})
 
-    The briefing is made once a day, so after the morning run there is no other
-    way to see a change to it before tomorrow. This writes one from the news of
-    the last day, prediction markets and fidelity check included, and emails
-    it as the daily email would show it, charts and all. The workflow marks it
-    a dev run, so it goes to FEEDCAST_EMAIL_TO only. Nothing is narrated, and
-    nothing is written to the database, the feed or the site.
+
+async def _preview_briefings(monitor: FeedMonitor, config: Config) -> None:
+    """PREVIEW_BRIEFING: write every briefing afresh and email them. Publishes nothing.
+
+    A briefing is made once a day or once a week, so there is otherwise no way
+    to see a change to it before its next edition. This writes an edition of
+    each, whatever the day, with its fidelity check and the daily one's
+    prediction markets, and emails them as the daily email would show them,
+    charts and all. The workflow marks it a dev run, so it goes to
+    FEEDCAST_EMAIL_TO only. Nothing is narrated, and nothing is written to the
+    database, the feed or the site.
     """
-    if not config.briefing_enabled:
-        print("Preview: the news briefing is disabled in config.yaml")
+    async def write(kind: BriefingKind, settings: BriefingConfig) -> FeedEntry | None:
+        entry = await _make_aggregator(kind, settings, config, monitor).generate_briefing()
+        if entry:
+            entry.bullets = await safe_bullets(entry.content, is_briefing=True,
+                                               label=entry.title, sources=entry.sources)
+        return entry
+
+    written = await asyncio.gather(*[write(k, b) for k, b in config.briefings.items()])
+    entries = [e for e in written if e]
+    if not entries:
+        print("Preview: no briefing is switched on, or no source had a recent article")
         return
-    aggregator = _make_aggregator(config, monitor, monitor.get_recent_briefings(5))
-    entry = await aggregator.generate_briefing()
-    if not entry:
-        print("Preview: no recent articles, no briefing")
-        return
-    entry.bullets = await safe_bullets(entry.content, is_briefing=True, label=entry.title,
-                                       sources=entry.sources)
     # Market notes first: a chart that fails is a notice, and the report takes
     # the notices as they stand when it is built.
-    market_notes, images = market_notes_for_report(entry)
-    _email(preview_report(entry, config.podcast.base_url, market_notes),
+    market_notes, images = _market_notes(entries)
+    _email(preview_report(entries, config.podcast.base_url, market_notes),
            subject_tag="[Preview]", images=images)
 
 
@@ -1280,15 +1291,26 @@ def _report_entry_failure(
     `note` carries the attempt count for a caller that keeps its own (the
     narration pass, whose posts wait in deferred_entries rather than here).
     """
-    summary = f"{attempt.stage}: {type(exc).__name__}: {exc}"
-    print(f"  Error processing {entry.title} at {summary}")
-    print("".join(traceback.format_exception(type(exc), exc, exc.__traceback__)).rstrip())
     if queue:
-        note = _attempt_note(monitor.record_failure(entry, summary, attempt.normalized_text))
-    failures.append((entry.title, summary + note))
+        note = _attempt_note(monitor.record_failure(
+            entry, _failure_summary(attempt.stage, exc), attempt.normalized_text))
+    _report_failure(entry.title, attempt.stage, exc, failures, note=note)
+
+
+def _failure_summary(stage: str, exc: BaseException) -> str:
+    return f"{stage}: {type(exc).__name__}: {exc}"
+
+
+def _report_failure(title: str, stage: str, exc: BaseException,
+                    failures: list[tuple[str, str]], *, note: str = "") -> None:
+    """Log what failed at `stage`, with its traceback, and tell the email and the run's page."""
+    summary = _failure_summary(stage, exc)
+    print(f"  Error processing {title} at {summary}")
+    print("".join(traceback.format_exception(type(exc), exc, exc.__traceback__)).rstrip())
+    failures.append((title, summary + note))
     # Surfaces on the run's summary page, so a green run that lost an
     # episode is not green at a glance.
-    _gh_warning("Feedcast entry failed", f"{entry.title} — {summary}{note}")
+    _gh_warning("Feedcast entry failed", f"{title} — {summary}{note}")
 
 
 def _attempt_note(n: int) -> str:

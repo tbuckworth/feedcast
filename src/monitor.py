@@ -11,6 +11,7 @@ from typing import Optional
 
 import feedparser
 
+from .briefing_kinds import BriefingKind
 from .bundle import bundle_path
 from .duplicates import same_text, word_runs
 from .html_text import clean_html, drop_blocks, drop_captions, opening_byline
@@ -85,19 +86,6 @@ def transcript_path(transcript_dir: Path, entry_id: str) -> Path:
     return transcript_dir / f"{entry_id}.txt"
 
 
-_BRIEFING_PREFIX = "news-briefing-"
-
-
-def briefing_id(date: str) -> str:
-    """The entry id of the daily news briefing for `date` (YYYY-MM-DD)."""
-    return f"{_BRIEFING_PREFIX}{date}"
-
-
-def is_briefing(entry_id: str) -> bool:
-    """Whether `entry_id` is a daily news briefing's (briefing_id)."""
-    return entry_id.startswith(_BRIEFING_PREFIX)
-
-
 @dataclass
 class FeedEntry:
     """Represents a single RSS feed entry."""
@@ -112,7 +100,7 @@ class FeedEntry:
     authors: list[str] = field(default_factory=list)
     # Read-not-heard digest for the email. Filled in during Phase 2. Each item
     # is either a plain string or {"text": ..., "url": ...} when the bullet can
-    # be traced to one source article (the news briefing).
+    # be traced to one source article (the briefings).
     bullets: list = field(default_factory=list)
     # The articles a synthesised entry was built from: {"title", "url",
     # "source"}. Empty for ordinary posts, which are their own source.
@@ -130,7 +118,7 @@ class FeedEntry:
     # Which model wrote the script (llm.Completion.credit()), for the email's
     # "Written by" line. None for verbatim episodes.
     writer: Optional[dict] = None
-    # The briefing's prediction-market context (MarketContext.to_dict()), for
+    # The daily briefing's prediction-market context (MarketContext.to_dict()), for
     # the email's market notes and for not reporting a move twice.
     markets: Optional[dict] = None
     # What the entry's feed names as its <generator>, if anything: "Substack"
@@ -312,13 +300,6 @@ class FeedMonitor:
                     audio_file TEXT
                 )
             """)
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS news_briefings (
-                    date TEXT PRIMARY KEY,
-                    briefing_text TEXT NOT NULL,
-                    created_at TEXT NOT NULL
-                )
-            """)
             # Columns added since the table was created. Rows written before
             # each existed keep '', which every reader takes as nothing stored.
             for column in (
@@ -362,7 +343,7 @@ class FeedMonitor:
                 )
             """)
             # Posts read out in full, held back from the first publish so a
-            # long one cannot delay the briefing and the summaries, or time
+            # long one cannot delay the briefings and the summaries, or time
             # the whole run out.
             # The first pass cleans and digests them and parks them here; a
             # second pass narrates them and publishes again. The row is the
@@ -382,7 +363,7 @@ class FeedMonitor:
                     deferred_at TEXT NOT NULL
                 )
             """)
-            # Prediction-market moves the briefing has reported, so a market
+            # Prediction-market moves the daily briefing has reported, so a market
             # that keeps drifting is not announced every morning: it comes
             # back only once it has moved another threshold's worth.
             conn.execute("""
@@ -777,18 +758,6 @@ class FeedMonitor:
         entries.sort(key=lambda e: e.published)
         return entries
 
-    def store_news_briefing(self, date: str, text: str) -> None:
-        """Store a news briefing for dedup across days."""
-        with sqlite3.connect(self.db_path) as conn:
-            conn.execute(
-                """
-                INSERT OR REPLACE INTO news_briefings (date, briefing_text, created_at)
-                VALUES (?, ?, ?)
-                """,
-                (date, text, datetime.now().isoformat()),
-            )
-            conn.commit()
-
     def recent_digests(self, days: int) -> list[dict]:
         """The episodes processed in the last `days` days that have a digest, oldest first.
 
@@ -805,26 +774,15 @@ class FeedMonitor:
             row["bullets"] = stored_json(row, "bullets", list)
         return rows
 
-    def get_recent_briefings(self, days: int = 5) -> list[dict]:
-        """Get recent news briefings for dedup context."""
+    def get_recent_briefings(self, kind: BriefingKind, days: int) -> list[dict]:
+        """The briefing's editions of the last `days` days, newest first: date and briefing_text."""
         cutoff = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
         with sqlite3.connect(self.db_path) as conn:
-            conn.row_factory = sqlite3.Row
-            cursor = conn.execute(
-                "SELECT date, briefing_text FROM news_briefings WHERE date >= ? ORDER BY date DESC",
-                (cutoff,),
-            )
-            return [dict(row) for row in cursor.fetchall()]
-
-    def cleanup_old_briefings(self, days: int = 7) -> int:
-        """Remove news briefings older than specified days. Returns count removed."""
-        cutoff = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
-        with sqlite3.connect(self.db_path) as conn:
-            cursor = conn.execute(
-                "DELETE FROM news_briefings WHERE date < ?", (cutoff,)
-            )
-            conn.commit()
-            return cursor.rowcount
+            rows = conn.execute(
+                "SELECT id, content FROM processed_posts WHERE id LIKE ? AND id >= ? "
+                "ORDER BY id DESC", (f"{kind.id_prefix}%", kind.entry_id(cutoff))).fetchall()
+        return [{"date": entry_id.removeprefix(kind.id_prefix), "briefing_text": text}
+                for entry_id, text in rows]
 
     def cleanup_old_entries(
         self, days: int, audio_dir: Optional[Path] = None,

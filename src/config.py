@@ -7,12 +7,14 @@ fails loading instead of quietly being ignored.
 """
 
 import re
-from datetime import time
+from datetime import date, time
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 import yaml
 from pydantic import BaseModel, ConfigDict, PositiveFloat, PositiveInt, field_validator
+
+from .briefing_kinds import DAILY_NEWS, GOOD_NEWS, BriefingKind
 
 # The repository root. config.yaml lives here, and its paths are relative to it.
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,7 +94,7 @@ class PodcastMetaConfig(_Strict):
 
 
 class NewsSource(_Strict):
-    """A single news RSS source for the daily briefing."""
+    """A single news RSS source of a briefing."""
 
     name: str
     url: str
@@ -106,11 +108,20 @@ class MathsFilterConfig(_Strict):
     threshold_per_1k: float
 
 
-class NewsBriefingConfig(_Strict):
-    """Configuration for the daily news briefing."""
+Weekday = Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+class BriefingConfig(_Strict):
+    """One of the briefings written from many news sources (src/briefing_kinds.py)."""
 
     enabled: bool
+    # The day of the week it comes out, by the clock of the machine the run is
+    # on (UTC on GitHub); None = every day.
+    weekday: Weekday | None = None
     lookback_hours: int
+    # How far back the writer is shown the briefing's own editions, so as not to
+    # repeat them. Those older than Config.retention_days are gone.
+    recall_days: PositiveInt
     prompt: str
     # What to cover and what to leave out, read by the story selection and the writer.
     coverage: str
@@ -119,9 +130,13 @@ class NewsBriefingConfig(_Strict):
     full_text_stories: int
     max_article_chars: int
 
+    def due(self, day: date) -> bool:
+        """Whether an edition comes out on `day`, if the briefing is switched on."""
+        return self.weekday in (None, get_args(Weekday)[day.weekday()])
+
 
 class PredictionMarketsConfig(_Strict):
-    """Prediction-market odds on the briefing's stories, and big unexplained moves.
+    """Prediction-market odds on the daily briefing's stories, and big unexplained moves.
 
     See src/markets.py. The rest of the rules (volume floors, exclusions,
     topics) live in MarketRules, with defaults from a 30-day backtest.
@@ -159,7 +174,7 @@ class WatchdogConfig(_Strict):
     timezone: str
     # No run of the daily workflow by now: the 05:30 dispatch did not happen.
     no_run_after: time
-    # The email or the briefing's audio still not out by now is a failure, not
+    # The email or a briefing's audio still not out by now is a failure, not
     # a slow run.
     late_after: time
     # A run still going by now (a narration that hangs) is a failure.
@@ -182,7 +197,8 @@ class Config(_Strict):
     # An `auto` feed's post is read out in full up to this many characters.
     auto_verbatim_limit: PositiveInt
     feeds: list[FeedConfig]
-    news_briefing: NewsBriefingConfig | None = None
+    news_briefing: BriefingConfig | None = None
+    good_news_briefing: BriefingConfig | None = None
     maths_filter: MathsFilterConfig
     # Second-model check of every written script against its source.
     fidelity_check: bool
@@ -193,9 +209,14 @@ class Config(_Strict):
     watchdog: WatchdogConfig
 
     @property
-    def briefing_enabled(self) -> bool:
-        """Whether a run writes a daily news briefing."""
-        return self.news_briefing is not None and self.news_briefing.enabled
+    def briefings(self) -> dict[BriefingKind, BriefingConfig]:
+        """The briefings that are switched on."""
+        configured = {DAILY_NEWS: self.news_briefing, GOOD_NEWS: self.good_news_briefing}
+        return {kind: b for kind, b in configured.items() if b is not None and b.enabled}
+
+    def briefings_due(self, day: date) -> dict[BriefingKind, BriefingConfig]:
+        """The briefings with an edition on `day`."""
+        return {kind: b for kind, b in self.briefings.items() if b.due(day)}
 
 
 def load_config(config_path: Path = CONFIG_PATH) -> Config:

@@ -13,6 +13,7 @@ import pytest
 
 import src.main as main
 import src.markets as markets
+from src.briefing_kinds import DAILY_NEWS
 from src import llm, notices
 from src.chunking import sentences
 from src.config import load_config
@@ -266,7 +267,7 @@ class TestWriterInput:
                 return SimpleNamespace(choices=[SimpleNamespace(
                     message=SimpleNamespace(content="Briefing."), finish_reason="stop")])
 
-        agg = NewsAggregator(sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24,
+        agg = NewsAggregator(kind=DAILY_NEWS, sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24,
                              full_text_stories=12, max_article_chars=6000,
                              author="Feedcast Bot", verify=False)
         agg.client = Client()
@@ -281,7 +282,7 @@ class TestWriterInput:
         assert sent[2].index("prediction markets") < sent[2].index("## Today's articles:")
 
     def test_briefing_input_carries_the_odds_and_the_moves(self):
-        agg = NewsAggregator(sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24,
+        agg = NewsAggregator(kind=DAILY_NEWS, sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24,
                              full_text_stories=12, max_article_chars=6000,
                              author="Feedcast Bot", verify=False)
         story = {"title": "Brown runs on datacenters", "source": "Guardian", "category": "politics",
@@ -631,7 +632,7 @@ class TestMarketNotesInTheEmail:
 
     def _report(self):
         briefing = ReportEpisode(title="Daily News Briefing - 2026-09-19", author="", feed_name="",
-                                 link="", audio_url="a.mp3", duration_seconds=300, is_briefing=True,
+                                 link="", audio_url="a.mp3", duration_seconds=300, briefing=DAILY_NEWS,
                                  bullets=[{"text": "Ohio race", "url": "https://news/ohio"},
                                           {"text": "No link"}])
         return RunReport(episodes=[briefing])
@@ -833,8 +834,9 @@ def test_preview_writes_a_briefing_and_emails_it_without_publishing(tmp_path, mo
                              sources=ctx.sources(), markets=ctx.to_dict())
     monkeypatch.setattr(main, "_make_aggregator", lambda *a: Aggregator())
     config = load_config()
+    config.good_news_briefing.enabled = False   # it reports no markets
     monitor = FeedMonitor(tmp_path / "posts.db")
-    asyncio.run(main._preview_briefing(monitor, config))
+    asyncio.run(main._preview_briefings(monitor, config))
     (msg,) = smtp   # one email, charts in it
     assert msg["Subject"].startswith("[Preview] Feedcast")
     # The cited market's chart, inline; the uncited move has no history to draw.
@@ -850,7 +852,7 @@ def test_preview_writes_a_briefing_and_emails_it_without_publishing(tmp_path, mo
     # Both markets say how they resolve, the uncited move in a section of its own.
     assert f"How it resolves: {OHIO_RESOLVES}" in text
     assert f"How it resolves: {POLYMARKET_RESOLVES}" in text
-    assert monitor.get_processed_entries() == [] and monitor.get_recent_briefings() == []
+    assert monitor.get_processed_entries() == [] and monitor.get_recent_briefings(DAILY_NEWS, days=5) == []
 
 
 def _png_size(png: bytes) -> tuple[int, int]:
