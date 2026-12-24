@@ -8,7 +8,7 @@
    link and by text in config order. Add the entries that failed on earlier runs
    (table `failed_entries`, found again with the age cutoff off, up to
    `FeedMonitor.MAX_ATTEMPTS` attempts) and write the briefings due
-   that day (the daily news, and on Sundays the week's good news).
+   that day (the daily news, and once a week the good news).
    Then link rather than narrate posts too mathematical to follow by ear, and
    replace excerpt-only feed bodies with the full post. An injected URL
    (`INJECT_URL`) replaces this phase with one page extracted from the web.

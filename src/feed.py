@@ -114,7 +114,7 @@ class Episode:
 def source_prefix(entry_id: str, feed_name: str, prefixes: dict[str, str]) -> str:
     """The short source name for an episode's listed title.
 
-    The briefing has none. A configured feed has its `title_prefix`; any other
+    A briefing has none. A configured feed has its `title_prefix`; any other
     source, an injected page (whose feed name is its site's domain) or a feed
     since removed from config.yaml, its feed name, without a leading "www.".
     """

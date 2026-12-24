@@ -143,6 +143,15 @@ def test_a_day_without_its_daily_news_still_fails_the_run(sunday, routes):
     assert _scripts(sunday) == {} and sunday.reports == []
 
 
+def test_when_both_fail_the_log_has_both(sunday, routes, capsys):
+    _provider_down(routes, lambda messages: True)
+    with pytest.raises(Exception, match="provider down"):
+        sunday.run()
+    log = capsys.readouterr().out
+    for kind in (DAILY_NEWS, GOOD_NEWS):
+        assert f"Error processing {kind.title(DATE)} at write: " in log
+
+
 def test_a_preview_shows_every_briefing_whatever_the_day(sunday):
     sunday.briefings["good_news_briefing"]["weekday"] = WEEKDAYS[(TODAY.weekday() + 1) % 7]
     sunday.run(PREVIEW_BRIEFING="true")

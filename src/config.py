@@ -94,7 +94,7 @@ class PodcastMetaConfig(_Strict):
 
 
 class NewsSource(_Strict):
-    """A single news RSS source for the daily briefing."""
+    """A single news RSS source of a briefing."""
 
     name: str
     url: str
@@ -115,7 +115,8 @@ class BriefingConfig(_Strict):
     """One of the briefings written from many news sources (src/briefing_kinds.py)."""
 
     enabled: bool
-    # The day of the week, in UTC, that it comes out; None = every day.
+    # The day of the week it comes out, by the clock of the machine the run is
+    # on (UTC on GitHub); None = every day.
     weekday: Weekday | None = None
     lookback_hours: int
     # How far back the writer is shown the briefing's own editions, so as not to
@@ -173,7 +174,7 @@ class WatchdogConfig(_Strict):
     timezone: str
     # No run of the daily workflow by now: the 05:30 dispatch did not happen.
     no_run_after: time
-    # The email or the briefing's audio still not out by now is a failure, not
+    # The email or a briefing's audio still not out by now is a failure, not
     # a slow run.
     late_after: time
     # A run still going by now (a narration that hangs) is a failure.

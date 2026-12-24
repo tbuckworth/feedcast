@@ -766,20 +766,20 @@ async def _add_briefings(run: Run) -> None:
             print(f"  {edition} already exists; skipping briefing generation")
         else:
             aggregators[kind] = _make_aggregator(kind, settings, run.config, run.monitor)
-    results = await asyncio.gather(*[a.generate_briefing() for a in aggregators.values()],
-                                   return_exceptions=True)
+    results = dict(zip(aggregators, await asyncio.gather(
+        *[a.generate_briefing() for a in aggregators.values()], return_exceptions=True)))
     written = []
-    for (kind, aggregator), result in zip(aggregators.items(), results):
+    for kind, result in results.items():
         if isinstance(result, BaseException):
-            # Without its news the day's run has failed, and the watchdog has
-            # it recovered. Any other briefing is an extra, which must not
-            # cost the day its email and episodes.
-            if kind is DAILY_NEWS:
-                raise result
             _report_failure(kind.title(today.isoformat()), "write", result, run.failures)
         elif result:
             written.append((result, "verbatim", run.config.default_prompt))
-        run.dead_sources += aggregator.dead_sources
+        run.dead_sources += aggregators[kind].dead_sources
+    # Without its news the day's run has failed, and the watchdog has it
+    # recovered. Any other briefing is an extra, which must not cost the day
+    # its email and episodes.
+    if isinstance(daily := results.get(DAILY_NEWS), BaseException):
+        raise daily
     run.entries[:0] = written
 
 
@@ -856,7 +856,7 @@ async def _recover_full_text(run: Run) -> None:
 def _defer_full_readings(run: Run, processor: ContentProcessor) -> None:
     """Hold the posts read out in full back for the narration pass.
 
-    The briefing and the summaries are narrated and published first; posts
+    The briefings and the summaries are narrated and published first; posts
     read out in full wait for the narration pass (FEEDCAST_PASS=narrate) and
     a second publish, so a long one cannot hold the rest back.
     """
@@ -1063,10 +1063,11 @@ async def _preview_briefings(monitor: FeedMonitor, config: Config) -> None:
 
     A briefing is made once a day or once a week, so there is otherwise no way
     to see a change to it before its next edition. This writes an edition of
-    each, whatever the day, prediction markets and fidelity check included, and
-    emails them as the daily email would show them, charts and all. The
-    workflow marks it a dev run, so it goes to FEEDCAST_EMAIL_TO only. Nothing
-    is narrated, and nothing is written to the database, the feed or the site.
+    each, whatever the day, with its fidelity check and the daily one's
+    prediction markets, and emails them as the daily email would show them,
+    charts and all. The workflow marks it a dev run, so it goes to
+    FEEDCAST_EMAIL_TO only. Nothing is narrated, and nothing is written to the
+    database, the feed or the site.
     """
     async def write(kind: BriefingKind, settings: BriefingConfig) -> FeedEntry | None:
         entry = await _make_aggregator(kind, settings, config, monitor).generate_briefing()

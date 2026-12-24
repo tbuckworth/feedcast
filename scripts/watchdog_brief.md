@@ -20,7 +20,7 @@ Recovery, by what failed (`gh run view ID --log-failed` shows the step):
 - A run is queued or stuck: look at GitHub's status page (https://www.githubstatus.com) before you dispatch anything. A second run queues behind the first.
 
 Verify that it worked:
-- The live feed.xml lists each briefing due today (on Sundays there are two) and each episode added today. Fetch it with a query string, which gets past the site's 10-minute cache.
+- The live feed.xml lists each briefing due today (one without a `weekday` in config.yaml is due every day) and each episode added today. Fetch it with a query string, which gets past the site's 10-minute cache.
 - Each of those episodes' audio answers 200 with the length the feed gives.
 
 Then:

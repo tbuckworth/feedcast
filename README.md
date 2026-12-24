@@ -1,6 +1,6 @@
 # Feedcast
 
-Feedcast turns RSS feeds into a podcast. Each day it picks up new posts from the feeds in `config.yaml`, has a language model summarise each one or reads it out in full, narrates the result in a cloned voice with a text-to-speech (TTS) model, and publishes a podcast RSS feed on GitHub Pages. It also writes and narrates a daily news briefing and, on Sundays, one of the week's good news, and turns any web page sent from a browser extension or an Android phone into an episode. After each run it emails a report (the daily email) with a bullet digest of every new episode.
+Feedcast turns RSS feeds into a podcast. Each day it picks up new posts from the feeds in `config.yaml`, has a language model summarise each one or reads it out in full, narrates the result in a cloned voice with a text-to-speech (TTS) model, and publishes a podcast RSS feed on GitHub Pages. It also writes and narrates a daily news briefing and a weekly one of good news, and turns any web page sent from a browser extension or an Android phone into an episode. After each run it emails a report (the daily email) with a bullet digest of every new episode.
 
 **Live feed:** [tbuckworth.github.io/feedcast/feed.xml](https://tbuckworth.github.io/feedcast/feed.xml)
 
@@ -68,7 +68,7 @@ An injected URL skips the feeds: the page is fetched and its article extracted w
 | `NTFY_TOPIC` | ntfy.sh topic that gets a push when an injected URL is published or fails |
 | `FEEDCAST_PASS` | `first` or `narrate`: one of a run's two publishes (`src/__init__.py`). Unset runs everything in one pass; any other value stops the run |
 | `RESEND_REPORT` | Re-send the last run's email, digesting any episode that has no bullets. Reads no feeds, and narrates and publishes nothing |
-| `PREVIEW_BRIEFING` | Write every briefing afresh, the weekly one included whatever the day, with prediction markets and fidelity check, and email them with their charts. Publishes and records nothing |
+| `PREVIEW_BRIEFING` | Write every briefing afresh, the weekly one included whatever the day, with its fidelity check and the daily one's prediction markets and charts, and email them. Publishes and records nothing |
 | `FEEDCAST_EMAIL_TO` | Recipient of the email. Unset turns the email off; set, the SMTP credentials must be too, or the send fails, and in CI so does the job (after it publishes) |
 | `FEEDCAST_EMAIL_BCC` | Further recipients, comma-separated, blind-copied |
 | `FEEDCAST_EMAIL_FROM` | From address (default `SMTP_USER`) |
@@ -103,9 +103,9 @@ On/off variables count as on when set to `true`, `1` or `yes`. In CI, the `env:`
 | `maths_filter` | Whether posts too mathematical to follow by ear are linked in the email instead of narrated, and the threshold |
 | `tts.voice_sample` | The recording the voice is cloned from |
 | `pronunciations` | Words the voice gets wrong, mapped to spellings it says right; applied to the audio only |
-| `prediction_markets` | Prediction-market odds on the briefing's stories and a segment on big unexplained moves, each market with the sentence of its own rules that says how it resolves, which the email and the transcript give and the audio leaves out (`src/markets.py`) |
+| `prediction_markets` | Prediction-market odds on the daily briefing's stories and a segment on big unexplained moves, each market with the sentence of its own rules that says how it resolves, which the email and the transcript give and the audio leaves out (`src/markets.py`) |
 | `news_briefing` | The daily briefing: `enabled`, `lookback_hours`, how many stories the writer reads in full (`full_text_stories`, each capped at `max_article_chars`), how far back it is shown its own editions so as not to repeat them (`recall_days`), its `prompt`, what it covers and leaves out (`coverage`), and its `sources` |
-| `good_news_briefing` | The weekly good-news briefing, an episode of its own: the settings of `news_briefing`, and the `weekday` (UTC) it comes out |
+| `good_news_briefing` | The weekly good-news briefing, an episode of its own: the settings of `news_briefing`, and the `weekday` it comes out (UTC on GitHub) |
 | `watchdog` | When `scripts/watchdog.py` launches an agent: clock times in `timezone` for no run yet (`no_run_after`), a late email or briefing (`late_after`), a run still going (`stop_watching_at`), the agent's deadline (`ready_by`), and `poll_seconds` |
 
 ## CI
