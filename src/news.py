@@ -1,11 +1,12 @@
 """Daily news briefing via RSS aggregation and LLM synthesis."""
 
 import asyncio
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 
 import feedparser
 
 from .extractor import extract_article
+from .html_text import clean_html
 from .lesswrong import author_names
 from .llm import complete, extract_json
 from .markets import MarketContext, MarketScout
@@ -27,6 +28,9 @@ PREVIOUS_BRIEFINGS_HEADER = (
 SELECTED_STORIES_HEADING = "## Selected stories (full text where available)"
 OTHER_HEADLINES_HEADING = "## Other headlines (not selected; mention only if essential)"
 ARTICLES_HEADING = "## Today's articles:"
+
+# How much of a feed's description the selection reads.
+BLURB_CHARS = 500
 
 SELECT_PROMPT = """You are choosing which stories a daily news briefing will cover, from a list of RSS headlines with short blurbs, for a technically sophisticated audience.
 
@@ -57,6 +61,13 @@ def _selection(raw: str, by_url: dict[str, dict]) -> tuple[list[dict], str]:
         if isinstance(u, str) and u in by_url and u not in seen:
             seen.add(u); chosen.append(by_url[u])
     return chosen, "" if chosen else "none of the URLs is in the list"
+
+
+def _feed_text(entry) -> str:
+    """The article as its feed carries it, or "" when the feed has only a blurb."""
+    text = clean_html(max([entry_body(entry), *(c.get("value", "") for c in entry.get("content", []))],
+                          key=len))
+    return text if len(text) > BLURB_CHARS else ""
 
 
 class NewsAggregator:
@@ -105,6 +116,9 @@ class NewsAggregator:
     async def fetch_all_sources(self) -> list[dict]:
         """Fetch all RSS sources in parallel, filtering to recent articles."""
         cutoff = datetime.now(timezone.utc) - timedelta(hours=self.lookback_hours)
+        # Nature dates its items by day alone, which reads as midnight. Such an
+        # item is in the window if any of its day is.
+        cutoff_day = datetime.combine(cutoff, time.min, timezone.utc)
 
         async def fetch_one(source: dict) -> list[dict]:
             feed = await asyncio.to_thread(feedparser.parse, source["url"])
@@ -123,7 +137,7 @@ class NewsAggregator:
                     undated += 1
                     continue
                 published = published.replace(tzinfo=timezone.utc)
-                if published < cutoff:
+                if published < (cutoff_day if published.time() == time.min else cutoff):
                     stale += 1
                     continue
 
@@ -131,7 +145,8 @@ class NewsAggregator:
                     "title": entry.get("title", "Untitled"),
                     "source": source["name"],
                     "category": source["category"],
-                    "summary": entry_body(entry)[:500],
+                    "summary": entry_body(entry)[:BLURB_CHARS],
+                    "feed_text": _feed_text(entry),
                     "published": published,
                     "url": entry.get("link", ""),
                     # The byline, so the writer can name the person behind a
@@ -217,7 +232,12 @@ class NewsAggregator:
         return _selection(done.text, by_url)[0][:n]
 
     async def fetch_full_text(self, articles: list[dict]) -> int:
-        """Fill in article["text"] from the page. Keeps the blurb where fetching fails."""
+        """Fill in article["text"] from the page, or from the feed when the page is refused.
+
+        MIT Technology Review refuses our fetcher but publishes whole articles
+        in its feed. Keeps the blurb where the feed has no more than that.
+        Returns how many articles have a text.
+        """
         sem = asyncio.Semaphore(5)
 
         async def one(a: dict) -> bool:
@@ -227,8 +247,12 @@ class NewsAggregator:
                 try:
                     got = await asyncio.wait_for(asyncio.to_thread(extract_article, a["url"]), 45)
                 except Exception as e:  # noqa: BLE001 — a paywall is not a failed run
-                    print(f"    full text unavailable ({a['source']}): {type(e).__name__}")
-                    return False
+                    copy = a.get("feed_text", "")
+                    print(f"    page unavailable ({a['source']}): {type(e).__name__}; using the feed's "
+                          f"{'copy' if copy else 'blurb'}")
+                    got = {"text": copy}
+            if not got["text"]:
+                return False
             a["text"] = got["text"][: self.max_article_chars]
             return True
 

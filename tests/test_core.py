@@ -335,12 +335,13 @@ class TestBuildBriefingDescription:
         result = FeedGenerator._build_briefing_description("Title", "Just one paragraph.")
         assert result == "Title"
 
-    def test_max_six_bullets(self):
+    def test_every_story_is_listed(self):
+        """A cap of six left out the end of the briefing, where the good news is."""
         paragraphs = ["Opener paragraph."] + [f"Topic {i} happened. More details." for i in range(10)]
         content = "\n\n".join(paragraphs)
         result = FeedGenerator._build_briefing_description("Title", content)
-        bullet_count = result.count("\n- ")
-        assert bullet_count == 6
+        assert [l for l in result.splitlines() if l.startswith("- ")] == \
+            [f"- Topic {i} happened" for i in range(10)]
 
     def test_empty_content(self):
         result = FeedGenerator._build_briefing_description("Title", "")

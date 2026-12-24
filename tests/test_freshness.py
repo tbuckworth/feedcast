@@ -13,6 +13,7 @@ import pytest
 from src.digest import bullet_parts, parse_bullets
 from src.email_report import (ReportEpisode, RunReport, build_html, build_text,
                               format_published)
+from src import news
 from src.config import load_config
 from src.monitor import FeedMonitor
 from src.news import NewsAggregator
@@ -81,6 +82,25 @@ class TestFreshnessWindow:
         articles = asyncio.run(agg.fetch_all_sources())
         assert [a["title"] for a in articles] == ["Fresh"]
         assert "BBC World: skipped 1 older than 24h, 1 with no date" in capsys.readouterr().out
+
+    def test_a_date_without_a_time_counts_as_the_whole_day(self, monkeypatch):
+        """Nature dates its items by day alone. Read as midnight, everything it
+        published yesterday was already over 24 hours old by the morning run."""
+        class MorningRun(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return datetime(2026, 12, 24, 5, 30, tzinfo=tz)
+        monkeypatch.setattr(news, "datetime", MorningRun)
+        items = "".join(f"<item><title>{t}</title><link>https://example.com/{t}</link>"
+                        f"<dc:date>{d}</dc:date></item>" for t, d in [
+                            ("Yesterday", "2026-12-23"), ("DayBefore", "2026-12-22"),
+                            ("YesterdayAtTwo", "2026-12-23T02:00:00Z")])
+        xml = ('<?xml version="1.0"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+               f"<channel><title>Nature</title>{items}</channel></rss>")
+        agg = NewsAggregator(sources=[{"name": "Nature", "url": xml, "category": "technology"}],
+                             prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
+                             max_article_chars=6000, author="Feedcast Bot", verify=False)
+        assert [a["title"] for a in asyncio.run(agg.fetch_all_sources())] == ["Yesterday"]
 
     def test_a_custom_window_is_honoured(self, monitor):
         xml = feed_xml(("SixHoursOld", self._now() - timedelta(hours=6)))

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from src import news, notices
+from src.extractor import ExtractionError
 from src.llm import EmptyCompletion
 from src.markets import MarketContext, MarketRules, MarketScout
 from src.news import NewsAggregator
@@ -26,7 +27,7 @@ class FakeClient:
 
 
 def _articles(n):
-    return [{"title": f"Story {i}", "source": "BBC World", "category": "geopolitics",
+    return [{"title": f"Story {i}", "source": "BBC World", "category": "world",
              "summary": f"Blurb {i}", "published": datetime.now(timezone.utc),
              "url": f"https://example.com/{i}"} for i in range(n)]
 
@@ -126,7 +127,7 @@ def test_when_no_writer_gives_a_usable_selection_the_briefing_fails():
     """Not written from blurbs: the briefing is retried by the next run."""
     agg = _agg(FakeClient(["I cannot decide."]), full_text_stories=2)
     now = datetime.now(timezone.utc)
-    agg.sources = [{"name": "BBC World", "category": "geopolitics",
+    agg.sources = [{"name": "BBC World", "category": "world",
                     "url": feed_xml(*[(f"Story {i}", now) for i in range(5)])}]
     with pytest.raises(EmptyCompletion, match="story selection: no JSON array"):
         asyncio.run(agg.generate_briefing())
@@ -153,7 +154,7 @@ def test_a_news_source_whose_fetch_raises_is_a_dead_source(monkeypatch):
 def test_full_text_fetch_caps_length_and_keeps_blurb_on_failure(monkeypatch):
     def fake_extract(url):
         if url.endswith("/1"):
-            raise news.extract_article.__globals__["ExtractionError"]("paywall")
+            raise ExtractionError("paywall")
         return {"text": "Full article text. " * 100}
     monkeypatch.setattr(news, "extract_article", fake_extract)
     agg = _agg(FakeClient([]), max_article_chars=50)
@@ -161,6 +162,29 @@ def test_full_text_fetch_caps_length_and_keeps_blurb_on_failure(monkeypatch):
     got = asyncio.run(agg.fetch_full_text(arts))
     assert got == 1
     assert len(arts[0]["text"]) == 50 and "text" not in arts[1]
+
+
+def test_a_refused_page_is_replaced_by_the_article_in_its_feed(monkeypatch):
+    """MIT Technology Review answers our fetcher 403 and carries whole articles in its feed."""
+    def refuse(url):
+        raise ExtractionError("403")
+    monkeypatch.setattr(news, "extract_article", refuse)
+    now = f"{datetime.now(timezone.utc):%a, %d %b %Y %H:%M:%S +0000}"
+    whole = "<p>" + "A sentence of the article. " * 40 + "</p>"
+    item = ("<item><title>{0}</title><link>https://example.com/{0}</link><pubDate>" + now +
+            "</pubDate><description>A blurb.</description>{1}</item>")
+    agg = _agg(FakeClient([]), max_article_chars=900)
+    agg.sources = [{"name": "MIT", "category": "technology", "url":
+                    '<?xml version="1.0"?><rss version="2.0" '
+                    'xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>T</title>'
+                    + item.format("whole", f"<content:encoded><![CDATA[{whole}]]></content:encoded>")
+                    + item.format("blurb", "") + "</channel></rss>"}]
+    articles = asyncio.run(agg.fetch_all_sources())
+    # The selection still reads blurbs: whole articles from every feed would swamp it.
+    assert [a["summary"] for a in articles] == ["A blurb.", "A blurb."]
+    assert asyncio.run(agg.fetch_full_text(articles)) == 1
+    assert articles[0]["text"].startswith("A sentence of the article.") and len(articles[0]["text"]) == 900
+    assert "text" not in articles[1]
 
 
 def _page_of_unique_names(url: str) -> str:
