@@ -3,6 +3,7 @@
 import asyncio
 from datetime import datetime
 
+from src.briefing_kinds import DAILY_NEWS
 from src import notices
 from src.digest import (MAX_BULLETS, MAX_DIGEST_CHARS, build_messages, parse_bullets, safe_bullets,
                         to_bullets)
@@ -92,7 +93,7 @@ def _report(notes=(), **kw):
 
 
 def test_briefing_bullets_replace_the_full_text():
-    report = _report(is_briefing=True, briefing_text="Full spoken briefing paragraph.",
+    report = _report(briefing=DAILY_NEWS, briefing_text="Full spoken briefing paragraph.",
                      bullets=["OpenAI is under new operational command"])
     html = build_html(report, datetime(2026, 8, 21))
 
@@ -102,7 +103,7 @@ def test_briefing_bullets_replace_the_full_text():
 
 def test_briefing_falls_back_to_full_text_when_the_digest_failed():
     # An empty news section is worse than an unbulleted one.
-    report = _report(is_briefing=True, briefing_text="Full spoken briefing paragraph.",
+    report = _report(briefing=DAILY_NEWS, briefing_text="Full spoken briefing paragraph.",
                      bullets=[])
     html = build_html(report, datetime(2026, 8, 21))
 

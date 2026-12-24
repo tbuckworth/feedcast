@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from src.briefing_kinds import DAILY_NEWS
 from src import main
 from src.email_report import (
     LinkedPost, MarketNote, ReportEpisode, RunReport, _meta_bits, build_html, build_text,
@@ -104,7 +105,7 @@ class TestEmailReport:
         assert "&lt;script&gt;" in html
 
     def test_briefing_body_rendered(self):
-        ep = self._ep(is_briefing=True, briefing_text="Para one.\n\nPara two.")
+        ep = self._ep(briefing=DAILY_NEWS, briefing_text="Para one.\n\nPara two.")
         html = build_html(RunReport(episodes=[ep]), datetime(2026, 8, 19))
         assert "Para one." in html and "Para two." in html
 
@@ -136,7 +137,7 @@ class TestEmailReport:
     def test_html_and_text_have_the_same_sections_in_the_same_order(self):
         flag = {"verdict": "distorted", "severity": "high", "script_quote": "the agents were not capable",
                 "source_quote": "they had the access", "explanation": "inverted"}
-        briefing = self._ep(title="Daily News Briefing", is_briefing=True, bullets=["A story."])
+        briefing = self._ep(title="Daily News Briefing", briefing=DAILY_NEWS, bullets=["A story."])
         report = RunReport(
             episodes=[self._ep(fidelity={"status": "flagged", "flags": [flag]}), briefing],
             market_notes=[MarketNote(cid="c0", title="Will it?", platform="Polymarket",

@@ -1,6 +1,6 @@
 # Feedcast
 
-Feedcast turns RSS feeds into a podcast. Each day it picks up new posts from the feeds in `config.yaml`, has a language model summarise each one or reads it out in full, narrates the result in a cloned voice with a text-to-speech (TTS) model, and publishes a podcast RSS feed on GitHub Pages. It also writes and narrates a daily news briefing, and turns any web page sent from a browser extension or an Android phone into an episode. After each run it emails a report (the daily email) with a bullet digest of every new episode.
+Feedcast turns RSS feeds into a podcast. Each day it picks up new posts from the feeds in `config.yaml`, has a language model summarise each one or reads it out in full, narrates the result in a cloned voice with a text-to-speech (TTS) model, and publishes a podcast RSS feed on GitHub Pages. It also writes and narrates a daily news briefing and, on Sundays, one of the week's good news, and turns any web page sent from a browser extension or an Android phone into an episode. After each run it emails a report (the daily email) with a bullet digest of every new episode.
 
 **Live feed:** [tbuckworth.github.io/feedcast/feed.xml](https://tbuckworth.github.io/feedcast/feed.xml)
 
@@ -13,12 +13,12 @@ Feedcast turns RSS feeds into a podcast. Each day it picks up new posts from the
 
  python -m src.main:
    RSS feeds ──▶ new posts ──▶ summarise or clean ──┐
-   News sources ──▶ write the briefing ─────────────┼──▶ normalise ──▶ TTS ──▶ MP3
+   News sources ──▶ write the briefings ────────────┼──▶ normalise ──▶ TTS ──▶ MP3
    Injected URL ──▶ extract the article ────────────┘
    ──▶ feed.xml on GitHub Pages, the daily email, and an ntfy push for an injected URL
 ```
 
-Language models do the work in roles, which `ROLES` in `src/llm.py` defines: the **writer** writes the summaries and the briefing, the **checker** reads each written script against its source and the writer corrects what it flags, the **bullets** role writes the email's digest, and the **normalizer** rewrites a script for speech ("45%" becomes "forty-five percent"). Each role tries an ordered list of models across the API accounts and moves to the next when one fails; the module's docstring says why each model was chosen. The email names the model that wrote each summary and briefing, and lists every fallback.
+Language models do the work in roles, which `ROLES` in `src/llm.py` defines: the **writer** writes the summaries and the briefings, the **checker** reads each written script against its source and the writer corrects what it flags, the **bullets** role writes the email's digest, and the **normalizer** rewrites a script for speech ("45%" becomes "forty-five percent"). Each role tries an ordered list of models across the API accounts and moves to the next when one fails; the module's docstring says why each model was chosen. The email names the model that wrote each summary and briefing, and lists every fallback.
 
 The `src/__init__.py` docstring describes a run in detail, including its two publishes.
 
@@ -68,7 +68,7 @@ An injected URL skips the feeds: the page is fetched and its article extracted w
 | `NTFY_TOPIC` | ntfy.sh topic that gets a push when an injected URL is published or fails |
 | `FEEDCAST_PASS` | `first` or `narrate`: one of a run's two publishes (`src/__init__.py`). Unset runs everything in one pass; any other value stops the run |
 | `RESEND_REPORT` | Re-send the last run's email, digesting any episode that has no bullets. Reads no feeds, and narrates and publishes nothing |
-| `PREVIEW_BRIEFING` | Write a fresh briefing, prediction markets and fidelity check included, and email it with its charts. Publishes and records nothing |
+| `PREVIEW_BRIEFING` | Write every briefing afresh, the weekly one included whatever the day, with prediction markets and fidelity check, and email them with their charts. Publishes and records nothing |
 | `FEEDCAST_EMAIL_TO` | Recipient of the email. Unset turns the email off; set, the SMTP credentials must be too, or the send fails, and in CI so does the job (after it publishes) |
 | `FEEDCAST_EMAIL_BCC` | Further recipients, comma-separated, blind-copied |
 | `FEEDCAST_EMAIL_FROM` | From address (default `SMTP_USER`) |
@@ -98,20 +98,21 @@ On/off variables count as on when set to `true`, `1` or `yes`. In CI, the `env:`
 | `max_age_hours` | How recent an unseen post must be to be narrated; `null` turns the cutoff off |
 | `retention_days` | How long an episode stays in the feed, and a failure in the retry queue |
 | `auto_verbatim_limit` | Characters up to which an `auto` feed's post is read in full rather than summarised |
-| `feeds` | The feeds: `name`, `title_prefix` (the short source name the podcast feed and the site's index put before each episode's title, as in "ZVI: Title"; the briefing has none, and an injected page is prefixed with its site), `url`, `mode` (`summarize`, `verbatim` or `auto`), optional `prompt`, optional `skip_patterns` (regular expressions; a post whose title matches one is skipped), optional `strip_patterns` (regular expressions; a paragraph or heading whose whole text matches one, ignoring case, is left out of the post), and optional `strip_captions` (`true` leaves every picture caption out of the post, for a feed whose captions only credit or describe the picture). For summaries, optional `verbatim_section` matches `start_pattern` and `end_pattern` against the paragraph-preserving text (case-insensitive, multiline), summarizes the rest except the closing note, then pauses and reads the `introduction` and the passage as written. An optional `unheaded_divider` identifies a titled section immediately before the closing note when its usual heading is absent. Issues without story markers get a normal summary. Incomplete or ambiguous markers raise an episode error. Optional `roundup` marks a feed's news roundups: a post whose description (a Substack post's subtitle) matches `description_pattern` is summarised whatever `mode` says, with the feed's prompt plus `instructions`, and the writer is told to leave out what the digests of the last `covered_days` days of episodes already covered (src/roundup.py) |
+| `feeds` | The feeds: `name`, `title_prefix` (the short source name the podcast feed and the site's index put before each episode's title, as in "ZVI: Title"; a briefing has none, and an injected page is prefixed with its site), `url`, `mode` (`summarize`, `verbatim` or `auto`), optional `prompt`, optional `skip_patterns` (regular expressions; a post whose title matches one is skipped), optional `strip_patterns` (regular expressions; a paragraph or heading whose whole text matches one, ignoring case, is left out of the post), and optional `strip_captions` (`true` leaves every picture caption out of the post, for a feed whose captions only credit or describe the picture). For summaries, optional `verbatim_section` matches `start_pattern` and `end_pattern` against the paragraph-preserving text (case-insensitive, multiline), summarizes the rest except the closing note, then pauses and reads the `introduction` and the passage as written. An optional `unheaded_divider` identifies a titled section immediately before the closing note when its usual heading is absent. Issues without story markers get a normal summary. Incomplete or ambiguous markers raise an episode error. Optional `roundup` marks a feed's news roundups: a post whose description (a Substack post's subtitle) matches `description_pattern` is summarised whatever `mode` says, with the feed's prompt plus `instructions`, and the writer is told to leave out what the digests of the last `covered_days` days of episodes already covered (src/roundup.py) |
 | `fidelity_check` | Whether the checker reads each written script against its source |
 | `maths_filter` | Whether posts too mathematical to follow by ear are linked in the email instead of narrated, and the threshold |
 | `tts.voice_sample` | The recording the voice is cloned from |
 | `pronunciations` | Words the voice gets wrong, mapped to spellings it says right; applied to the audio only |
 | `prediction_markets` | Prediction-market odds on the briefing's stories and a segment on big unexplained moves, each market with the sentence of its own rules that says how it resolves, which the email and the transcript give and the audio leaves out (`src/markets.py`) |
-| `news_briefing` | The daily briefing: `enabled`, `lookback_hours`, how many stories the writer reads in full (`full_text_stories`, each capped at `max_article_chars`), its `prompt`, what it covers and leaves out (`coverage`), and its `sources` |
+| `news_briefing` | The daily briefing: `enabled`, `lookback_hours`, how many stories the writer reads in full (`full_text_stories`, each capped at `max_article_chars`), how far back it is shown its own editions so as not to repeat them (`recall_days`), its `prompt`, what it covers and leaves out (`coverage`), and its `sources` |
+| `good_news_briefing` | The weekly good-news briefing, an episode of its own: the settings of `news_briefing`, and the `weekday` (UTC) it comes out |
 | `watchdog` | When `scripts/watchdog.py` launches an agent: clock times in `timezone` for no run yet (`no_run_after`), a late email or briefing (`late_after`), a run still going (`stop_watching_at`), the agent's deadline (`ready_by`), and `poll_seconds` |
 
 ## CI
 
 `.github/workflows/update-feed.yml` runs the pipeline daily at 03:43 UTC. GitHub's schedule can fire hours late or not at all, so `scripts/cron-backstop.sh`, run by the desktop crontab at 05:30 Europe/London, dispatches the workflow when no run exists for the UTC day.
 
-`scripts/cron-watchdog.sh`, run by the desktop crontab at 05:33 Europe/London, runs `scripts/watchdog.py`. That script watches the day's runs and the live feed, and starts a Feedcast agent with `agent-spawn` when a job fails, or when the email or the briefing's audio is not out by `watchdog.late_after` in `config.yaml`. Its log is `logs/watchdog.log`, and the briefs it writes are in `logs/watchdog/`. The crontab lines:
+`scripts/cron-watchdog.sh`, run by the desktop crontab at 05:33 Europe/London, runs `scripts/watchdog.py`. That script watches the day's runs and the live feed, and starts a Feedcast agent with `agent-spawn` when a job fails, or when the email or a briefing's audio is not out by `watchdog.late_after` in `config.yaml`. Its log is `logs/watchdog.log`, and the briefs it writes are in `logs/watchdog/`. The crontab lines:
 
 ```
 30 5 * * * /home/titus/pyg/feedcast/scripts/cron-backstop.sh >> /home/titus/pyg/feedcast/logs/cron-backstop.log 2>&1
@@ -126,7 +127,7 @@ One run publishes per UTC day: the `guard` job stops a run when another run that
 | `force_verbatim` | With `entry_url`, read the post in full |
 | `inject_url`, `inject_mode` | Narrate this page (`INJECT_URL`, `INJECT_MODE`) |
 | `resend_report` | Re-send the last run's email only |
-| `preview_briefing` | Write and email a fresh briefing; publish nothing |
+| `preview_briefing` | Write every briefing afresh and email them; publish nothing |
 | `force` | Run even if today's run has already published |
 | `notify_list` | Email the BCC list from a hand run too |
 | `llm_smoke_test` | Only run `scripts/check_llm.py` with the CI keys: no email, audio, state change or publishing |

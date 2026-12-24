@@ -5,13 +5,14 @@ from typing import Optional
 
 from bs4 import BeautifulSoup
 
+from .briefing_kinds import briefing_kind, is_briefing
 from .chunking import SECTION_BREAK
 from .config import VerbatimSection
 from .html_text import clean_html, small_table_to_prose
 from .lesswrong import author_names
 from .verify import write_checked
 from .llm import complete
-from .monitor import FeedEntry, format_authors, is_briefing, title_without_byline
+from .monitor import FeedEntry, format_authors, title_without_byline
 
 
 MAX_PROMPT_CHARS = 400000    # ~100k tokens; a cost ceiling, not a context limit
@@ -194,15 +195,15 @@ Content:
             mode: Processing mode - "summarize", "verbatim", or "auto"
             prompt: Optional custom prompt for summarization
         """
-        is_news_briefing = is_briefing(entry.id)
+        briefing = briefing_kind(entry.id)
         if mode == "auto":
             verbatim, chars = self._reads_verbatim(entry, mode)
             mode = "verbatim" if verbatim else "summarize"
             sign = "≤" if chars <= self.auto_verbatim_limit else ">"
             print(f"    Auto mode: {chars} chars {sign} {self.auto_verbatim_limit} → {mode}")
 
-        if is_news_briefing and mode == "verbatim":
-            # News briefings: the synthesis already opens with the date, skip redundant intro
+        if briefing and mode == "verbatim":
+            # A briefing already opens with the date, skip redundant intro
             text = await self.clean_text(entry)
         elif mode == "summarize":
             section = self.verbatim_sections.get(entry.feed_name)
@@ -222,8 +223,8 @@ Content:
             raise ValueError(f"Unknown processing mode: {mode}")
 
         # Append end announcement
-        if is_news_briefing:
-            text = f"{text}\n\nEnd of daily news briefing."
+        if briefing:
+            text = f"{text}\n\nEnd of {briefing.name.lower()}."
         else:
             text = f"{text}\n\nEnd of {title_without_byline(entry.title, entry.author)}."
         return text

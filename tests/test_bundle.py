@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from src.briefing_kinds import DAILY_NEWS
 from src.bundle import (FIDELITY_CHECK, SYSTEM_PROMPT, WRITER_INPUT, WRITER_OUTPUT,
                         read_bundle, write_bundle, writer_bundle)
 from src.monitor import FeedEntry, FeedMonitor, episode_id
@@ -109,7 +110,7 @@ def test_a_summary_keeps_its_checked_script_bundle_and_fidelity(routes):
 
 def test_a_briefing_keeps_its_checked_script_bundle_and_fidelity(routes, monkeypatch):
     routes["anthropic"] = FakeApi(CHECKED)
-    agg = NewsAggregator(sources=[], prompt="Brief.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
+    agg = NewsAggregator(kind=DAILY_NEWS, sources=[], prompt="Brief.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                          max_article_chars=6000, author="Feedcast Bot", verify=True)
     article = {"title": "A plan", "source": "BBC", "category": "politics",
                "summary": "Zvi disagrees with the plan.", "url": "https://e.com/plan",

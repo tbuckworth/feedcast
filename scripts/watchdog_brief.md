@@ -16,10 +16,11 @@ Recovery, by what failed (`gh run view ID --log-failed` shows the step):
 - A deploy failed after the push, and its "Deploy to GitHub Pages" step, or its second try "Deploy to GitHub Pages again", timed out or was cancelled (the deployment stalled at `syncing_files`, say; after the first try the job fails at "Check that deploying again can work"): dispatch `gh workflow run update-feed.yml --ref main -f force=true`. A re-run cannot recover it, because its deployment takes the cancelled one's name and never starts (docs/publish-incident-2026-11-10.md).
 - A deploy failed in any other way: run `gh run rerun ID --failed`, and dispatch the forced dev run if the re-run does not publish.
 - The narrate job failed: run `gh run rerun ID --failed`. The posts it was reading out wait in the database, and the next run retries them anyway.
+- The update job succeeded, but a briefing due today is not in the feed: it failed on its own, and the email's Failed section and the log say why. Dispatch `gh workflow run update-feed.yml --ref main -f force=true`, which writes and publishes the missing one.
 - A run is queued or stuck: look at GitHub's status page (https://www.githubstatus.com) before you dispatch anything. A second run queues behind the first.
 
 Verify that it worked:
-- The live feed.xml lists today's briefing and each episode added today. Fetch it with a query string, which gets past the site's 10-minute cache.
+- The live feed.xml lists each briefing due today (on Sundays there are two) and each episode added today. Fetch it with a query string, which gets past the site's 10-minute cache.
 - Each of those episodes' audio answers 200 with the length the feed gives.
 
 Then:

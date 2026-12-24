@@ -9,10 +9,11 @@ the narration pass's failure email from what those runs made.
 from datetime import datetime, timedelta
 
 from . import notices
+from .briefing_kinds import briefing_kind
 from .email_report import LinkedPost, MarketNote, ReportEpisode, RunReport
 from .feed import Episode, audio_url, episode_page_url, feed_url
 from .mathiness import MathsVerdict
-from .monitor import FeedEntry, is_briefing, stored_author, stored_json
+from .monitor import FeedEntry, stored_author, stored_json
 
 # How far a post's feed date must be from its posting date before the email
 # gives both: an hour's lag between posting and curation is noise.
@@ -94,7 +95,7 @@ def build_run_report(
 
     def to_report(ep: Episode) -> ReportEpisode:
         row = db_by_id[ep.id]     # the episodes were read from these rows
-        briefing = is_briefing(ep.id)
+        briefing = briefing_kind(ep.id)
         return ReportEpisode(
             title=ep.title,
             author="" if briefing else stored_author(row),
@@ -102,7 +103,7 @@ def build_run_report(
             link=ep.link or "",
             audio_url=audio_url(base_url, ep.audio_file),
             duration_seconds=ep.duration_seconds,
-            is_briefing=briefing,
+            briefing=briefing,
             briefing_text=(row.get("content") or "") if briefing else "",
             bullets=bullets_of(row),
             published=ep.published,
@@ -143,22 +144,24 @@ def build_run_report(
     )
 
 
-def preview_report(entry: FeedEntry, base_url: str,
+def preview_report(entries: list[FeedEntry], base_url: str,
                    market_notes: list[MarketNote]) -> RunReport:
-    """PREVIEW_BRIEFING's email: a briefing nobody has published, with its market notes.
+    """PREVIEW_BRIEFING's email: briefings nobody has published, with their market notes.
 
-    The digest as the daily email shows it, then the whole script, which is
-    where the market lines actually are.
+    Of each, the digest as the daily email shows it, then the whole script,
+    which is where the market lines actually are.
     """
-    def item(**kw) -> ReportEpisode:
-        return ReportEpisode(author="", feed_name=entry.feed_name, link="", audio_url="",
-                             duration_seconds=0, is_briefing=True, published=entry.published,
-                             **kw)
+    def items(entry: FeedEntry) -> list[ReportEpisode]:
+        def item(**kw) -> ReportEpisode:
+            return ReportEpisode(author="", feed_name=entry.feed_name, link="", audio_url="",
+                                 duration_seconds=0, briefing=briefing_kind(entry.id),
+                                 published=entry.published, **kw)
+        return [item(title=f"Preview: {entry.title}", bullets=entry.bullets,
+                     fidelity=entry.fidelity, writer=entry.writer),
+                item(title="Full script", briefing_text=entry.content)]
 
     return RunReport(
-        episodes=[item(title=f"Preview: {entry.title}", bullets=entry.bullets,
-                       fidelity=entry.fidelity, writer=entry.writer),
-                  item(title="Full script", briefing_text=entry.content)],
+        episodes=[i for entry in entries for i in items(entry)],
         notices=notices.report(), feed_url=feed_url(base_url), site_url=base_url,
         market_notes=market_notes,
     )

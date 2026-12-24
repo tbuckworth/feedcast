@@ -15,12 +15,12 @@ each role in `llm.ROLES`; a candidate setup names only the roles it changes.
         uv run python -m scripts.model_upgrade_test data/sources/<id>.md --out DIR'
 
 `--system-file` replaces the bundle's system prompt, and `--current-prompts`
-swaps in today's briefing prompt, coverage rules and previous-briefings header,
-to test a prompt change on the same input; `--setups` picks which setups to run. DIR
-gets run.json (the arguments, the system prompt and user message sent, and
-each setup's targets) and one <setup>.json of results per setup. The meter
-reads each call's `Completion.usage`, so it counts the reply that served the
-call, not one a fallback replaced.
+swaps in the briefing's prompt and coverage rules and the previous-briefings
+header as they are now, to test a prompt change on the same input; `--setups`
+picks which setups to run. DIR gets run.json (the arguments, the system prompt
+and user message sent, and each setup's targets) and one <setup>.json of
+results per setup. The meter reads each call's `Completion.usage`, so it counts
+the reply that served the call, not one a fallback replaced.
 """
 
 import argparse
@@ -32,7 +32,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from src import bundle, digest, llm, news, verify
-from src.config import load_config
+from src.config import BriefingConfig, load_config
 from src.llm import Target
 
 # USD per 1M tokens (input, output). OpenRouter's own billed cost is used
@@ -130,6 +130,15 @@ async def run(setup: str, system: str, user: str, is_briefing: bool, sources: li
     }
 
 
+def current_settings(title: str) -> BriefingConfig:
+    """config.yaml's settings for the briefing of which `title` names an edition."""
+    briefings = load_config().briefings
+    for kind, settings in briefings.items():
+        if title.startswith(kind.name):
+            return settings
+    raise ValueError(f"{title!r} is not an edition of {', '.join(k.name for k in briefings)}")
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("bundle", type=Path)
@@ -138,7 +147,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                     help=f"comma-separated, from: {', '.join(SETUPS)}")
     ap.add_argument("--system-file", type=Path)
     ap.add_argument("--current-prompts", action="store_true",
-                    help="briefing: today's config.yaml prompt and coverage, and previous-briefings header")
+                    help="briefing: its prompt and coverage in today's config.yaml, and today's previous-briefings header")
     args = ap.parse_args(argv)
     args.setups = args.setups.split(",")
     unknown = [s for s in args.setups if s not in SETUPS]
@@ -151,13 +160,14 @@ async def main() -> None:
     args = parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
-    secs = bundle.read_bundle(args.bundle.read_text(encoding="utf-8"))
+    saved = args.bundle.read_text(encoding="utf-8")
+    secs = bundle.read_bundle(saved)
     system = args.system_file.read_text() if args.system_file else secs[bundle.SYSTEM_PROMPT]
     user = secs[bundle.WRITER_INPUT]
     is_briefing = news.ARTICLES_HEADING in user
     if args.current_prompts and is_briefing:
         if not args.system_file:
-            briefing = load_config().news_briefing
+            briefing = current_settings(saved.partition("\n")[0].removeprefix("# "))
             system = news.writer_prompt(briefing.prompt, briefing.coverage)
         user = re.sub(r"^## Previous briefings.*$", lambda _: news.PREVIOUS_BRIEFINGS_HEADER, user,
                       count=1, flags=re.M)

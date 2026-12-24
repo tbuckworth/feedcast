@@ -9,9 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
+from .briefing_kinds import is_briefing
 from .config import PodcastMetaConfig
-from .monitor import (episode_id, is_briefing, stored_author, title_without_byline,
-                      transcript_path)
+from .monitor import episode_id, stored_author, title_without_byline, transcript_path
 
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM_NS = "http://www.w3.org/2005/Atom"

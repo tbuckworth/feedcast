@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 import httpx
 import yaml
 
+from src.briefing_kinds import DAILY_NEWS
 from src import digest, lesswrong, news, notices, verify
 from src.config import CONFIG_PATH
 from src.monitor import FeedEntry
@@ -87,7 +88,7 @@ class TestAuthorNames:
 
 
 def _agg() -> NewsAggregator:
-    return NewsAggregator(sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=12,
+    return NewsAggregator(kind=DAILY_NEWS, sources=[], prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=12,
                           max_article_chars=6000, author="Feedcast Bot", verify=False)
 
 

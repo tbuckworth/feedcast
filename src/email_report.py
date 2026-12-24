@@ -32,6 +32,7 @@ BACKUP = "#9a5b00"
 DEFAULT_PORT = 587
 
 from .bounces import bounced
+from .briefing_kinds import BRIEFING_KINDS, BriefingKind
 from .digest import bullet_leaves, bullet_parts
 from .env import env_flag
 from .llm import model_name
@@ -48,7 +49,8 @@ class ReportEpisode:
     link: str
     audio_url: str
     duration_seconds: int
-    is_briefing: bool = False
+    # Which briefing it is an edition of; None for any other episode.
+    briefing: BriefingKind | None = None
     briefing_text: str = ""
     # Plain strings, or {"text", "url"} where the bullet names its source.
     bullets: list = field(default_factory=list)
@@ -356,7 +358,7 @@ def _episode_html(ep: ReportEpisode, marks: dict[str, int],
         # Outlook ignores list-style padding on <ul>, hence the margin as well.
         body = (f'<ul style="margin:12px 0 4px 0;padding-left:20px;'
                 f'margin-left:0;">{items}</ul>')
-    elif ep.is_briefing and ep.briefing_text:
+    elif ep.briefing and ep.briefing_text:
         # The digest failed. The whole briefing is worse than bullets but far
         # better than an empty section where the day's news should be.
         paras = "".join(
@@ -393,6 +395,11 @@ LINKED_NOTE = ("These are built on real mathematics. Even a good spoken explanat
                "to follow without seeing the notation, so they are linked rather than read aloud.")
 
 
+def _briefings(episodes: list[ReportEpisode]) -> list[tuple[BriefingKind, list[ReportEpisode]]]:
+    """Each kind of briefing with its episodes, in the order the email shows them."""
+    return [(kind, [e for e in episodes if e.briefing is kind]) for kind in BRIEFING_KINDS]
+
+
 def _in_email_order(episodes: list) -> list:
     """Briefings first, then the rest, as both versions of the email list them.
 
@@ -400,7 +407,8 @@ def _in_email_order(episodes: list) -> list:
     on a bullet matches the list at the foot only if the episodes are shown
     in it too.
     """
-    return [e for e in episodes if e.is_briefing] + [e for e in episodes if not e.is_briefing]
+    return [e for _kind, eps in _briefings(episodes) for e in eps] + [
+        e for e in episodes if not e.briefing]
 
 
 def _sections(report: RunReport, episodes: list, notes: list) -> list[tuple[str, str, list]]:
@@ -409,12 +417,11 @@ def _sections(report: RunReport, episodes: list, notes: list) -> list[tuple[str,
     build_html and build_text both walk this, so the two versions say the same
     things in the same order; written out twice, they drift apart.
     """
-    briefings = [e for e in episodes if e.is_briefing]
-    others = [e for e in episodes if not e.is_briefing]
+    others = [e for e in episodes if not e.briefing]
     # A market note sits under the briefing bullet that cites it; the rest get a section.
-    cited = {u for e in briefings for b in e.bullets for u in bullet_urls(b)}
+    cited = {u for e in episodes if e.briefing for b in e.bullets for u in bullet_urls(b)}
     sections = [
-        ("briefing", "Daily news briefing", briefings),
+        *(("briefing", kind.name.capitalize(), eps) for kind, eps in _briefings(episodes)),
         ("markets", "Prediction markets", [n for n in report.market_notes if n.anchor not in cited]),
         ("episodes", "New episode" if len(others) == 1 else "New episodes", others),
         ("failed", "Failed", report.failures),
@@ -463,7 +470,7 @@ def build_html(report: RunReport, when: datetime) -> str:
 
     def episode_rows(eps: list[ReportEpisode]) -> str:
         return "".join(_episode_html(e, marks_by_idx.get(episodes.index(e), {}),
-                                     market_notes=by_anchor if e.is_briefing else None)
+                                     market_notes=by_anchor if e.briefing else None)
                        for e in eps)
 
     def market_rows(market_notes: list[MarketNote]) -> str:
@@ -596,7 +603,7 @@ def _episode_text(ep: ReportEpisode, marks: dict[str, int],
             lines += line_for(b, "  ")
             for n in _notes_cited_by(b, market_notes):
                 lines += _market_note_text(n, "      ")
-    elif ep.is_briefing and ep.briefing_text:
+    elif ep.briefing and ep.briefing_text:
         lines += ["", *(f"  {p.strip()}" for p in ep.briefing_text.split("\n\n") if p.strip())]
     check = fidelity_summary(ep.fidelity)
     if check:
@@ -619,7 +626,7 @@ def build_text(report: RunReport, when: datetime) -> str:
             if lines:
                 lines.append("")
             lines += _episode_text(ep, marks_by_idx.get(episodes.index(ep), {}),
-                                   market_notes=by_anchor if ep.is_briefing else None)
+                                   market_notes=by_anchor if ep.briefing else None)
         return lines
 
     def market_lines(market_notes: list[MarketNote]) -> list[str]:

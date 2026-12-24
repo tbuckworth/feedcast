@@ -16,10 +16,11 @@ from datetime import datetime, timedelta, timezone
 import httpx
 import pytest
 
+from src.briefing_kinds import DAILY_NEWS, GOOD_NEWS
 from src.config import load_config
 from src.email_report import LinkedPost, RunReport
 from src.extractor import ExtractionError, url_to_entry_id
-from src.monitor import FeedEntry, briefing_id, episode_id
+from src.monitor import FeedEntry, episode_id
 from tests.conftest import BULLET, Model, item, needs_ffmpeg
 
 # The real narrator joins its chunks with ffmpeg, and the feed reads each MP3 with ffprobe.
@@ -27,7 +28,7 @@ pytestmark = needs_ffmpeg
 
 BASE = load_config().podcast.base_url
 TODAY = f"{datetime.now():%Y-%m-%d}"
-BRIEFING = briefing_id(TODAY)
+BRIEFING = DAILY_NEWS.entry_id(TODAY)
 BRIEFING_TITLE = f"Daily News Briefing - {TODAY}"
 SCRIPT = "Friday's briefing. Parliament passed a land tax."
 SUMMARY = "Zvi argues that land value taxes work."
@@ -129,7 +130,7 @@ class TestFirstPass:
         assert parked["normalized_text"] == "" and parked["bullets"] == [BULLET]
         assert day.monitor.pending_failures() == []
         # Tomorrow's briefing is written knowing what today's said.
-        assert [b["briefing_text"] for b in day.monitor.get_recent_briefings()] == [SCRIPT]
+        assert [b["briefing_text"] for b in day.monitor.get_recent_briefings(DAILY_NEWS, days=5)] == [SCRIPT]
         # The writer's prompt and reply, kept for each episode a model wrote.
         assert sorted(p.name for p in (day.root / "data" / "sources").iterdir()) == sorted(
             [f"{episode_id(BRIEFING)}.md", f"{episode_id(SUMMARISED)}.md"])
@@ -157,7 +158,7 @@ class TestFirstPass:
             "  Scott: 1 new entries",
             "  Zvi: 1 new entries",
             "  Proofs: 1 new entries",
-            "  Synthesizing briefing via LLM...",
+            "  Daily News Briefing: synthesizing via LLM...",
             "Checking 4 entries for maths density...",
             f"  Too mathematical for audio ({verdict['score']}/1k via rss): A Fixed Point",
             "Narrating after the first publish: Does Georgism Work?",
@@ -330,7 +331,7 @@ def test_a_preview_emails_a_fresh_briefing_and_records_nothing(day, capsys):
     assert [(e.title, e.bullets, e.briefing_text) for e in report.episodes] == [
         (f"Preview: {BRIEFING_TITLE}", [BULLET], ""), ("Full script", [], SCRIPT)]
     assert (report.feed_url, report.site_url, report.market_notes) == (f"{BASE}/feed.xml", BASE, [])
-    assert _posts(day) == {} and day.monitor.get_recent_briefings() == []
+    assert _posts(day) == {} and day.monitor.get_recent_briefings(DAILY_NEWS, days=5) == []
     assert day.monitor.deferred_entries() == []
     assert not (day.root / "output").exists() and not (day.root / "data" / "sources").exists()
     assert "Phase 1: " not in capsys.readouterr().out

@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from src.briefing_kinds import DAILY_NEWS
 from src import news, notices
 from src.config import load_config
 from src.extractor import ExtractionError
@@ -36,7 +37,7 @@ def _articles(n):
 def _agg(client, **kw):
     settings = dict(coverage="Cover AI.", lookback_hours=24, full_text_stories=12, max_article_chars=6000,
                     author="Feedcast Bot", verify=False) | kw
-    agg = NewsAggregator(sources=[], prompt="Write the briefing.", **settings)
+    agg = NewsAggregator(kind=DAILY_NEWS, sources=[], prompt="Write the briefing.", **settings)
     agg.client = client
     return agg
 
@@ -145,7 +146,7 @@ def test_a_news_source_whose_fetch_raises_is_a_dead_source(monkeypatch):
             raise TimeoutError("timed out")
         return real(url, *a, **kw)
     monkeypatch.setattr(feedparser, "parse", parse)
-    agg = NewsAggregator(sources=[{"name": "BBC World", "url": "https://bbc.example/rss",
+    agg = NewsAggregator(kind=DAILY_NEWS, sources=[{"name": "BBC World", "url": "https://bbc.example/rss",
                                    "category": "world"}],
                          prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                          max_article_chars=6000, author="Feedcast Bot", verify=False)
