@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Thu, 24 Dec 2026 05:33:56 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:36:15 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -62,6 +62,30 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/387965013443_how_not_to_torture_minds_by_zvi.mp3" type="audio/mpeg" length="2240588" />
       <itunes:duration>00:03:57</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ACX: The Hard Problem Of Consciousness Doesn’t Correlate With Anything</title>
+      <description>Audio version of The Hard Problem Of Consciousness Doesn’t Correlate With Anything from Scott Alexander</description>
+      <pubDate>Wed, 23 Dec 2026 21:17:16 +0000</pubDate>
+      <guid>https://www.astralcodexten.com/p/the-hard-problem-of-consciousness</guid>
+      <link>https://www.astralcodexten.com/p/the-hard-problem-of-consciousness</link>
+      <itunes:author>Scott Alexander</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/536a87cb69b4_the_hard_problem_of_consciousness_doesnt_correlat.mp3" type="audio/mpeg" length="3765260" />
+      <itunes:duration>00:06:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Transformer: The 2026 Transformer gift guide</title>
+      <description>Audio version of The 2026 Transformer gift guide by Shakeel Hashim from Transformer</description>
+      <pubDate>Wed, 23 Dec 2026 16:01:58 +0000</pubDate>
+      <guid>https://www.transformernews.ai/p/the-2026-transformer-ai-policy-gift-guide</guid>
+      <link>https://www.transformernews.ai/p/the-2026-transformer-ai-policy-gift-guide</link>
+      <itunes:author>Shakeel Hashim</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a1e83bf59907_the_2026_transformer_gift_guide.mp3" type="audio/mpeg" length="2762444" />
+      <itunes:duration>00:04:57</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
