@@ -61,6 +61,7 @@ async def main():
         sources=[], full_text_stories=2,
         prompt="Write a short spoken briefing of at most 150 words from the supplied "
                "fictional test stories. Preserve the numbers; invent nothing.",
+        coverage="Cover AI safety research and its funding.",
         lookback_hours=config.news_briefing.lookback_hours,
         max_article_chars=config.news_briefing.max_article_chars,
         author=config.podcast.author, verify=True,

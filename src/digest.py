@@ -2,7 +2,7 @@
 
 The email is meant to say what the audio says, so a reader can skip the
 episode and lose nothing but the voice. A few one-sentence headlines do not
-do that, so each episode gets 3 to 5 headline bullets (4 to 6 for the
+do that, so each episode gets 3 to 5 headline bullets (one a story for the
 briefing), each with 1 to 4 indented sub-bullets carrying the figures, names,
 examples and caveats the script gives for that point. The headline is what a
 reader in a hurry reads; the sub-bullets are what the audio adds.
@@ -28,7 +28,7 @@ from .llm import complete
 # standing invitation to a surprise bill.
 MAX_DIGEST_CHARS = 120000
 
-MAX_BULLETS = 8            # headlines; the prompt asks for at most 6
+MAX_BULLETS = 14           # headlines; the briefing has one a story, usually 8 to 10
 # The floor drops headings and stray labels, not content. The ceiling drops a
 # paragraph the model returned as one line, rather than render a wall.
 MIN_BULLET_CHARS = 25
@@ -37,7 +37,7 @@ MAX_BULLET_CHARS = 700
 PROMPT = """You are writing the bullet-point digest of a podcast episode for an \
 email that its listener reads over breakfast. The digest has two levels.
 
-Top level: {n} bullets, one sentence each, each carrying the headline claim, \
+Top level: {n}, one sentence each, each carrying the headline claim, \
 number, name or finding of one part of the episode, ordered by importance. \
 This is what a reader in a hurry reads.
 
@@ -60,8 +60,8 @@ inside a direct quotation exactly as spoken ("the two most successful").
 - No preamble, no closing line, no headings, no markdown, no bold.
 - Format: a top-level bullet is a line starting with "- ". A sub-bullet is a \
 line starting with two spaces then "- ". Nothing else.
-- If the text is a news briefing, make one top-level bullet per story, in the \
-order the briefing gives them. Use the article list only to attach links, \
+- If the text is a news briefing, give the stories in the order the briefing \
+does, and never join two in one bullet. Use the article list only to attach links, \
 never as a source of stories: a story the script does not tell is not in the \
 digest."""
 
@@ -197,7 +197,8 @@ def build_messages(text: str, is_briefing: bool = False,
         print(f"    WARNING: script truncated for the digest of {label or 'episode'} "
               f"({len(text):,} > {MAX_DIGEST_CHARS:,} chars) — the bullets will not "
               f"cover the whole episode")
-    system = PROMPT.format(n="4 to 6" if is_briefing else "3 to 5")
+    system = PROMPT.format(
+        n="one bullet for every story the briefing tells" if is_briefing else "3 to 5 bullets")
     allowed = {s["url"] for s in (sources or []) if s.get("url")}
     if allowed:
         listing = "\n".join(

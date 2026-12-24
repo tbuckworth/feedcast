@@ -156,7 +156,8 @@ class FeedGenerator:
 
     @staticmethod
     def _build_briefing_description(title: str, content: str) -> str:
-        """Build a rich description for news briefings with topic bullets."""
+        """The briefing's show notes: its title, and the first sentence of every paragraph
+        after the date opener."""
         paragraphs = [p.strip() for p in content.split("\n\n") if p.strip()]
         if len(paragraphs) <= 1:
             return title
@@ -167,8 +168,6 @@ class FeedGenerator:
             first_sentence = para.split(". ")[0].rstrip(".")
             if first_sentence:
                 bullets.append(f"- {first_sentence}")
-            if len(bullets) >= 6:
-                break
 
         if not bullets:
             return title

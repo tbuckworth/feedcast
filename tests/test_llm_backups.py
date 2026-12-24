@@ -286,7 +286,7 @@ def test_summary_and_briefing_record_their_writer(routes):
                                  auto_verbatim_limit=24000).summarize(entry))
     assert entry.writer["model"] == "gpt-6.1-sol" and entry.writer["backup"] is True
 
-    agg = NewsAggregator(sources=[], prompt="Brief.", lookback_hours=24, full_text_stories=12,
+    agg = NewsAggregator(sources=[], prompt="Brief.", coverage="Cover AI.", lookback_hours=24, full_text_stories=12,
                          max_article_chars=6000, author="Feedcast Bot", verify=False)
     briefing = asyncio.run(agg.synthesize_briefing("articles"))
     assert briefing.writer["model"] == "gpt-6.1-sol"

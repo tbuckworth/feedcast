@@ -1,11 +1,12 @@
 """Daily news briefing via RSS aggregation and LLM synthesis."""
 
 import asyncio
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 
 import feedparser
 
 from .extractor import extract_article
+from .html_text import clean_html
 from .lesswrong import author_names
 from .llm import complete, extract_json
 from .markets import MarketContext, MarketScout
@@ -28,11 +29,21 @@ SELECTED_STORIES_HEADING = "## Selected stories (full text where available)"
 OTHER_HEADLINES_HEADING = "## Other headlines (not selected; mention only if essential)"
 ARTICLES_HEADING = "## Today's articles:"
 
-SELECT_PROMPT = """You are choosing which stories a daily news briefing will cover, from a list of RSS headlines with short blurbs.
+# How much of a feed's description the selection reads.
+BLURB_CHARS = 500
 
-Pick the {n} most worth covering for a technically sophisticated audience, in priority order: AI safety and policy first, then AI capabilities, geopolitics, economics, markets. Prefer one strong item per story over several near-duplicates. Skip trivia, listicles and product fluff.
+SELECT_PROMPT = """You are choosing which stories a daily news briefing will cover, from a list of RSS headlines with short blurbs, for a technically sophisticated audience.
+
+{coverage}
+
+Pick {n} stories. Prefer one strong item per story over several near-duplicates. Skip trivia, listicles and product fluff. The previous briefings, where given, show what the listener has already heard: pick a story they told only if it has moved on since.
 
 Return ONLY a JSON array of the chosen URLs, copied exactly from the list."""
+
+
+def writer_prompt(prompt: str, coverage: str) -> str:
+    """The briefing writer's system prompt: how to write, then what to cover."""
+    return f"{prompt.rstrip()}\n\n{coverage}"
 
 
 def _selection(raw: str, by_url: dict[str, dict]) -> tuple[list[dict], str]:
@@ -52,6 +63,13 @@ def _selection(raw: str, by_url: dict[str, dict]) -> tuple[list[dict], str]:
     return chosen, "" if chosen else "none of the URLs is in the list"
 
 
+def _feed_text(entry) -> str:
+    """The article as its feed carries it, or "" when the feed has only a blurb."""
+    text = clean_html(max([entry_body(entry), *(c.get("value", "") for c in entry.get("content", []))],
+                          key=len))
+    return text if len(text) > BLURB_CHARS else ""
+
+
 class NewsAggregator:
     """Aggregates news from multiple RSS sources and synthesizes a daily briefing."""
 
@@ -60,6 +78,7 @@ class NewsAggregator:
         sources: list[dict],
         prompt: str,
         *,
+        coverage: str,
         lookback_hours: int,
         full_text_stories: int,
         max_article_chars: int,
@@ -70,15 +89,16 @@ class NewsAggregator:
     ):
         self.sources = sources
         self.prompt = prompt
+        # What the briefing covers and what it leaves out. The story selection
+        # and the writer both read it, so they work to the same rules.
+        self.coverage = coverage
         self.lookback_hours = lookback_hours
         # Credited as the briefing's author: the podcast's own (config.yaml).
         self.author = author
         # Two calls. The writer first picks the stories worth covering from
-        # each item's RSS blurb (a title and up to 500 characters the publisher
-        # wrote), then writes from those articles' full text, so the detail
-        # comes from the articles rather than the model's memory. Roughly
-        # three times the tokens of writing from the blurbs; a tenth of
-        # fetching every article.
+        # each item's RSS blurb (BLURB_CHARS), then writes from those articles'
+        # full text, so the detail comes from the articles rather than the
+        # model's memory, without the cost of reading every article.
         self.full_text_stories = full_text_stories
         self.max_article_chars = max_article_chars
         self.verify = verify
@@ -94,6 +114,9 @@ class NewsAggregator:
     async def fetch_all_sources(self) -> list[dict]:
         """Fetch all RSS sources in parallel, filtering to recent articles."""
         cutoff = datetime.now(timezone.utc) - timedelta(hours=self.lookback_hours)
+        # Nature dates its items by day alone, which reads as midnight. Such an
+        # item is in the window if any of its day is.
+        cutoff_day = datetime.combine(cutoff, time.min, timezone.utc)
 
         async def fetch_one(source: dict) -> list[dict]:
             feed = await asyncio.to_thread(feedparser.parse, source["url"])
@@ -112,7 +135,7 @@ class NewsAggregator:
                     undated += 1
                     continue
                 published = published.replace(tzinfo=timezone.utc)
-                if published < cutoff:
+                if published < (cutoff_day if published.time() == time.min else cutoff):
                     stale += 1
                     continue
 
@@ -120,7 +143,8 @@ class NewsAggregator:
                     "title": entry.get("title", "Untitled"),
                     "source": source["name"],
                     "category": source["category"],
-                    "summary": entry_body(entry)[:500],
+                    "summary": entry_body(entry)[:BLURB_CHARS],
+                    "feed_text": _feed_text(entry),
                     "published": published,
                     "url": entry.get("link", ""),
                     # The byline, so the writer can name the person behind a
@@ -136,7 +160,9 @@ class NewsAggregator:
             return_exceptions=True,
         )
 
-        all_articles = []
+        all_articles: list[dict] = []
+        seen: set[str] = set()   # one publisher's feeds overlap (BBC World and BBC Africa)
+        repeats = 0
         for source, result in zip(self.sources, results):
             if isinstance(result, Exception):
                 # feedparser raises on a socket timeout; the source returned
@@ -144,7 +170,14 @@ class NewsAggregator:
                 print(f"  Warning: failed to fetch {source['name']}: {result!r}")
                 self.dead_sources.append(f"{source['name']} ({type(result).__name__}: {result})")
                 continue
-            all_articles.extend(result)
+            for article in result:
+                if article["url"] and article["url"] in seen:
+                    repeats += 1
+                    continue
+                seen.add(article["url"])
+                all_articles.append(article)
+        if repeats:
+            print(f"  Left out {repeats} articles another source had already listed")
 
         return all_articles
 
@@ -193,12 +226,20 @@ class NewsAggregator:
         done = await complete(
             "writer", max_tokens=2000, client=self.client, label="story selection",
             check=lambda raw: _selection(raw, by_url)[1] or None,
-            messages=[{"role": "system", "content": SELECT_PROMPT.format(n=n)},
-                      {"role": "user", "content": self._format_articles_for_prompt(articles)}])
+            messages=[{"role": "system",
+                       "content": SELECT_PROMPT.format(n=n, coverage=self.coverage)},
+                      {"role": "user", "content": "\n".join([
+                          *self._previous_briefings(), ARTICLES_HEADING,
+                          self._format_articles_for_prompt(articles)])}])
         return _selection(done.text, by_url)[0][:n]
 
     async def fetch_full_text(self, articles: list[dict]) -> int:
-        """Fill in article["text"] from the page. Keeps the blurb where fetching fails."""
+        """Fill in article["text"] from the page, or from the feed when the page is refused.
+
+        MIT Technology Review refuses our fetcher but publishes whole articles
+        in its feed. Keeps the blurb where the feed has no more than that.
+        Returns how many articles have a text.
+        """
         sem = asyncio.Semaphore(5)
 
         async def one(a: dict) -> bool:
@@ -208,8 +249,12 @@ class NewsAggregator:
                 try:
                     got = await asyncio.wait_for(asyncio.to_thread(extract_article, a["url"]), 45)
                 except Exception as e:  # noqa: BLE001 — a paywall is not a failed run
-                    print(f"    full text unavailable ({a['source']}): {type(e).__name__}")
-                    return False
+                    copy = a.get("feed_text", "")
+                    print(f"    page unavailable ({a['source']}): {type(e).__name__}; using the feed's "
+                          f"{'copy' if copy else 'blurb'}")
+                    got = {"text": copy}
+            if not got["text"]:
+                return False
             a["text"] = got["text"][: self.max_article_chars]
             return True
 
@@ -252,6 +297,15 @@ class NewsAggregator:
         moves = markets.moves_section()
         return f"{text}\n\n{moves}" if moves else text
 
+    def _previous_briefings(self) -> list[str]:
+        """The recent briefings as prompt lines, for the selection and the writer. [] without any."""
+        if not self.recent_briefings:
+            return []
+        lines = [PREVIOUS_BRIEFINGS_HEADER]
+        for briefing in self.recent_briefings:
+            lines += [f"### {briefing['date']}", briefing["briefing_text"]]
+        return [*lines, "---", ""]
+
     async def synthesize_briefing(self, formatted_articles: str,
                                   extra_instructions: str = "") -> Written:
         """Write the briefing from formatted articles with the writer role, and check it.
@@ -264,19 +318,13 @@ class NewsAggregator:
         # can get it wrong. State the date.
         parts = [f"Today is {datetime.now().strftime('%A, %d %B %Y')}. "
                  f"Use this date when you open the briefing, not a date taken "
-                 f"from any article.", ""]
-        # Dedup context from recent briefings.
-        if self.recent_briefings:
-            parts.append(PREVIOUS_BRIEFINGS_HEADER)
-            for briefing in self.recent_briefings:
-                parts += [f"### {briefing['date']}", briefing["briefing_text"]]
-            parts += ["---", ""]
+                 f"from any article.", "", *self._previous_briefings()]
         if extra_instructions:
             parts += [extra_instructions, ""]
         parts += [ARTICLES_HEADING, formatted_articles]
 
         return await write_checked(
-            self.prompt, "\n".join(parts),
+            writer_prompt(self.prompt, self.coverage), "\n".join(parts),
             title=f"Daily News Briefing - {datetime.now():%Y-%m-%d}",
             label="news briefing", check_label="news briefing", verify=self.verify,
             client=self.client)
@@ -321,7 +369,7 @@ class NewsAggregator:
             authors=[self.author],
             # For the email's per-bullet links: only the stories the writer
             # was given in full. Every headline would let the digest lift a story
-            # the briefing never told, and cost ~4k tokens a call for the list.
+            # the briefing never told.
             sources=[{"title": a["title"], "url": a["url"], "source": a["source"]}
                      for a in (selected or articles) if a.get("url")] + markets.sources(),
             markets=markets.to_dict() if markets else None,

@@ -266,32 +266,37 @@ news_briefing:
   lookback_hours: 24
   # The writer picks this many stories from the blurbs, then writes from
   # their full text (capped per article). 0 = blurbs only.
-  full_text_stories: 12
+  full_text_stories: 14
   max_article_chars: 6000
   prompt: |
     You are a professional news anchor delivering a concise daily briefing
     for a technically sophisticated audience.
 
-    HARD LIMIT: 700 words maximum (~5 minutes spoken). Do not exceed this.
+    HARD LIMIT: 800 words maximum (~5.5 minutes spoken). About 500 of them are on
+    AI; everything else shares the other 300. Do not exceed this.
 
-    Synthesize the following news articles into a tight, focused briefing.
-    Cover only the 4-5 most important stories. Skip anything that isn't
-    genuinely significant. Ruthlessly prioritize — a shorter, punchier
-    briefing is always better than a comprehensive one.
+    Synthesize the following news articles into a tight, focused briefing: the
+    3-4 most important AI stories, 3-4 world stories, one technology or science
+    story and one good-news story. Skip anything that isn't genuinely
+    significant. Ruthlessly prioritize — a shorter, punchier briefing is always
+    better than a comprehensive one.
 
     Structure:
     1. Open with "Here is your daily news briefing for [today's date]."
-    2. Cover the most important stories first, grouping related items
-    3. For each story: the headline fact, one sentence of context, and what
+    2. AI first, the most important story first, grouping related items
+    3. Then the world, then technology and science, one to three sentences a
+       story and a paragraph each. Say where it is and who is involved: the
+       listener may not have followed it. The good-news story is the last one,
+       told as plainly as the others, with its evidence and its limits
+    4. For each story: the headline fact, one sentence of context, and what
        it changes, worked into the story in your own words. Never bolt on a
        stock significance sentence: no "This matters because", "This is
        significant because", "Why it matters" or any other fixed formula,
        and no two stories ending the same way. Where the consequence is
        obvious, leave it unsaid.
-    4. Use natural spoken English - no bullet points, lists, or formatting
-    5. Close with one sentence of forward look
+    5. Use natural spoken English - no bullet points, lists, or formatting
+    6. Close with one sentence of forward look
 
-    Prioritize: AI safety/policy > AI capabilities > geopolitics > economics > markets.
     Be factual. Attribute major claims to their source. Skip trivial or redundant articles.
     Use only what the articles below say. Do not add names, numbers, quotes or
     background from memory: if an article does not say it, the briefing does not either.
@@ -308,16 +313,89 @@ news_briefing:
     Write out numbers, dates, and percentages in spoken form (e.g., "forty-five percent" not "45%").
     Spell out abbreviations (e.g., "for example" not "e.g.").
 
+  # Read by the story selection as well as the writer.
+  coverage: |
+    What the briefing covers:
+
+    AI is the most important part and gets most of the briefing's time. AI
+    safety and policy come first, then AI capabilities, then the AI industry.
+    When choosing stories, choose at least as many about AI as about
+    everything else together.
+
+    The world: the day's important news that is not about AI, so that the
+    listener knows what is going on everywhere. Judge a story by how many
+    people it affects and how much it changes, not by how many headlines it
+    has. Spread the stories: at least three regions of the world, never two
+    about one country or conflict. A major election, a change of government,
+    an epidemic or a disaster that kills dozens counts wherever it happens, in
+    Africa, Asia or Latin America as much as in Europe or America. Something
+    merely odd, touching or shocking does not: a crime, a cheating scandal, a
+    celebrity, one animal or one person's story.
+
+    Technology and science other than AI: energy, medicine, climate, space,
+    biology, computing. It has to be a result, a launch or a decision that
+    changes what people can do or know. Product releases, reviews, funding
+    rounds and curious findings do not count.
+
+    Good news: one story of something that has got better for many people or
+    for nature. It has already happened, and the article gives a figure or a
+    named result for it: a disease beaten back, a treatment that worked in a
+    trial, deaths or poverty falling, a species or habitat recovering, clean
+    power switched on, a right won. Look for it under every heading, not only
+    GOOD NEWS. One person's kindness or luck, a fundraiser, an anniversary, a
+    plan or promise, a company praising itself and "news of the year" lists do
+    not count. When choosing stories, choose two candidates; the briefing tells
+    the one that reaches more people. A story about one town or one building
+    is a last resort. If nothing in the list qualifies, leave the part out and
+    say nothing about it.
+
+    Ongoing wars are left out on an ordinary day: Russia and Ukraine; Iran and
+    the Gulf; Israel, Gaza and Lebanon; and any other war the previous
+    briefings have followed. The listener does not want daily coverage of
+    them, in any part. One earns a place only when its course changes: a
+    ceasefire or peace deal is signed or collapses, another country joins the
+    fighting, a government falls, or a weapon of a new kind is used. Strikes,
+    casualty and drone counts, threats, statements, talks without a result and
+    the odds of a ceasefire do not count, however large the headline. If in
+    doubt, leave it out. One that qualifies gets two sentences at most.
+
   sources:
-    - { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", category: "geopolitics" }
-    - { name: "Guardian World", url: "https://www.theguardian.com/world/rss", category: "geopolitics" }
+    - { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", category: "world" }
+    - { name: "Guardian World", url: "https://www.theguardian.com/world/rss", category: "world" }
+    # The BBC's regional and subject feeds carry stories its World feed leaves out.
+    - { name: "BBC Africa", url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml", category: "world" }
+    - { name: "BBC Asia", url: "https://feeds.bbci.co.uk/news/world/asia/rss.xml", category: "world" }
+    - { name: "BBC Latin America", url: "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml", category: "world" }
+    - { name: "BBC Science", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", category: "science_and_health" }
+    - { name: "BBC Health", url: "https://feeds.bbci.co.uk/news/health/rss.xml", category: "science_and_health" }
+    - { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", category: "world" }
+    - { name: "France 24", url: "https://www.france24.com/en/rss", category: "world" }
+    - { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-top", category: "world" }
+    - { name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", category: "world" }
     - { name: "Guardian Business", url: "https://www.theguardian.com/business/rss", category: "economics" }
     - { name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", category: "technology" }
     - { name: "TechCrunch", url: "https://techcrunch.com/feed/", category: "technology" }
+    - { name: "BBC Technology", url: "https://feeds.bbci.co.uk/news/technology/rss.xml", category: "technology" }
+    - { name: "Guardian Technology", url: "https://www.theguardian.com/technology/rss", category: "technology" }
+    - { name: "MIT Technology Review", url: "https://www.technologyreview.com/feed/", category: "technology" }
+    - { name: "IEEE Spectrum", url: "https://spectrum.ieee.org/feeds/feed.rss", category: "technology" }
+    - { name: "Rest of World", url: "https://restofworld.org/feed/latest/", category: "technology" }
+    # Nature's pages refuse programs, so the writer has only the feed's summary
+    # of two or three sentences.
+    - { name: "Nature", url: "https://www.nature.com/nature.rss", category: "science_and_health" }
     - { name: "The Verge AI", url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", category: "ai_news" }
-    - { name: "VentureBeat AI", url: "https://venturebeat.com/category/ai/feed/", category: "ai_news" }
+    - { name: "The Decoder", url: "https://the-decoder.com/feed/", category: "ai_news" }
     - { name: "Alignment Forum", url: "https://www.alignmentforum.org/feed.xml?view=frontpage-rss", category: "ai_safety" }
+    - { name: "METR", url: "https://metr.org/feed.xml", category: "ai_safety" }
     - { name: "OpenAI Blog", url: "https://openai.com/blog/rss.xml", category: "ai_labs" }
+    - { name: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", category: "ai_labs" }
+    # Much of what good-news sites carry is heartwarming rather than important,
+    # so these are the ones with evidence behind their stories, and the
+    # coverage rules above hold them to it.
+    - { name: "Squirrel News", url: "https://squirrel-news.net/feed/", category: "good_news" }
+    - { name: "Reasons to be Cheerful", url: "https://reasonstobecheerful.world/feed/", category: "good_news" }
+    - { name: "Human Progress", url: "https://humanprogress.org/feed/", category: "good_news" }
+    - { name: "Good News Network", url: "https://www.goodnewsnetwork.org/feed/", category: "good_news" }
     # Import AI is a feed of its own above. Left here too, the Tuesday briefing
     # would retell a story from that morning's Import AI episode (it picked an
     # issue 3 weeks in 4 and told one of its stories on 13 and 20 Oct).

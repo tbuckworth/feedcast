@@ -4,7 +4,8 @@ import asyncio
 from datetime import datetime
 
 from src import notices
-from src.digest import MAX_BULLETS, MAX_DIGEST_CHARS, parse_bullets, safe_bullets, to_bullets
+from src.digest import (MAX_BULLETS, MAX_DIGEST_CHARS, build_messages, parse_bullets, safe_bullets,
+                        to_bullets)
 from src.email_report import ReportEpisode, RunReport, build_html, build_text
 from tests.conftest import FakeApi
 
@@ -34,11 +35,19 @@ def test_drops_preamble_and_headings():
 
 
 def test_caps_the_count_and_dedupes():
-    raw = "\n".join([f"Claim number {i} about the subject matter at hand" for i in range(10)])
+    raw = "\n".join([f"Claim number {i} about the subject matter at hand" for i in range(MAX_BULLETS + 2)])
 
     assert len(parse_bullets(raw)) == MAX_BULLETS
     dupe = "The same claim about revenue growth stated twice"
     assert len(parse_bullets(f"{dupe}\n{dupe}")) == 1
+
+
+def test_the_briefing_asks_for_a_bullet_per_story():
+    """A fixed number smaller than the briefing's makes the model drop stories or join two in one."""
+    def asked(is_briefing):
+        return build_messages("Script.", is_briefing)[0][0]["content"]
+    assert "Top level: one bullet for every story the briefing tells, one sentence each" in asked(True)
+    assert "Top level: 3 to 5 bullets, one sentence each" in asked(False)
 
 
 def test_overlong_line_is_dropped_not_truncated():

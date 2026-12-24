@@ -112,6 +112,8 @@ class NewsBriefingConfig(_Strict):
     enabled: bool
     lookback_hours: int
     prompt: str
+    # What to cover and what to leave out, read by the story selection and the writer.
+    coverage: str
     sources: list[NewsSource]
     # Stories fetched in full for the writer; 0 = blurbs only.
     full_text_stories: int

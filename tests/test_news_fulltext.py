@@ -9,10 +9,11 @@ from types import SimpleNamespace
 import pytest
 
 from src import news, notices
+from src.extractor import ExtractionError
 from src.llm import EmptyCompletion
 from src.markets import MarketContext, MarketRules, MarketScout
 from src.news import NewsAggregator
-from tests.conftest import FakeApi, feed_xml
+from tests.conftest import FakeApi, feed_xml, rfc822, rss
 
 
 class FakeClient:
@@ -26,13 +27,13 @@ class FakeClient:
 
 
 def _articles(n):
-    return [{"title": f"Story {i}", "source": "BBC World", "category": "geopolitics",
+    return [{"title": f"Story {i}", "source": "BBC World", "category": "world",
              "summary": f"Blurb {i}", "published": datetime.now(timezone.utc),
              "url": f"https://example.com/{i}"} for i in range(n)]
 
 
 def _agg(client, **kw):
-    settings = dict(lookback_hours=24, full_text_stories=12, max_article_chars=6000,
+    settings = dict(coverage="Cover AI.", lookback_hours=24, full_text_stories=12, max_article_chars=6000,
                     author="Feedcast Bot", verify=False) | kw
     agg = NewsAggregator(sources=[], prompt="Write the briefing.", **settings)
     agg.client = client
@@ -45,7 +46,31 @@ def test_selection_keeps_only_known_urls_in_order_and_caps_n():
     agg = _agg(client, full_text_stories=2)
     chosen = asyncio.run(agg.select_stories(_articles(5)))
     assert [a["url"] for a in chosen] == ["https://example.com/3", "https://example.com/1"]
-    assert "Pick the 2 most worth covering" in client.calls[0]["messages"][0]["content"]
+    system = client.calls[0]["messages"][0]["content"]
+    assert "Pick 2 stories" in system and "Cover AI." in system
+
+
+def test_the_selection_reads_the_previous_briefings_before_the_articles():
+    """Without them it cannot know that a story ran yesterday, and picks it again."""
+    client = FakeClient(['["https://example.com/3"]'])
+    agg = _agg(client, full_text_stories=2,
+               recent_briefings=[{"date": "2026-12-23", "briefing_text": "Told yesterday."}])
+    asyncio.run(agg.select_stories(_articles(5)))
+    asked = client.calls[0]["messages"][1]["content"]
+    assert asked.startswith(f"{news.PREVIOUS_BRIEFINGS_HEADER}\n### 2026-12-23\nTold yesterday.\n")
+    assert asked.index("Told yesterday.") < asked.index(news.ARTICLES_HEADING) < asked.index("Story 0")
+
+
+def test_an_article_in_two_feeds_is_listed_once(capsys):
+    now = datetime.now(timezone.utc)
+    agg = _agg(None)
+    agg.sources = [
+        {"name": "BBC World", "category": "world", "url": feed_xml(("Shared", now), ("World", now))},
+        {"name": "BBC Africa", "category": "world", "url": feed_xml(("Shared", now), ("Africa", now))}]
+    articles = asyncio.run(agg.fetch_all_sources())
+    assert [(a["source"], a["title"]) for a in articles] == [
+        ("BBC World", "Shared"), ("BBC World", "World"), ("BBC Africa", "Africa")]
+    assert "Left out 1 articles another source had already listed" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("reply, urls, problem", [
@@ -68,7 +93,7 @@ def test_the_briefing_writer_reads_the_date_history_instructions_then_articles(r
     asyncio.run(agg.synthesize_briefing("ARTICLES", "EXTRA INSTRUCTIONS"))
     (call,) = routes["anthropic"].calls
     assert call["messages"] == [
-        {"role": "system", "content": "Write the briefing."},
+        {"role": "system", "content": "Write the briefing.\n\nCover AI."},
         {"role": "user", "content":
             f"Today is {datetime.now():%A, %d %B %Y}. Use this date when you open the briefing, "
             f"not a date taken from any article.\n\n{news.PREVIOUS_BRIEFINGS_HEADER}\n"
@@ -103,7 +128,7 @@ def test_when_no_writer_gives_a_usable_selection_the_briefing_fails():
     """Not written from blurbs: the briefing is retried by the next run."""
     agg = _agg(FakeClient(["I cannot decide."]), full_text_stories=2)
     now = datetime.now(timezone.utc)
-    agg.sources = [{"name": "BBC World", "category": "geopolitics",
+    agg.sources = [{"name": "BBC World", "category": "world",
                     "url": feed_xml(*[(f"Story {i}", now) for i in range(5)])}]
     with pytest.raises(EmptyCompletion, match="story selection: no JSON array"):
         asyncio.run(agg.generate_briefing())
@@ -121,7 +146,7 @@ def test_a_news_source_whose_fetch_raises_is_a_dead_source(monkeypatch):
     monkeypatch.setattr(feedparser, "parse", parse)
     agg = NewsAggregator(sources=[{"name": "BBC World", "url": "https://bbc.example/rss",
                                    "category": "world"}],
-                         prompt="Write.", lookback_hours=24, full_text_stories=0,
+                         prompt="Write.", coverage="Cover AI.", lookback_hours=24, full_text_stories=0,
                          max_article_chars=6000, author="Feedcast Bot", verify=False)
     assert asyncio.run(agg.fetch_all_sources()) == []
     assert agg.dead_sources == ["BBC World (TimeoutError: timed out)"]
@@ -130,7 +155,7 @@ def test_a_news_source_whose_fetch_raises_is_a_dead_source(monkeypatch):
 def test_full_text_fetch_caps_length_and_keeps_blurb_on_failure(monkeypatch):
     def fake_extract(url):
         if url.endswith("/1"):
-            raise news.extract_article.__globals__["ExtractionError"]("paywall")
+            raise ExtractionError("paywall")
         return {"text": "Full article text. " * 100}
     monkeypatch.setattr(news, "extract_article", fake_extract)
     agg = _agg(FakeClient([]), max_article_chars=50)
@@ -138,6 +163,26 @@ def test_full_text_fetch_caps_length_and_keeps_blurb_on_failure(monkeypatch):
     got = asyncio.run(agg.fetch_full_text(arts))
     assert got == 1
     assert len(arts[0]["text"]) == 50 and "text" not in arts[1]
+
+
+def test_a_refused_page_is_replaced_by_the_article_in_its_feed(monkeypatch):
+    """MIT Technology Review answers our fetcher 403 and carries whole articles in its feed."""
+    def refuse(url):
+        raise ExtractionError("403")
+    monkeypatch.setattr(news, "extract_article", refuse)
+    whole = "<p>" + "A sentence of the article. " * 40 + "</p>"
+    item = ("<item><title>{0}</title><link>https://example.com/{0}</link><pubDate>"
+            + rfc822(datetime.now(timezone.utc)) + "</pubDate><description>A blurb.</description>{1}</item>")
+    agg = _agg(FakeClient([]), max_article_chars=900)
+    agg.sources = [{"name": "MIT", "category": "technology", "url": rss(
+        "MIT", item.format("whole", f"<content:encoded><![CDATA[{whole}]]></content:encoded>"),
+        item.format("blurb", ""))}]
+    articles = asyncio.run(agg.fetch_all_sources())
+    # The selection still reads blurbs: whole articles from every feed would swamp it.
+    assert [a["summary"] for a in articles] == ["A blurb.", "A blurb."]
+    assert asyncio.run(agg.fetch_full_text(articles)) == 1
+    assert articles[0]["text"].startswith("A sentence of the article.") and len(articles[0]["text"]) == 900
+    assert "text" not in articles[1]
 
 
 def _page_of_unique_names(url: str) -> str:

@@ -1039,6 +1039,7 @@ def _make_aggregator(config: Config, monitor: FeedMonitor,
     return NewsAggregator(
         sources=[s.model_dump() for s in nb.sources],
         prompt=nb.prompt,
+        coverage=nb.coverage,
         lookback_hours=nb.lookback_hours,
         recent_briefings=recent_briefings,
         full_text_stories=nb.full_text_stories,
