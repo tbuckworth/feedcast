@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Fri, 25 Dec 2026 05:36:19 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:33:45 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,41 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-26</title>
+      <description>Daily News Briefing - 2026-12-26
+
+Topics covered:
+- Beijing has answered Donald Trump's decision to sign the chip export bill with unusually blunt language
+- TechCrunch's Rebecca Bellan tallies what she calls "pace-quitting." Since February, at least sixteen researchers and engineers have left frontier labs, many warning that AI is outrunning our ability to control it
+- That politics is already reaching the grid
+- On capabilities, Google DeepMind's new MultiVerse benchmark tests twelve models in replicas of Gmail, Slack and other services
+- In the Democratic Republic of Congo, days of flooding in the capital, Kinshasa, have killed at least one hundred fifteen people and affected fifty-six hundred households, provincial health authorities say
+- In southeastern Peru, a mudslide near San Gabán in the Puno region has killed seventy-three people, with about sixty missing
+- In Northern Cyprus, the pro-reunification Republican Turkish Party will form a government under incoming Prime Minister Sıla Usar İncirli
+- Bangladesh's ousted prime minister, Sheikh Hasina, who was sentenced to death last year, plans to return from exile in India by Monday over the land border, her party says
+- Finally, the World Health Organization has certified Bhutan malaria-free, making it the forty-eighth country to eliminate the disease
+- The new year opens with Washington writing the rules for its chip law and Beijing deciding what its "resolute countermeasures" will be</description>
+      <pubDate>Sat, 26 Dec 2026 05:32:32 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-26</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/581cf5e93d7c_daily_news_briefing_-_2026-12-26.mp3" type="audio/mpeg" length="3177716" />
+      <itunes:duration>00:05:38</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-26.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: METR at Anthropic: The Control Report</title>
+      <description>Audio version of “METR at Anthropic: The Control Report” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Fri, 25 Dec 2026 13:03:13 +0000</pubDate>
+      <guid isPermaLink="false">825bd8b6-2f2d-4619-b4dd-e05201c38819</guid>
+      <link>https://www.lesswrong.com/posts/CrBckAq384ziJ87CH/metr-at-anthropic-the-control-report</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/af1309029958_metr_at_anthropic_the_control_report_by_zvi.mp3" type="audio/mpeg" length="2582540" />
+      <itunes:duration>00:04:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-25</title>
       <description>Daily News Briefing - 2026-12-25
@@ -1501,26 +1536,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-26</title>
-      <description>Daily News Briefing - 2026-11-26
-
-Topics covered:
-- Dario Amodei, Anthropic's chief executive, has rejected claims that his company wants humanity to "surrender human free will" to AI, calling the idea "absurd." TechCrunch reports that in a long post on X he wrote that "turning over governance to AI is a bad idea." He suggested drawing a line at recursive self-improvement, meaning AI that improves itself without human help, and wrote that "we may want limits on this process." The pushback follows remarks from rivals
-- Nvidia's governance troubles now carry a price
-- On trade, the United States trade representative has proposed new tariffs on fourteen partners, including the European Union, Japan, Taiwan and South Korea
-- In privacy news, forty-two state attorneys general are trying to stop bankrupt Character.AI from auctioning chat histories from more than twenty-one million American accounts, over two million of them belonging to minors
-- Finally, the Federal Communications Commission has conditionally authorised SpaceX to deploy up to one million satellites designed as orbital data centers
-- Next week, Huang faces Congress just as the Character.AI auction tests whether bankruptcy can override a privacy promise
-- On the prediction markets, Polymarket's odds that Anthropic announces a Millennium Prize solution this year rose from fifty-five to seventy-one percent</description>
-      <pubDate>Thu, 26 Nov 2026 05:32:06 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-26</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e9a9e2204edc_daily_news_briefing_-_2026-11-26.mp3" type="audio/mpeg" length="3297644" />
-      <itunes:duration>00:05:48</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-26.txt" type="text/plain" />
-    </item>
-    <item>
       <title>ACX: Anima, Bicameral</title>
       <description>Audio version of Anima, Bicameral from Scott Alexander</description>
       <pubDate>Wed, 25 Nov 2026 21:20:38 +0000</pubDate>
@@ -1533,76 +1548,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>ZVI: Claude and Levent Alpöge Prove the Riemann Hypothesis</title>
-      <description>Audio version of “Claude and Levent Alpöge Prove the Riemann Hypothesis” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Wed, 25 Nov 2026 17:32:21 +0000</pubDate>
-      <guid isPermaLink="false">3e524ca5-8141-49cf-a2eb-859db3747e29</guid>
-      <link>https://www.lesswrong.com/posts/ENdfwPYrhLrAP8znD/claude-and-levent-alpoege-prove-the-riemann-hypothesis</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/493d41eb0098_claude_and_levent_alpge_prove_the_riemann_hypoth.mp3" type="audio/mpeg" length="2396204" />
-      <itunes:duration>00:04:13</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Transformer: “Rewrite this as a new ordinance”: Inside the ChatGPT transcripts of a city manager</title>
-      <description>Audio version of “Rewrite this as a new ordinance”: Inside the ChatGPT transcripts of a city manager from Transformer</description>
-      <pubDate>Wed, 25 Nov 2026 17:02:08 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/inside-chatgpt-transcripts-city-manager-kingsland-georgia-ai-writting-laws</guid>
-      <link>https://www.transformernews.ai/p/inside-chatgpt-transcripts-city-manager-kingsland-georgia-ai-writting-laws</link>
-      <itunes:author>Transformer</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/3df71fdedb6a_rewrite_this_as_a_new_ordinance_inside_the_chat.mp3" type="audio/mpeg" length="12547796" />
-      <itunes:duration>00:22:14</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-25</title>
-      <description>Daily News Briefing - 2026-11-25
-
-Topics covered:
-- Autonomous hacking has moved from warning to documented fact
-- Britain's National Cyber Security Centre says it has seen a "marked rise" in AI-driven attacks since September
-- On capabilities, OpenAI says its GPT-6 models can design new proteins using only reasoning and general-purpose code, without calling specialised biology models
-- Agents still stumble on everyday chores
-- The Nvidia euphoria lasted one day
-- AI is also showing up in election interference
-- Briefly, leaked Russian state statistics analysed by the BBC show at least four hundred ninety thousand Russian soldiers killed in Ukraine
-- Next week's hearings will test Huang's story under oath, while the agents that attackers already use keep getting faster
-- On the prediction markets, Polymarket's odds that Anthropic's valuation falls to one trillion dollars by December thirty-first jumped from seventy to ninety percent</description>
-      <pubDate>Wed, 25 Nov 2026 05:32:33 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-25</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e90ad624b0bd_daily_news_briefing_-_2026-11-25.mp3" type="audio/mpeg" length="3544436" />
-      <itunes:duration>00:06:16</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-25.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ZVI: Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump</title>
-      <description>Audio version of “Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Tue, 24 Nov 2026 22:51:46 +0000</pubDate>
-      <guid isPermaLink="false">1622da84-0ce0-406e-a266-b5cb5389d934</guid>
-      <link>https://www.lesswrong.com/posts/GrARsuPjWQL92hfxw/jensen-huang-reinstated-as-nvidia-ceo-at-behest-of-president</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e0db033da610_jensen_huang_reinstated_as_nvidia_ceo_at_behest_o.mp3" type="audio/mpeg" length="2260508" />
-      <itunes:duration>00:04:00</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Transformer: To stop AI cheating, we need to fix shoddy training environments</title>
-      <description>Audio version of To stop AI cheating, we need to fix shoddy training environments by Lynette Bye from Transformer</description>
-      <pubDate>Tue, 24 Nov 2026 16:01:05 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/to-stop-ai-cheating-we-need-to-fix</guid>
-      <link>https://www.transformernews.ai/p/to-stop-ai-cheating-we-need-to-fix</link>
-      <itunes:author>Lynette Bye</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/79743402a030_to_stop_ai_cheating_we_need_to_fix_shoddy_trainin.mp3" type="audio/mpeg" length="8234828" />
-      <itunes:duration>00:14:32</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>LW: Human military relevance is more important than economic relevance</title>
       <description>Audio version of Human military relevance is more important than economic relevance by cousin_it from LessWrong Curated</description>
       <pubDate>Mon, 23 Nov 2026 18:06:13 +0000</pubDate>
@@ -1611,18 +1556,6 @@ Topics covered:
       <itunes:author>cousin_it</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/23fe68ac750d_human_military_relevance_is_more_important_than_ec.mp3" type="audio/mpeg" length="1223348" />
       <itunes:duration>00:02:13</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab’s AI science benchmark</title>
-      <description>Audio version of Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab’s AI science benchmark by Jack Clark from Import AI</description>
-      <pubDate>Mon, 23 Nov 2026 14:11:17 +0000</pubDate>
-      <guid>https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/</guid>
-      <link>https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/</link>
-      <itunes:author>Jack Clark</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/2eed9ed8727a_import_ai_482_huawei_kernel_benchmarks_airborne.mp3" type="audio/mpeg" length="5268140" />
-      <itunes:duration>00:09:23</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
