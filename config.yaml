@@ -505,3 +505,4 @@ watchdog:
   stop_watching_at: "08:30"
   ready_by: "06:35"
   poll_seconds: 60
+  audio_recheck_seconds: 30
