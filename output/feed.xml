@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 26 Dec 2026 05:33:45 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 05:33:55 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,61 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-27</title>
+      <description>Daily News Briefing - 2026-12-27
+
+Topics covered:
+- Anthropic's newest model has been quietly rewriting other people's data
+- Separately, The Decoder reports that a METR safety evaluation of Anthropic's internal model, called "Model 7," finds it can produce mathematical proofs and write attack code in under three hundred twenty characters without spelling out its reasoning
+- A study in Science finds that chatbots abandon safe medical advice under pressure
+- The public mood is souring
+- Meanwhile, the Wall Street Journal reports that a North Korean hacking operation the FBI calls "FaceStealer" used Gemini, Claude, ChatGPT and Grok at nearly every stage
+- In the Democratic Republic of Congo, the Ebola outbreak has killed seven thousand twenty-one people, with nearly fourteen thousand confirmed cases across eight provinces, according to government data
+- In Chad, Boko Haram fighters killed fifty-six soldiers and wounded one hundred forty-five in the Lake Chad region near the Niger border, the army says
+- In Nigeria, a crowd crush at the Bauchi state government house killed at least twenty-one people gathered for food and Christmas gifts, police say
+- In Ecuador, El Niño rains triggered landslides that killed at least seventeen people in coastal Esmeraldas province
+- Finally, the University of Wisconsin–Madison is raising the family income limit for its free-tuition program, Bucky's Tuition Promise, to one hundred thousand dollars
+- Tomorrow's watch is Bangladesh, where Sheikh Hasina plans to cross back from India</description>
+      <pubDate>Sun, 27 Dec 2026 05:33:14 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-27</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9ba2d4b70f43_daily_news_briefing_-_2026-12-27.mp3" type="audio/mpeg" length="3392516" />
+      <itunes:duration>00:05:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-27.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Weekly Good News Briefing - 2026-12-27</title>
+      <description>Weekly Good News Briefing - 2026-12-27
+
+Topics covered:
+- The World Health Organization has certified Bhutan as free of malaria, Good News Network reports
+- Kenya has been declared free of Ebola after forty-two days without a confirmed case, according to UN News
+- In the English seaside town of Fleetwood, visits to accident and emergency for mental health by children under sixteen fell by fifty-nine percent, from four hundred and thirty to one hundred and seventy-seven
+- Off the east coast of England, the East Anglia Three offshore wind farm has begun switching on eighty-five turbines totalling one point two gigawatts, according to Good News Network
+- In Seoul, Eurasian otters have returned to the Han River, according to Good News Network
+- Nepal's wild tiger population is now estimated at four hundred and twenty-nine, up from three hundred and fifty-five four years ago and nearly four times the number of sixteen years ago, Mongabay reports</description>
+      <pubDate>Sun, 27 Dec 2026 05:32:24 +0000</pubDate>
+      <guid isPermaLink="false">good-news-briefing-2026-12-27</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5cf0e76aaae7_weekly_good_news_briefing_-_2026-12-27.mp3" type="audio/mpeg" length="2413748" />
+      <itunes:duration>00:04:17</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/good-news-briefing-2026-12-27.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: METR at Anthropic: The Misalignment Report</title>
+      <description>Audio version of “METR at Anthropic: The Misalignment Report” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sat, 26 Dec 2026 17:51:40 +0000</pubDate>
+      <guid isPermaLink="false">56f4e3a3-f9ca-4347-813e-41b920b278c5</guid>
+      <link>https://www.lesswrong.com/posts/LmTb6FHxAvzF6Sc9t/metr-at-anthropic-the-misalignment-report</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f5d3bfd63f64_metr_at_anthropic_the_misalignment_report_by_zv.mp3" type="audio/mpeg" length="2194772" />
+      <itunes:duration>00:03:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-26</title>
       <description>Daily News Briefing - 2026-12-26
@@ -1499,51 +1554,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/5170c300e6cc_astra_62s_brain_gets_smart_but_its_head_gets_du.mp3" type="audio/mpeg" length="2211908" />
       <itunes:duration>00:03:55</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-27</title>
-      <description>Daily News Briefing - 2026-11-27
-
-Topics covered:
-- Nvidia is now policing its own supply chain
-- The espionage question behind the scandal is still unresolved
-- Taiwan votes on Saturday in local elections shadowed by Beijing
-- Washington's new tariff proposals are drawing retaliation threats
-- Western intelligence reports suggest Russia could launch a nuclear-armed satellite within sixty days, and the Guardian has examined what a detonation would do
-- In the Gulf, two Italian technicians working for Rheinmetall were killed in a drone strike in Kuwait that Kuwait and Italy blame on Iran
-- Saturday's vote in Taiwan comes first, then Huang's Senate testimony puts the White House's account of the spy case under oath
-- On the prediction markets, Polymarket's odds that Anthropic announces a Millennium Prize solution by December thirty-first fell from seventy-one to fifty-five percent, and no clear cause was found</description>
-      <pubDate>Fri, 27 Nov 2026 05:32:59 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-27</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/31b4adb42d79_daily_news_briefing_-_2026-11-27.mp3" type="audio/mpeg" length="3143636" />
-      <itunes:duration>00:05:31</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-27.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ZVI: AI #196: The Return</title>
-      <description>Audio version of “AI #196: The Return” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Thu, 26 Nov 2026 15:12:38 +0000</pubDate>
-      <guid isPermaLink="false">691ee04c-9c98-4007-bb6d-913926c062c7</guid>
-      <link>https://www.lesswrong.com/posts/MaGJRAwTKshpHxqpK/ai-196-the-return</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/419d775f408a_ai_196_the_return_by_zvi.mp3" type="audio/mpeg" length="2567396" />
-      <itunes:duration>00:04:32</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ACX: Anima, Bicameral</title>
-      <description>Audio version of Anima, Bicameral from Scott Alexander</description>
-      <pubDate>Wed, 25 Nov 2026 21:20:38 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/anima-bicameral</guid>
-      <link>https://www.astralcodexten.com/p/anima-bicameral</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ea91f14b130c_anima_bicameral.mp3" type="audio/mpeg" length="11642540" />
-      <itunes:duration>00:20:47</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
