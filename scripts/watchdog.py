@@ -14,6 +14,10 @@ gh) and the live feed, and it stops at the first of these:
   writes a brief from scripts/watchdog_brief.md to logs/watchdog/ and starts
   an agent on this checkout with agent-spawn.
 
+Audio "does not answer" when it answers other than 200 twice, asked again
+`audio_recheck_seconds` after the first time: GitHub Pages can answer one
+request with a 503 while every other is served.
+
 A look that fails (GitHub or the site not answering) is logged and retried at
 the next poll; one that still fails at `late_after` is itself a launch, and so
 is an error the watchdog does not expect. A day whose news gave no briefing
@@ -133,26 +137,41 @@ def enclosures(feed_xml: str) -> dict[str, str]:
             for item in channel.findall("item")}
 
 
-def audio_status(client: httpx.Client, url: str) -> int:
-    return client.head(url, follow_redirects=True).status_code
+def silent_audio(client: httpx.Client, urls: dict[str, str],
+                 recheck_seconds: int) -> dict[str, int]:
+    """Each key of `urls` whose audio does not answer -> the status it gave.
+
+    Audio that answers other than 200 is asked again once, after
+    `recheck_seconds`, and only the second answer counts.
+    """
+    def statuses(of: dict[str, str]) -> dict[str, int]:
+        answers = {key: client.head(url, follow_redirects=True).status_code
+                   for key, url in of.items()}
+        return {key: status for key, status in answers.items() if status != 200}
+
+    first = statuses(urls)
+    if not first:
+        return {}
+    log.warning("Audio that did not answer, asked again in %d s: %s", recheck_seconds,
+                "; ".join(f"{urls[key]} answered {status}" for key, status in first.items()))
+    time.sleep(recheck_seconds)
+    return statuses({key: urls[key] for key in first})
 
 
-def briefing_problem(client: httpx.Client, items: dict[str, str], due: list[str]) -> str:
+def briefing_problem(client: httpx.Client, items: dict[str, str], due: list[str],
+                     recheck_seconds: int) -> str:
     """What is wrong in the live feed with the briefings `due` today, by entry id; "" if nothing."""
-    problems = []
-    for entry_id in due:
-        url = items.get(entry_id)
-        if url is None:
-            problems.append(f"today's briefing ({entry_id}) is not in the live feed")
-        elif (status := audio_status(client, url)) != 200:
-            problems.append(f"today's briefing audio answers {status}: {url}")
-    return " and ".join(problems)
+    missing = [f"today's briefing ({entry_id}) is not in the live feed"
+               for entry_id in due if entry_id not in items]
+    silent = silent_audio(client, {entry_id: items[entry_id] for entry_id in due
+                                   if entry_id in items}, recheck_seconds)
+    return " and ".join(missing + [f"today's briefing audio answers {status}: {items[entry_id]}"
+                                   for entry_id, status in silent.items()])
 
 
-def broken_audio(client: httpx.Client, items: dict[str, str]) -> list[str]:
-    statuses = {guid: audio_status(client, url) for guid, url in items.items()}
+def broken_audio(client: httpx.Client, items: dict[str, str], recheck_seconds: int) -> list[str]:
     return [f"{guid} ({items[guid]}) answers {status}"
-            for guid, status in statuses.items() if status != 200]
+            for guid, status in silent_audio(client, items, recheck_seconds).items()]
 
 
 def launch(reason: str, runs: list[Run], day: date, cfg: WatchdogConfig, live_feed: str) -> None:
@@ -188,9 +207,9 @@ def look(client: httpx.Client, live_feed: str, day: date, now: clock, cfg: Watch
         feed = client.get(live_feed, params={"watchdog": int(time.time())})
         feed.raise_for_status()
         items = enclosures(feed.text)
-        problem = briefing_problem(client, items, due)
+        problem = briefing_problem(client, items, due, cfg.audio_recheck_seconds)
         done = bool(runs) and all(run.status == "completed" for run in runs)
-        broken = broken_audio(client, items) if done else []
+        broken = broken_audio(client, items, cfg.audio_recheck_seconds) if done else []
     except (subprocess.SubprocessError, httpx.HTTPError, ET.ParseError,
             json.JSONDecodeError) as error:
         log.warning("Could not read the runs or the live feed: %s", error)

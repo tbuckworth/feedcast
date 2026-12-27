@@ -183,6 +183,9 @@ class WatchdogConfig(_Strict):
     ready_by: time
     # Seconds between looks at the run and the live feed.
     poll_seconds: PositiveInt
+    # Seconds before audio that did not answer is asked again; only the
+    # second answer counts.
+    audio_recheck_seconds: PositiveInt
 
 
 class Config(_Strict):

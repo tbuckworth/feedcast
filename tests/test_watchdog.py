@@ -3,6 +3,7 @@
 import os
 import re
 import subprocess
+import time as time_module
 from datetime import UTC, date, datetime, time
 from pathlib import Path
 
@@ -128,17 +129,22 @@ def _feed(tmp_path, *, briefing: bool) -> str:
     return out.read_text()
 
 
-def _client(statuses: dict[str, int]) -> httpx.Client:
-    """The live site, which a test cannot reach: each audio file's name ->
-    the status it answers."""
-    return httpx.Client(transport=httpx.MockTransport(
-        lambda request: httpx.Response(statuses[request.url.path.rsplit("/", 1)[-1]])))
+def _client(statuses: dict[str, int | list[int]]) -> httpx.Client:
+    """The live site without the feed (_site())."""
+    return _site("", statuses, [])
 
 
 def test_the_briefing_is_found_in_a_real_feed_and_its_audio_checked(tmp_path):
     items = watchdog.enclosures(_feed(tmp_path, briefing=True))
-    assert watchdog.briefing_problem(_client({"briefing.mp3": 200}), items, DUE) == ""
-    problem = watchdog.briefing_problem(_client({"briefing.mp3": 404}), items, DUE)
+    assert watchdog.briefing_problem(_client({"briefing.mp3": 200}), items, DUE, 0) == ""
+    problem = watchdog.briefing_problem(_client({"briefing.mp3": 404}), items, DUE, 0)
+    assert problem.startswith("today's briefing audio answers 404")
+
+
+def test_briefing_audio_is_asked_again_before_it_counts(tmp_path):
+    items = watchdog.enclosures(_feed(tmp_path, briefing=True))
+    assert watchdog.briefing_problem(_client({"briefing.mp3": [503, 200]}), items, DUE, 0) == ""
+    problem = watchdog.briefing_problem(_client({"briefing.mp3": [503, 404]}), items, DUE, 0)
     assert problem.startswith("today's briefing audio answers 404")
 
 
@@ -146,20 +152,34 @@ def test_each_briefing_due_today_is_looked_for(tmp_path):
     """On a Sunday the daily news is not enough: the good news is due as well."""
     items = watchdog.enclosures(_feed(tmp_path, briefing=True))
     problem = watchdog.briefing_problem(_client({"briefing.mp3": 200}), items,
-                                        [*DUE, "good-news-briefing-2026-11-06"])
+                                        [*DUE, "good-news-briefing-2026-11-06"], 0)
     assert problem == "today's briefing (good-news-briefing-2026-11-06) is not in the live feed"
 
 
 def test_a_feed_without_todays_briefing_says_so(tmp_path):
     items = watchdog.enclosures(_feed(tmp_path, briefing=False))
-    problem = watchdog.briefing_problem(_client({}), items, DUE)
+    problem = watchdog.briefing_problem(_client({}), items, DUE, 0)
     assert problem == "today's briefing (news-briefing-2026-11-06) is not in the live feed"
 
 
 def test_broken_audio_lists_only_what_does_not_answer(tmp_path):
     items = watchdog.enclosures(_feed(tmp_path, briefing=True))
-    broken = watchdog.broken_audio(_client({"briefing.mp3": 200, "post.mp3": 404}), items)
+    broken = watchdog.broken_audio(_client({"briefing.mp3": 200, "post.mp3": 404}), items, 0)
     assert len(broken) == 1 and "post.mp3" in broken[0] and "404" in broken[0]
+
+
+def test_audio_is_asked_again_only_after_the_pause(tmp_path):
+    """One pause for all the audio that did not answer, and none when all of it did."""
+    items = watchdog.enclosures(_feed(tmp_path, briefing=True))
+    start = time_module.monotonic()
+    assert watchdog.broken_audio(_client({"briefing.mp3": 200, "post.mp3": 200}), items, 1) == []
+    assert time_module.monotonic() - start < 1
+    start = time_module.monotonic()
+    heads: list[str] = []
+    assert watchdog.broken_audio(_site("", {"briefing.mp3": [503, 200], "post.mp3": [503, 200]},
+                                       heads), items, 1) == []
+    assert 1 <= time_module.monotonic() - start < 2
+    assert sorted(heads) == ["briefing.mp3"] * 2 + ["post.mp3"] * 2
 
 
 def _spawn(tmp_path, monkeypatch, exit_status: int) -> Path:
@@ -277,15 +297,20 @@ def _gh(tmp_path, monkeypatch, runs: list[dict] | None) -> None:
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
 
 
-def _site(feed_xml: str, statuses: dict[str, int], heads: list[str]) -> httpx.Client:
+def _site(feed_xml: str, statuses: dict[str, int | list[int]],
+          heads: list[str]) -> httpx.Client:
     """The live site, which a test cannot reach: the feed, and each audio
-    file's status. `heads` records which audio was asked for."""
+    file's status, or a list of the statuses it answers each ask in turn, the
+    last one from then on. `heads` records which audio was asked for."""
     def answer(request: httpx.Request) -> httpx.Response:
         name = request.url.path.rsplit("/", 1)[-1]
         if name == "feed.xml":
             return httpx.Response(200, text=feed_xml)
         heads.append(name)
-        return httpx.Response(statuses[name])
+        status = statuses[name]
+        if isinstance(status, list):
+            status = status[min(heads.count(name), len(status)) - 1]
+        return httpx.Response(status)
     return httpx.Client(transport=httpx.MockTransport(answer))
 
 
@@ -316,6 +341,37 @@ def test_a_look_checks_every_episode_only_once_the_runs_have_finished(tmp_path, 
     client = _site(_feed(tmp_path, briefing=True), {"briefing.mp3": 200}, heads)
     verdict, _ = watchdog.look(client, FEED_URL, DAY, EARLY, CFG, DUE)
     assert verdict.action == "wait" and heads == ["briefing.mp3"]
+
+
+# Recheck at once: the pause itself is tested on broken_audio().
+NO_PAUSE = CFG.model_copy(update={"audio_recheck_seconds": 0})
+
+
+def test_a_look_asks_again_for_audio_that_fails_once(tmp_path, monkeypatch):
+    """On 2026-12-27 one old episode's audio answered 503 once, 19 s after a
+    Pages deploy, and answered 200 before and after: no episode was broken,
+    but the watchdog launched an agent."""
+    _gh(tmp_path, monkeypatch, [{"databaseId": 7, "status": "completed",
+                                 "url": "https://github.com/x/runs/7", "jobs": JOBS_DONE}])
+    heads: list[str] = []
+    client = _site(_feed(tmp_path, briefing=True),
+                   {"briefing.mp3": 200, "post.mp3": [503, 200]}, heads)
+    verdict, _ = watchdog.look(client, FEED_URL, DAY, EARLY, NO_PAUSE, DUE)
+    assert verdict.action == "healthy"
+    # The briefing is asked for by briefing_problem() and by broken_audio().
+    assert sorted(heads) == ["briefing.mp3"] * 2 + ["post.mp3"] * 2
+
+
+def test_a_look_launches_for_audio_that_still_fails_when_asked_again(tmp_path, monkeypatch):
+    _gh(tmp_path, monkeypatch, [{"databaseId": 7, "status": "completed",
+                                 "url": "https://github.com/x/runs/7", "jobs": JOBS_DONE}])
+    heads: list[str] = []
+    client = _site(_feed(tmp_path, briefing=True),
+                   {"briefing.mp3": 200, "post.mp3": [503, 404]}, heads)
+    verdict, _ = watchdog.look(client, FEED_URL, DAY, EARLY, NO_PAUSE, DUE)
+    assert verdict.action == "launch"
+    assert "post.mp3) answers 404" in verdict.reason and "briefing" not in verdict.reason
+    assert heads.count("post.mp3") == 2
 
 
 def test_a_look_without_a_briefing_expected_does_not_ask_for_one(tmp_path, monkeypatch):

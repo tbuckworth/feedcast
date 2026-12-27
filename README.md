@@ -106,7 +106,7 @@ On/off variables count as on when set to `true`, `1` or `yes`. In CI, the `env:`
 | `prediction_markets` | Prediction-market odds on the daily briefing's stories and a segment on big unexplained moves, each market with the sentence of its own rules that says how it resolves, which the email and the transcript give and the audio leaves out (`src/markets.py`) |
 | `news_briefing` | The daily briefing: `enabled`, `lookback_hours`, how many stories the writer reads in full (`full_text_stories`, each capped at `max_article_chars`), how far back it is shown its own editions so as not to repeat them (`recall_days`), its `prompt`, what it covers and leaves out (`coverage`), and its `sources` |
 | `good_news_briefing` | The weekly good-news briefing, an episode of its own: the settings of `news_briefing`, and the `weekday` it comes out (UTC on GitHub) |
-| `watchdog` | When `scripts/watchdog.py` launches an agent: clock times in `timezone` for no run yet (`no_run_after`), a late email or briefing (`late_after`), a run still going (`stop_watching_at`), the agent's deadline (`ready_by`), and `poll_seconds` |
+| `watchdog` | When `scripts/watchdog.py` launches an agent: clock times in `timezone` for no run yet (`no_run_after`), a late email or briefing (`late_after`), a run still going (`stop_watching_at`), the agent's deadline (`ready_by`), `poll_seconds`, and `audio_recheck_seconds`, after which audio that did not answer is asked again |
 
 ## CI
 
