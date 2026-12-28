@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sun, 27 Dec 2026 05:33:55 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 05:33:38 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,42 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-28</title>
+      <description>Daily News Briefing - 2026-12-28
+
+Topics covered:
+- The chip export bill will become law without Donald Trump's name on it
+- The smuggling case behind the bill has produced its first charges against the central company
+- Google DeepMind has joined the cryptography lockdown
+- On capabilities, OpenAI says its AI has proved the stronger form of the Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize Problems
+- On safety research, The Decoder describes an attack called "Poisonless Poisoning." Researchers planted a backdoor during fine-tuning that made a model give risky advice or act deceptively
+- In Serbia, the chemistry professor Radomir Saičić has won the presidency with about eighty-five percent of the vote, according to the election commission
+- In Ecuador, El Niño rains since August have now killed one hundred eight people, the authorities say
+- In the United States, Trump says he will ban remittances to Somalia, claiming without evidence that Somali immigrants send stolen welfare funds to armed groups
+- In technology, TechCrunch reports the Asia-Pacific region is ending the year on high cyber alert
+- Finally, Los Angeles captured three point three billion gallons of stormwater during storms from November thirtieth to December second
+- All eyes now turn to Beijing's response once the chip law takes effect on January second</description>
+      <pubDate>Mon, 28 Dec 2026 05:32:34 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-28</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/882d893562e3_daily_news_briefing_-_2026-12-28.mp3" type="audio/mpeg" length="3241412" />
+      <itunes:duration>00:05:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-28.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Ode to a Wedding</title>
+      <description>Audio version of “Ode to a Wedding” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Sun, 27 Dec 2026 18:22:47 +0000</pubDate>
+      <guid isPermaLink="false">5007e695-11b4-462a-a087-9be4585acbc6</guid>
+      <link>https://www.lesswrong.com/posts/EMu2Wh3pSzjdWKvA3/ode-to-a-wedding</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/2e1a5b445371_ode_to_a_wedding_by_zvi.mp3" type="audio/mpeg" length="2348708" />
+      <itunes:duration>00:04:11</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-27</title>
       <description>Daily News Briefing - 2026-12-27
@@ -1514,26 +1550,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-11-28</title>
-      <description>Daily News Briefing - 2026-11-28
-
-Topics covered:
-- We start with interpretability
-- Jensen Huang's return to Nvidia has a precedent
-- The fight over AI hardware talent has moved to the courts
-- On Ukraine, President Volodymyr Zelensky told the BBC it was "strange" that Trump calls Vladimir Putin a friend
-- In Europe, Belgian authorities have ordered Google to stop building a datacentre near Charleroi
-- Next week Huang testifies on Capitol Hill, where the Intel precedent may now come up as well
-- On the prediction markets, Polymarket's odds that Anthropic announces a Millennium Prize solution by December thirty-first rose from fifty-five to seventy-five percent, and no clear cause was found</description>
-      <pubDate>Sat, 28 Nov 2026 05:32:37 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-28</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/679903ee8872_daily_news_briefing_-_2026-11-28.mp3" type="audio/mpeg" length="3205748" />
-      <itunes:duration>00:05:39</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-28.txt" type="text/plain" />
-    </item>
-    <item>
       <title>ACX: Book Review Contest 2026 Winners</title>
       <description>Audio version of Book Review Contest 2026 Winners from Scott Alexander</description>
       <pubDate>Fri, 27 Nov 2026 20:32:19 +0000</pubDate>
@@ -1542,30 +1558,6 @@ Topics covered:
       <itunes:author>Scott Alexander</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/32a35a15c422_book_review_contest_2026_winners.mp3" type="audio/mpeg" length="5374268" />
       <itunes:duration>00:09:40</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: Astra 6.2’s Brain Gets Smart But Its Head Gets Dumb</title>
-      <description>Audio version of “Astra 6.2’s Brain Gets Smart But Its Head Gets Dumb” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Fri, 27 Nov 2026 13:42:27 +0000</pubDate>
-      <guid isPermaLink="false">e45bc89f-44d9-42de-afbe-6010e971c2ea</guid>
-      <link>https://www.lesswrong.com/posts/RFTWNPhm8jmnmaF5t/astra-6-2-s-brain-gets-smart-but-its-head-gets-dumb</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5170c300e6cc_astra_62s_brain_gets_smart_but_its_head_gets_du.mp3" type="audio/mpeg" length="2211908" />
-      <itunes:duration>00:03:55</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>LW: Human military relevance is more important than economic relevance</title>
-      <description>Audio version of Human military relevance is more important than economic relevance by cousin_it from LessWrong Curated</description>
-      <pubDate>Mon, 23 Nov 2026 18:06:13 +0000</pubDate>
-      <guid isPermaLink="false">MSk9tqAmrmeasFgAZ</guid>
-      <link>https://www.lesswrong.com/posts/MSk9tqAmrmeasFgAZ/human-military-relevance-is-more-important-than-economic</link>
-      <itunes:author>cousin_it</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/23fe68ac750d_human_military_relevance_is_more_important_than_ec.mp3" type="audio/mpeg" length="1223348" />
-      <itunes:duration>00:02:13</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
