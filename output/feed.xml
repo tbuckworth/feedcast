@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Tue, 29 Dec 2026 05:34:39 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 05:37:07 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -284,6 +284,18 @@ Topics covered:
       <itunes:author>Scott Alexander</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/536a87cb69b4_the_hard_problem_of_consciousness_doesnt_correlat.mp3" type="audio/mpeg" length="3765260" />
       <itunes:duration>00:06:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>LW: Dec 20-23, 2026: Business as usual</title>
+      <description>Audio version of Dec 20-23, 2026: Business as usual by Jacob Pfau from LessWrong Curated</description>
+      <pubDate>Wed, 23 Dec 2026 18:22:00 +0000</pubDate>
+      <guid isPermaLink="false">AwcyR5TEF4xHRZRNa</guid>
+      <link>https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual</link>
+      <itunes:author>Jacob Pfau</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/b6b0a28cec6c_dec_20-23_2026_business_as_usual.mp3" type="audio/mpeg" length="8395844" />
+      <itunes:duration>00:14:53</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
