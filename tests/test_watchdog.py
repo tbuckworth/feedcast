@@ -117,12 +117,14 @@ def _feed(tmp_path, *, briefing: bool) -> str:
     config = load_config().podcast
     episodes = [Episode(id="https://www.lesswrong.com/posts/x/post", title="A post",
                         description="", audio_file="post.mp3",
-                        published=datetime(2026, 11, 5, 18, 0, tzinfo=UTC), duration_seconds=60,
+                        published=datetime(2026, 11, 5, 18, 0, tzinfo=UTC),
+                        released=datetime(2026, 11, 5, 18, 0, tzinfo=UTC), duration_seconds=60,
                         audio_bytes=1000)]
     if briefing:
         episodes.insert(0, Episode(id=DUE[0], title="Briefing",
                                    description="", audio_file="briefing.mp3",
                                    published=datetime(2026, 11, 6, 5, 33, tzinfo=UTC),
+                                   released=datetime(2026, 11, 6, 5, 33, tzinfo=UTC),
                                    duration_seconds=300, audio_bytes=3000))
     out = tmp_path / "feed.xml"
     FeedGenerator(config, retention_days=30, title_prefixes={}).generate(episodes, out)

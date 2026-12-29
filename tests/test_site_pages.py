@@ -49,11 +49,13 @@ def site(tmp_path_factory):
                         retention_days=30, title_prefixes={})
     episodes = [
         Episode(id="https://lw/ai188", title="AI #188 & more", description="",
-                audio_file="a_ai.mp3", published=datetime(2026, 10, 2), duration_seconds=420,
+                audio_file="a_ai.mp3", published=datetime(2026, 10, 2),
+                released=datetime(2026, 10, 2), duration_seconds=420,
                 link="https://lw/ai188", author="Zvi"),
         # ffprobe could not read it: no duration.
         Episode(id="news-briefing-2026-10-03", title="Daily News Briefing - 2026-10-03",
                 description="", audio_file="b.mp3", published=datetime(2026, 10, 3),
+                released=datetime(2026, 10, 3),
                 duration_seconds=0, transcript_url=f"{BASE}/transcripts/b.txt"),
     ]
     monitor = FeedMonitor(tmp_path / "posts.db")

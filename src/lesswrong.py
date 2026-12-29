@@ -6,8 +6,9 @@ maths filter (mathiness.py) and full-text recovery (fulltext.py).
 ``posted_at`` says when a LessWrong post was actually written, as opposed to
 curated. The curated feed carries the curation date as its pubDate, and
 curation lags publication by anything from hours to weeks. Both dates are
-wanted, for different jobs: curation decides whether an item is new to us,
-publication is what the email should call the release date.
+wanted, for different jobs: curation decides whether an item is new to us and
+dates its podcast episode (feed.Episode.released), publication is what the
+email should call the release date.
 
 Only the second needs asking the site, and only for LessWrong and Alignment
 Forum links.

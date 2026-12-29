@@ -106,9 +106,9 @@ class FeedEntry:
     # "source"}. Empty for ordinary posts, which are their own source.
     sources: list[dict] = field(default_factory=list)
     # The date the item carried in the feed, which decides whether it is new
-    # to us. Equal to `published` everywhere except LessWrong Curated, where
-    # the feed dates an item by its curation and `published` is corrected to
-    # the real posting date.
+    # to us and dates its podcast episode. Equal to `published` everywhere
+    # except LessWrong Curated, where the feed dates an item by its curation
+    # and `published` is corrected to the real posting date.
     feed_date: Optional[datetime] = None
     # What the writer model was shown and what it wrote (see src/bundle.py).
     # None for verbatim episodes, which involve no writer.
@@ -164,6 +164,18 @@ def stored_author(row: dict) -> str:
     name, which for the per-author feeds is already the person's name.
     """
     return (row.get("author") or "").strip() or row["feed_name"]
+
+
+def stored_feed_date(row: dict) -> datetime | None:
+    """The feed date a row stores; None for rows from before the column.
+
+    Briefings and injected pages store none either. The pipeline writes a
+    full date or nothing, so anything else is a corrupt row and raises.
+    """
+    raw = (row.get("feed_date") or "").strip()
+    if not raw:
+        return None
+    return datetime.fromisoformat(raw)
 
 
 def entry_from_row(row: dict) -> FeedEntry:

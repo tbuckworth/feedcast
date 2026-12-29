@@ -52,10 +52,11 @@ def test_index_page_lists_episodes_and_links_the_feed(tmp_path):
                                           category="Technology"),
                         retention_days=14, title_prefixes={})
     eps = [Episode(id="a", title="On Writing #3", description="", audio_file="a.mp3",
-                   published=datetime(2026, 8, 26), duration_seconds=1500,
+                   published=datetime(2026, 8, 26), released=datetime(2026, 8, 26), duration_seconds=1500,
                    link="https://lw/x", author="Zvi"),
            Episode(id="b", title="Daily News Briefing - 2026-09-02", description="",
-                   audio_file="b.mp3", published=datetime(2026, 9, 2), duration_seconds=300)]
+                   audio_file="b.mp3", published=datetime(2026, 9, 2),
+                   released=datetime(2026, 9, 2), duration_seconds=300)]
     out = tmp_path / "site" / "index.html"
     gen.write_index(eps, out)
     html = out.read_text()
