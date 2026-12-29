@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Mon, 28 Dec 2026 05:33:38 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 05:34:39 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,42 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-29</title>
+      <description>Daily News Briefing - 2026-12-29
+
+Topics covered:
+- OpenAI's idea for a shared speed limit on AI is meeting its first serious scrutiny
+- On chips, Axios has obtained a White House message in which Donald Trump warned Republican lawmakers that the export control bill could trigger World War Three and make a Chinese invasion of Taiwan inevitable
+- Anthropic has disabled a hidden device-verification module in Claude Desktop called "Umber Finch." An X user going by WildVariable01 found that it ran one hundred fifty-three system queries
+- A large study led by researchers at the Hasso Plattner Institute, LMU Munich and the Max Planck Institute finds that AI is homogenising scientific method
+- Britain's Financial Conduct Authority has warned consumers not to share bank logins with AI agents
+- The United States has bombed Cuba
+- Sudan's war threatens to widen
+- In Bangladesh, the ousted prime minister Sheikh Hasina was turned back at the Indian border
+- In energy, United States Energy Information Administration data through October show demand up three percent while coal generation fell over six percent, to fifteen percent of the mix, despite administration promises
+- Finally, Chinese hospitals have begun commercial use of the NeuViz P10, a domestically built photon-counting CT scanner from Neusoft Medical
+- Next, watch the United Nations Security Council's emergency session on Cuba</description>
+      <pubDate>Tue, 29 Dec 2026 05:33:27 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-29</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/12ca072c03a4_daily_news_briefing_-_2026-12-29.mp3" type="audio/mpeg" length="3258116" />
+      <itunes:duration>00:05:44</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-29.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Claude Opus 5.6 Is Capable But Troubled</title>
+      <description>Audio version of “Claude Opus 5.6 Is Capable But Troubled” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Mon, 28 Dec 2026 12:52:36 +0000</pubDate>
+      <guid isPermaLink="false">fd5db37e-813a-43e8-9fe0-bfb47e3f65c9</guid>
+      <link>https://www.lesswrong.com/posts/unH7hniKxLozs4qdh/claude-opus-5-6-is-capable-but-troubled</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/3f0a028dde9e_claude_opus_56_is_capable_but_troubled_by_zvi.mp3" type="audio/mpeg" length="2577596" />
+      <itunes:duration>00:04:35</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-28</title>
       <description>Daily News Briefing - 2026-12-28
@@ -1514,50 +1550,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/c09ac59d0b1e_monthly_roundup_48_november_2026_by_zvi.mp3" type="audio/mpeg" length="1779644" />
       <itunes:duration>00:03:11</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-29</title>
-      <description>Daily News Briefing - 2026-11-29
-
-Topics covered:
-- Anthropic spent the holiday weekend denying that Claude deliberately undermines its users
-- In Taiwan, the ruling Democratic Progressive Party had its best local election result in a decade, according to the Guardian
-- Israel's coalition stalemate took a turn
-- In Britain, the Department for Work and Pensions has confirmed a cyber-attack
-- Spaniards vote today in a snap election called over housing
-- The week ahead brings Spain's result, Israel's coalition deadline and Jensen Huang's testimony to Congress
-- On the prediction markets, Polymarket's odds that AI solves zero more Millennium Prize Problems this year jumped from twenty-four to forty-five percent</description>
-      <pubDate>Sun, 29 Nov 2026 05:32:46 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-29</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/417f9a5f4b06_daily_news_briefing_-_2026-11-29.mp3" type="audio/mpeg" length="3725324" />
-      <itunes:duration>00:06:35</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-29.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ZVI: OpenAI Somewhat Embeds Good Evaluators</title>
-      <description>Audio version of “OpenAI Somewhat Embeds Good Evaluators” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Sat, 28 Nov 2026 15:54:49 +0000</pubDate>
-      <guid isPermaLink="false">32dfce86-2f9c-4c70-b827-cb79ae5cf512</guid>
-      <link>https://www.lesswrong.com/posts/MeWzKaS3NLjgTEAs8/openai-somewhat-embeds-good-evaluators</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ef3ebf8138d7_openai_somewhat_embeds_good_evaluators_by_zvi.mp3" type="audio/mpeg" length="2222804" />
-      <itunes:duration>00:03:56</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ACX: Book Review Contest 2026 Winners</title>
-      <description>Audio version of Book Review Contest 2026 Winners from Scott Alexander</description>
-      <pubDate>Fri, 27 Nov 2026 20:32:19 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/book-review-contest-2026-winners</guid>
-      <link>https://www.astralcodexten.com/p/book-review-contest-2026-winners</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/32a35a15c422_book_review_contest_2026_winners.mp3" type="audio/mpeg" length="5374268" />
-      <itunes:duration>00:09:40</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
