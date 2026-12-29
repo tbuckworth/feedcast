@@ -17,9 +17,9 @@ from src.config import CONFIG_PATH
 from src.email_report import ReportEpisode, RunReport, build_html, build_text
 from src.lesswrong import _parse, lesswrong_post_id, posted_at
 from src.main import _correct_publication_dates
-from src.monitor import FeedEntry
-from src.run_report import build_run_report, stored_feed_date, surfaced_date
-from tests.conftest import item, rss
+from src.monitor import FeedEntry, stored_feed_date
+from src.run_report import build_run_report, surfaced_date
+from tests.conftest import item, needs_ffmpeg, rss, silent_mp3
 
 
 def _lesswrong_answers(monkeypatch, answer) -> None:
@@ -199,3 +199,57 @@ class TestCrossFeedDuplicates:
         again = m.fetch_feed(self._xml("rA6pqn6kz8NvHyznT", 1),
                              "LessWrong Curated", max_age_hours=48)
         assert again == []
+
+
+class TestPodcastFeedDatesByArrival:
+    """The podcast feed dates a post by when it reached the feed, not when it was written.
+
+    On 29 Dec 2026 "Dec 20-23, 2026: Business as usual" (posted 23 Dec,
+    curated 29 Dec) went out in the feed dated 23 Dec. Pocket Casts listed it
+    18th, under six days of episodes already heard, and Titus could not find
+    it. The email keeps the posting date, with "in feed" beside it.
+    """
+
+    ROWS = [
+        # (id, feed, published, feed_date): the morning's feed, newest first.
+        ("news-briefing-2026-12-29", "Daily News Briefing", "2026-12-29T05:33:27", ""),
+        ("AwcyR5TEF4xHRZRNa", "LessWrong Curated", "2026-12-23T18:22:00", "2026-12-29T00:54:13"),
+        ("https://lw/opus56", "Zvi Mowshowitz", "2026-12-28T12:52:36", "2026-12-28T12:52:36"),
+        ("https://lw/torture", "Zvi Mowshowitz", "2026-12-23T22:13:02", "2026-12-23T22:13:02"),
+    ]
+
+    @needs_ffmpeg
+    def test_a_late_curation_is_listed_and_dated_as_new(self, tmp_path):
+        import xml.etree.ElementTree as ET
+
+        from src.config import PodcastMetaConfig
+        from src.feed import FeedGenerator, episode_id
+
+        audio = tmp_path / "audio"
+        audio.mkdir()
+        rows = []
+        for entry_id, feed, published, feed_date in self.ROWS:
+            (audio / f"{episode_id(entry_id)}.mp3").write_bytes(silent_mp3())
+            rows.append({"id": entry_id, "title": entry_id, "feed_name": feed, "author": "",
+                         "audio_file": f"{episode_id(entry_id)}.mp3", "published": published,
+                         "feed_date": feed_date, "link": None, "content": ""})
+        gen = FeedGenerator(PodcastMetaConfig(
+            title="T", description="D", author="A", email="e@e.com", language="en",
+            base_url="https://x.test/pod", category="Technology"),
+            retention_days=30, title_prefixes={})
+        episodes = gen.load_episodes_from_db(rows, audio)
+        gen.generate(episodes, tmp_path / "feed.xml")
+        gen.write_index(episodes, tmp_path / "index.html")
+
+        items = ET.parse(tmp_path / "feed.xml").getroot().find("channel").findall("item")
+        assert [i.findtext("guid") for i in items] == [r[0] for r in self.ROWS]
+        listed = {i.findtext("guid"): i.findtext("pubDate") for i in items}
+        assert listed["AwcyR5TEF4xHRZRNa"] == "Tue, 29 Dec 2026 00:54:13 +0000"
+        assert listed["https://lw/opus56"] == "Mon, 28 Dec 2026 12:52:36 +0000"
+        # The index lists the episodes in the feed's order.
+        index = (tmp_path / "index.html").read_text()
+        at = [index.index(f"{r[0]}</a>") for r in self.ROWS]
+        assert at == sorted(at)
+        # The email and the episode pages still give the date it was written.
+        lw = next(e for e in episodes if e.id == "AwcyR5TEF4xHRZRNa")
+        assert lw.published == datetime(2026, 12, 23, 18, 22)

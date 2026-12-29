@@ -13,7 +13,7 @@ from .briefing_kinds import briefing_kind
 from .email_report import LinkedPost, MarketNote, ReportEpisode, RunReport
 from .feed import Episode, audio_url, episode_page_url, feed_url
 from .mathiness import MathsVerdict
-from .monitor import FeedEntry, stored_author, stored_json
+from .monitor import FeedEntry, stored_author, stored_feed_date, stored_json
 
 # How far a post's feed date must be from its posting date before the email
 # gives both: an hour's lag between posting and curation is noise.
@@ -30,18 +30,6 @@ def surfaced_date(feed_date: datetime | None, published: datetime | None) -> dat
     if published and abs(feed_date - published) < FEED_DATE_LAG:
         return None
     return feed_date
-
-
-def stored_feed_date(row: dict) -> datetime | None:
-    """The feed date a row stores; None for rows from before the column.
-
-    The pipeline writes a full date or nothing, so anything else is a corrupt
-    row and raises.
-    """
-    raw = (row.get("feed_date") or "").strip()
-    if not raw:
-        return None
-    return datetime.fromisoformat(raw)
 
 
 def json_dict(row: dict, column: str) -> dict | None:

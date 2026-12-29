@@ -552,9 +552,11 @@ class TestGenerateFeedForCrawlers:
         eps = [
             Episode(id="news-briefing-2026-09-15", title="Briefing", description="",
                     audio_file="b.mp3", published=datetime(2026, 9, 15, 4, 34),
+                    released=datetime(2026, 9, 15, 4, 34),
                     duration_seconds=308, audio_bytes=2927229),
             Episode(id="https://www.astralcodexten.com/p/king-ludd", title="King Ludd",
                     description="", audio_file="k.mp3", published=datetime(2026, 9, 14),
+                    released=datetime(2026, 9, 14),
                     duration_seconds=1216, link="https://www.astralcodexten.com/p/king-ludd"),
         ]
         out = tmp_path / "feed.xml"

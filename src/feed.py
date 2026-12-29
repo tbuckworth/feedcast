@@ -11,7 +11,8 @@ from typing import Optional
 
 from .briefing_kinds import is_briefing
 from .config import PodcastMetaConfig
-from .monitor import episode_id, stored_author, title_without_byline, transcript_path
+from .monitor import (episode_id, stored_author, stored_feed_date, title_without_byline,
+                      transcript_path)
 
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -95,7 +96,13 @@ class Episode:
     title: str
     description: str
     audio_file: str
+    # When the post was written, which the email and the episode pages give.
     published: datetime
+    # When it reached its source feed, which the podcast feed dates and orders
+    # it by: `published`, except for a post LessWrong curated days or weeks
+    # after it was posted. Dated by its posting, such a post sits in podcast
+    # apps below episodes already heard, where nobody finds it.
+    released: datetime
     duration_seconds: int
     link: Optional[str] = None
     transcript_url: Optional[str] = None
@@ -109,6 +116,11 @@ class Episode:
     def listed_title(self) -> str:
         """The title as the feed and the index list it (`prefixed_title`)."""
         return prefixed_title(self.title, self.prefix, self.author)
+
+
+def newest_first(episodes: list[Episode]) -> list[Episode]:
+    """The episodes in the order the feed and the index list them."""
+    return sorted(episodes, key=lambda e: e.released, reverse=True)
 
 
 def source_prefix(entry_id: str, feed_name: str, prefixes: dict[str, str]) -> str:
@@ -218,7 +230,7 @@ class FeedGenerator:
         """
         c = self.config
         rows = []
-        for ep in sorted(episodes, key=lambda e: e.published, reverse=True):
+        for ep in newest_first(episodes):
             src = (f'<a href="{escape(ep.link, quote=True)}">source</a>' if ep.link else "")
             meta = _meta_line(f"{ep.published:{_DATE}}", f"{_minutes(ep.duration_seconds)} min",
                               escape(ep.author), src)
@@ -355,12 +367,12 @@ class FeedGenerator:
         category.set("text", self.config.category)
 
         # Add episodes
-        for episode in sorted(episodes, key=lambda e: e.published, reverse=True):
+        for episode in newest_first(episodes):
             item = ET.SubElement(channel, "item")
 
             ET.SubElement(item, "title").text = episode.listed_title
             ET.SubElement(item, "description").text = episode.description
-            ET.SubElement(item, "pubDate").text = self._format_rfc822(episode.published)
+            ET.SubElement(item, "pubDate").text = self._format_rfc822(episode.released)
             # Briefing and LessWrong ids are not URLs; RSS says a guid is a
             # permalink unless it says otherwise, and validators flag it.
             guid = ET.SubElement(item, "guid")
@@ -451,6 +463,7 @@ class FeedGenerator:
                     description=description,
                     audio_file=audio_file,
                     published=published,
+                    released=stored_feed_date(entry) or published,
                     duration_seconds=duration,
                     link=entry.get("link"),
                     transcript_url=transcript,

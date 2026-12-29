@@ -118,8 +118,8 @@ class TestEpisodePages:
 
     def _ep(self, entry_id="sum-1"):
         return Episode(id=entry_id, title="AI #188", description="", audio_file="x_ai.mp3",
-                       published=datetime(2026, 10, 2), duration_seconds=420,
-                       link="https://lw/ai188", author="Zvi")
+                       published=datetime(2026, 10, 2), released=datetime(2026, 10, 2),
+                       duration_seconds=420, link="https://lw/ai188", author="Zvi")
 
     def test_pending_page_promises_audio_and_ready_page_plays_it(self, monitor, tmp_path):
         gen, pages = _gen(), tmp_path / "episodes"

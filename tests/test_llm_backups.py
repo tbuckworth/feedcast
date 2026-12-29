@@ -270,7 +270,8 @@ def test_the_writer_survives_the_database_into_the_report(tmp_path):
                       author="Feedcast Bot", feed_name="Daily News Briefing", writer=writer)
     monitor.mark_processed(entry, "b.mp3", content="Today.")
     episode = Episode(id=entry.id, title=entry.title, description="", audio_file="b.mp3",
-                      published=entry.published, duration_seconds=300)
+                      published=entry.published, released=entry.published,
+                      duration_seconds=300)
     report = build_run_report([episode], monitor.get_processed_entries(), {entry.id}, [],
                               "https://f")
     assert report.episodes[0].writer == writer
