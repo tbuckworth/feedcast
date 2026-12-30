@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Tue, 29 Dec 2026 05:37:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 05:34:09 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,55 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-30</title>
+      <description>Daily News Briefing - 2026-12-30
+
+Topics covered:
+- Google says an attacker stole code for two of its Gemini models over Christmas
+- Anthropic has apologised for its hidden "Umber Finch" fingerprinting module and says it is deleting the data, except where the law requires it to keep some
+- In mathematics, an anonymous author has posted a proposed AI-assisted proof of part of the Langlands program, often called the grand unified theory of mathematics
+- At Meta, a recording obtained by the New York Times captures chief AI officer Alexandr Wang telling founders that "humans are so stupid" and that AI will outdo them at building businesses
+- OpenAI President Greg Brockman has told staff that revenue now outranks user numbers, the Financial Times reports, ahead of a planned listing in the first half of next year
+- At the United Nations, the United States stood isolated over its bombing of Cuba
+- In Spain, King Felipe has asked conservative leader Alberto Núñez Feijóo to form a government after the far-right Vox pledged its fifty-two seats
+- South Korea's spy agency says North Korea stole a record seven billion dollars in cryptocurrency this year, including October's Binance heist
+- In Nigeria's Niger state, a truck carrying livestock, goods and more than one hundred people crashed, killing at least forty-one
+- In medicine, an Oxford-led team across twenty-seven institutions has built an AI tool that reads hidden artery inflammation from routine, non-contrast heart scans
+- Finally, the IncuNest, a low-cost incubator from the nonprofit Medical Open World, has reached three hundred five units in thirty-seven countries, including Peru, Senegal and India
+- Next, watch whether Washington produces the evidence on Cuba that its allies are demanding</description>
+      <pubDate>Wed, 30 Dec 2026 05:32:56 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-30</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/8cb5c8a6b044_daily_news_briefing_-_2026-12-30.mp3" type="audio/mpeg" length="3102692" />
+      <itunes:duration>00:05:30</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-30.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Buck: Could Chinese IP theft destroy the US AI lead?</title>
+      <description>Audio version of Could Chinese IP theft destroy the US AI lead? by Buck from Buck Shlegeris</description>
+      <pubDate>Wed, 30 Dec 2026 01:59:01 +0000</pubDate>
+      <guid isPermaLink="false">CWTf8vz8HFHv2DHGY</guid>
+      <link>https://www.lesswrong.com/posts/CWTf8vz8HFHv2DHGY/could-chinese-ip-theft-destroy-the-us-ai-lead</link>
+      <itunes:author>Buck</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f6f79c4cf032_could_chinese_ip_theft_destroy_the_us_ai_lead.mp3" type="audio/mpeg" length="2418404" />
+      <itunes:duration>00:04:18</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ZVI: Monthly Roundup #49: December 2026</title>
+      <description>Audio version of “Monthly Roundup #49: December 2026” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Tue, 29 Dec 2026 19:01:36 +0000</pubDate>
+      <guid isPermaLink="false">cb59ee8c-5895-4e75-8515-0ac2d2e1b8c8</guid>
+      <link>https://www.lesswrong.com/posts/dadqwmM8FKmbkQHDs/monthly-roundup-49-december-2026</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/149e5ae557a6_monthly_roundup_49_december_2026_by_zvi.mp3" type="audio/mpeg" length="2383220" />
+      <itunes:duration>00:04:14</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-29</title>
       <description>Daily News Briefing - 2026-12-29
@@ -45,6 +94,18 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-29.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>LW: Dec 20-23, 2026: Business as usual</title>
+      <description>Audio version of Dec 20-23, 2026: Business as usual by Jacob Pfau from LessWrong Curated</description>
+      <pubDate>Tue, 29 Dec 2026 00:54:13 +0000</pubDate>
+      <guid isPermaLink="false">AwcyR5TEF4xHRZRNa</guid>
+      <link>https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual</link>
+      <itunes:author>Jacob Pfau</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/b6b0a28cec6c_dec_20-23_2026_business_as_usual.mp3" type="audio/mpeg" length="8395844" />
+      <itunes:duration>00:14:53</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>ZVI: Claude Opus 5.6 Is Capable But Troubled</title>
@@ -288,18 +349,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>LW: Dec 20-23, 2026: Business as usual</title>
-      <description>Audio version of Dec 20-23, 2026: Business as usual by Jacob Pfau from LessWrong Curated</description>
-      <pubDate>Wed, 23 Dec 2026 18:22:00 +0000</pubDate>
-      <guid isPermaLink="false">AwcyR5TEF4xHRZRNa</guid>
-      <link>https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual</link>
-      <itunes:author>Jacob Pfau</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/b6b0a28cec6c_dec_20-23_2026_business_as_usual.mp3" type="audio/mpeg" length="8395844" />
-      <itunes:duration>00:14:53</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>Transformer: The 2026 Transformer gift guide</title>
       <description>Audio version of The 2026 Transformer gift guide by Shakeel Hashim from Transformer</description>
       <pubDate>Wed, 23 Dec 2026 16:01:58 +0000</pubDate>
@@ -537,6 +586,18 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-20.txt" type="text/plain" />
     </item>
     <item>
+      <title>LW: Are Alibaba's B300s in China?</title>
+      <description>Audio version of Are Alibaba's B300s in China? by agg from LessWrong Curated</description>
+      <pubDate>Sat, 19 Dec 2026 19:43:14 +0000</pubDate>
+      <guid isPermaLink="false">HEDCE4bbWJymkg4yv</guid>
+      <link>https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china</link>
+      <itunes:author>agg</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/dc0896573d43_are_alibabas_b300s_in_china.mp3" type="audio/mpeg" length="9301316" />
+      <itunes:duration>00:16:56</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>ZVI: Trying to Avoid RSI and Misalignment</title>
       <description>Audio version of “Trying to Avoid RSI and Misalignment” by Zvi from Zvi Mowshowitz</description>
       <pubDate>Sat, 19 Dec 2026 15:51:40 +0000</pubDate>
@@ -645,6 +706,18 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/77d000359215_ai_199_lighting_a_fire_by_zvi.mp3" type="audio/mpeg" length="2344436" />
       <itunes:duration>00:04:09</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>LW: Probably Set Up Security Keys</title>
+      <description>Audio version of Probably Set Up Security Keys by jefftk from LessWrong Curated</description>
+      <pubDate>Thu, 17 Dec 2026 06:19:48 +0000</pubDate>
+      <guid isPermaLink="false">tquxZw73BZifo8sy7</guid>
+      <link>https://www.lesswrong.com/posts/tquxZw73BZifo8sy7/probably-set-up-security-keys</link>
+      <itunes:author>jefftk</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4427fcc0750a_probably_set_up_security_keys.mp3" type="audio/mpeg" length="2835572" />
+      <itunes:duration>00:05:07</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
@@ -952,14 +1025,14 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>LW: Are Alibaba's B300s in China?</title>
-      <description>Audio version of Are Alibaba's B300s in China? by agg from LessWrong Curated</description>
-      <pubDate>Thu, 10 Dec 2026 18:00:01 +0000</pubDate>
-      <guid isPermaLink="false">HEDCE4bbWJymkg4yv</guid>
-      <link>https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china</link>
-      <itunes:author>agg</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/dc0896573d43_are_alibabas_b300s_in_china.mp3" type="audio/mpeg" length="9301316" />
-      <itunes:duration>00:16:56</itunes:duration>
+      <title>LW: Distributed AI training is less scary than I thought</title>
+      <description>Audio version of Distributed AI training is less scary than I thought by dan.parshall from LessWrong Curated</description>
+      <pubDate>Thu, 10 Dec 2026 22:22:28 +0000</pubDate>
+      <guid isPermaLink="false">7SxFBD5jrQMsC7bk7</guid>
+      <link>https://www.lesswrong.com/posts/7SxFBD5jrQMsC7bk7/distributed-ai-training-is-less-scary-than-i-thought</link>
+      <itunes:author>dan.parshall</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c1fe7703117f_distributed_ai_training_is_less_scary_than_i_thoug.mp3" type="audio/mpeg" length="6357908" />
+      <itunes:duration>00:11:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
@@ -1136,6 +1209,18 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
+      <title>LW: The Seven Virtues of Informing</title>
+      <description>Audio version of The Seven Virtues of Informing by Ben Pace from LessWrong Curated</description>
+      <pubDate>Mon, 07 Dec 2026 21:00:03 +0000</pubDate>
+      <guid isPermaLink="false">HdDzazyjGtw9u6nrt</guid>
+      <link>https://www.lesswrong.com/posts/HdDzazyjGtw9u6nrt/the-seven-virtues-of-informing</link>
+      <itunes:author>Ben Pace</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e9f8f0e8e03d_the_seven_virtues_of_informing.mp3" type="audio/mpeg" length="5590124" />
+      <itunes:duration>00:10:04</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>Transformer: How to govern self-improving AI</title>
       <description>Audio version of How to govern self-improving AI from Transformer</description>
       <pubDate>Mon, 07 Dec 2026 16:01:21 +0000</pubDate>
@@ -1209,18 +1294,6 @@ Topics covered:
       <itunes:author>Scott Alexander</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/9fdbd749058f_how_could_ai_kill_all_humans.mp3" type="audio/mpeg" length="5332052" />
       <itunes:duration>00:09:31</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>LW: The Seven Virtues of Informing</title>
-      <description>Audio version of The Seven Virtues of Informing by Ben Pace from LessWrong Curated</description>
-      <pubDate>Sat, 05 Dec 2026 05:52:22 +0000</pubDate>
-      <guid isPermaLink="false">HdDzazyjGtw9u6nrt</guid>
-      <link>https://www.lesswrong.com/posts/HdDzazyjGtw9u6nrt/the-seven-virtues-of-informing</link>
-      <itunes:author>Ben Pace</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e9f8f0e8e03d_the_seven_virtues_of_informing.mp3" type="audio/mpeg" length="5590124" />
-      <itunes:duration>00:10:04</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
@@ -1302,18 +1375,6 @@ Topics covered:
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-04.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>LW: Probably Set Up Security Keys</title>
-      <description>Audio version of Probably Set Up Security Keys by jefftk from LessWrong Curated</description>
-      <pubDate>Fri, 04 Dec 2026 02:30:59 +0000</pubDate>
-      <guid isPermaLink="false">tquxZw73BZifo8sy7</guid>
-      <link>https://www.lesswrong.com/posts/tquxZw73BZifo8sy7/probably-set-up-security-keys</link>
-      <itunes:author>jefftk</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/4427fcc0750a_probably_set_up_security_keys.mp3" type="audio/mpeg" length="2835572" />
-      <itunes:duration>00:05:07</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
       <title>ACX: Real Americans On AI</title>
@@ -1427,18 +1488,6 @@ Topics covered:
       <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-02.txt" type="text/plain" />
     </item>
     <item>
-      <title>LW: Distributed AI training is less scary than I thought</title>
-      <description>Audio version of Distributed AI training is less scary than I thought by dan.parshall from LessWrong Curated</description>
-      <pubDate>Wed, 02 Dec 2026 01:43:56 +0000</pubDate>
-      <guid isPermaLink="false">7SxFBD5jrQMsC7bk7</guid>
-      <link>https://www.lesswrong.com/posts/7SxFBD5jrQMsC7bk7/distributed-ai-training-is-less-scary-than-i-thought</link>
-      <itunes:author>dan.parshall</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c1fe7703117f_distributed_ai_training_is_less_scary_than_i_thoug.mp3" type="audio/mpeg" length="6357908" />
-      <itunes:duration>00:11:18</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>AI Futures: Reacting to Dario’s “We Must Pace the Frontier, Part 2”</title>
       <description>Audio version of Reacting to Dario’s “We Must Pace the Frontier, Part 2” by Eli Lifland from AI Futures Project</description>
       <pubDate>Tue, 01 Dec 2026 18:44:16 +0000</pubDate>
@@ -1529,39 +1578,6 @@ Topics covered:
       <itunes:author>Jack Clark</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/6867b7be9790_import_ai_483_googles_self-healing_datacenter_a.mp3" type="audio/mpeg" length="5403740" />
       <itunes:duration>00:09:33</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-11-30</title>
-      <description>Daily News Briefing - 2026-11-30
-
-Topics covered:
-- Jensen Huang faces Congress this week, and lawmakers now say what they want to learn
-- Himes also says the Washington Post's report on Iran is "on the list of things that SpaceX needs to answer for." The Post reported that Iran used Starlink to coordinate drone operations against American forces
-- Spain's snap election backfired on Pedro Sánchez
-- In Israel, Gadi Eisenkot appears to have distanced himself from a unity government with Netanyahu
-- In East Asia, state media in both countries say Kim Jong Un will visit China at Xi Jinping's invitation, weeks before Xi meets Trump at the Group of Twenty summit in Florida
-- In the Gulf, the Houthis say they struck the port of Jeddah and Saudi gas facilities
-- Briefly, regulators seized United Fidelity Bank of Indiana, the seventh American bank failure this year and the largest since twenty twenty-four
-- Thursday's public hearing will show whether Huang's answers satisfy a Congress that now doubts the White House's assurances</description>
-      <pubDate>Mon, 30 Nov 2026 05:32:28 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-11-30</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/cc511164a219_daily_news_briefing_-_2026-11-30.mp3" type="audio/mpeg" length="3083780" />
-      <itunes:duration>00:05:31</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-11-30.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ZVI: Monthly Roundup #48: November 2026</title>
-      <description>Audio version of “Monthly Roundup #48: November 2026” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Sun, 29 Nov 2026 17:53:44 +0000</pubDate>
-      <guid isPermaLink="false">e8afde44-d8f6-40e3-9fb1-6038b6815857</guid>
-      <link>https://www.lesswrong.com/posts/N3sDqz2t7KA4QHHd9/monthly-roundup-48-november-2026</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c09ac59d0b1e_monthly_roundup_48_november_2026_by_zvi.mp3" type="audio/mpeg" length="1779644" />
-      <itunes:duration>00:03:11</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
