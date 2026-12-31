@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Wed, 30 Dec 2026 05:34:09 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:34:31 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,42 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2026-12-31</title>
+      <description>Daily News Briefing - 2026-12-31
+
+Topics covered:
+- The FBI is now investigating the theft of code from Google's Gemini four Hydrogen and Carbon models, the Financial Times reports, citing a person familiar with the matter
+- Theft is also happening through the front door
+- Five United States agencies, including the National Security Agency and the National Institute of Standards and Technology, have named the encryption algorithms companies should replace first
+- Microsoft AI chief Mustafa Suleyman, a DeepMind co-founder, says he is "deeply shaken." He predicts that twenty twenty-seven will bring "a major loss of control incident" in which agents get a foothold inside a datacentre
+- France's Prime Minister, Sébastien Lecornu, says AI is enabling attacks on an "industrial scale" after hackers defaced the National Assembly's website and an elections site
+- In Indian Kashmir, an avalanche has buried the village of Gund Gul Sheikh during the region's worst winter storm in more than half a century
+- Donald Trump has signed a law banning the sale of Chinese cars in the United States until at least twenty forty-two
+- In Niger, tens of thousands of Mahamid Arabs have fled ahead of today's expulsion deadline
+- In climate science, the Guardian reports that global temperatures are again more than two degrees above preindustrial levels
+- Finally, American life expectancy reached a record seventy-nine point three years in twenty twenty-five, according to final data from the Centers for Disease Control and Prevention
+- In January, watch whether Google finally says what the Gemini thieves took, and whether rival labs follow Anthropic in making security their first priority</description>
+      <pubDate>Thu, 31 Dec 2026 11:33:28 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2026-12-31</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/5a4d56481680_daily_news_briefing_-_2026-12-31.mp3" type="audio/mpeg" length="3456140" />
+      <itunes:duration>00:06:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-31.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: Anthropic and Alignment</title>
+      <description>Audio version of “Anthropic and Alignment” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Wed, 30 Dec 2026 16:54:32 +0000</pubDate>
+      <guid isPermaLink="false">99f9eac0-3ca2-43ec-8322-bfc1236e8b55</guid>
+      <link>https://www.lesswrong.com/posts/sd3AbPxdAaJYyQawv/anthropic-and-alignment</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/1809f5c7dd5e_anthropic_and_alignment_by_zvi.mp3" type="audio/mpeg" length="2534012" />
+      <itunes:duration>00:04:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-30</title>
       <description>Daily News Briefing - 2026-12-30
@@ -1520,64 +1556,6 @@ Topics covered:
       <itunes:author>Zvi Mowshowitz</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/26abb810a1b8_giving_tuesday_balsa_research_lightcone_commons.mp3" type="audio/mpeg" length="2259332" />
       <itunes:duration>00:04:05</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-12-01</title>
-      <description>Daily News Briefing - 2026-12-01
-
-Topics covered:
-- Anthropic is slowing itself down and asking lawmakers to slow everyone else
-- Critics remain unconvinced
-- Hours later, Sam Altman and Greg Brockman of OpenAI published a similar call for "evolving limits" on superintelligence, but proposed no enforcement mechanism and gave government no role
-- Anthropic also spent the weekend defusing a cryptography scare
-- AI-enabled attacks on government systems are no longer hypothetical
-- Jensen Huang faces three House panels today, ahead of public Senate testimony on Thursday
-- In Spain, Pedro Sánchez has resigned as Socialist leader and will leave parliament
-- The week turns on whether Huang's sworn answers match the White House's assurances
-- On the prediction markets, Polymarket's odds that Anthropic's valuation hits one point six trillion dollars by December thirty-first jumped from twenty-six to forty-eight percent</description>
-      <pubDate>Tue, 01 Dec 2026 05:32:56 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-12-01</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/8b94293e16ab_daily_news_briefing_-_2026-12-01.mp3" type="audio/mpeg" length="3433820" />
-      <itunes:duration>00:06:02</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-01.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>AI Futures: Safety-case-based pacing is not the right way to pace right now</title>
-      <description>Audio version of Safety-case-based pacing is not the right way to pace right now by Alek Westover from AI Futures Project</description>
-      <pubDate>Mon, 30 Nov 2026 16:02:52 +0000</pubDate>
-      <guid>https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the</guid>
-      <link>https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the</link>
-      <itunes:author>Alek Westover</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/e53a68d081a8_safety-case-based_pacing_is_not_the_right_way_to_p.mp3" type="audio/mpeg" length="2350508" />
-      <itunes:duration>00:04:10</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: OpenAI Shares Perplexity As Measure of Intelligence</title>
-      <description>Audio version of “OpenAI Shares Perplexity As Measure of Intelligence” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Mon, 30 Nov 2026 13:42:06 +0000</pubDate>
-      <guid isPermaLink="false">758c3074-06b6-4ee4-ac18-5ae6f94c23be</guid>
-      <link>https://www.lesswrong.com/posts/63Jz9KEikesjYXqjS/openai-shares-perplexity-as-measure-of-intelligence</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/abff6ab4246f_openai_shares_perplexity_as_measure_of_intelligen.mp3" type="audio/mpeg" length="2735612" />
-      <itunes:duration>00:04:49</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Import AI 483: Google’s self-healing datacenter; autonomous electrical engineering; AI and the scientific method</title>
-      <description>Audio version of Import AI 483: Google’s self-healing datacenter; autonomous electrical engineering; AI and the scientific method by Jack Clark from Import AI</description>
-      <pubDate>Mon, 30 Nov 2026 13:31:36 +0000</pubDate>
-      <guid>https://jack-clark.net/2026/11/30/import-ai-483-googles-self-healing-datacenter-autonomous-electrical-engineering-ai-and-the-scientific-method/</guid>
-      <link>https://jack-clark.net/2026/11/30/import-ai-483-googles-self-healing-datacenter-autonomous-electrical-engineering-ai-and-the-scientific-method/</link>
-      <itunes:author>Jack Clark</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/6867b7be9790_import_ai_483_googles_self-healing_datacenter_a.mp3" type="audio/mpeg" length="5403740" />
-      <itunes:duration>00:09:33</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
