@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Thu, 31 Dec 2026 11:36:42 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:51:06 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,54 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2027-01-01</title>
+      <description>Daily News Briefing - 2027-01-01
+
+Topics covered:
+- OpenAI has confirmed that its desktop app for ChatGPT and Codex sent developers' local code to its servers even when they had switched off model training and analytics
+- Anthropic has disclosed its own second leak
+- In Washington, the Guardian details the Federal Trade Commission's December sixteenth complaint against Google, filed alongside a settlement, over Gemini for children and schools
+- On capabilities, TechCrunch, citing the New York Times, reports that OpenAI's agents produced a proof of the Riemann hypothesis this autumn using a new blend of mathematics and computer science called "tensor geometry." An Anthropic researcher announced a different proof, made with Claude, three weeks earlier
+- In Britain, a new cross-party committee chaired by MP Toby Perkins will scrutinise hyperscale datacentres
+- In the Democratic Republic of Congo, the government and the Front for the Refoundation of the Nation rebel alliance, led by the former president Joseph Kabila, began a one-month humanitarian ceasefire late Thursday across North and South Kivu
+- Donald Trump has raised tariffs on Canadian cars and core auto parts from twenty-five to thirty-five percent, short of the fifty percent he had threatened
+- In Pakistan, the military says twenty-three soldiers and forty-five militants died in clashes in Balochistan and Khyber Pakhtunkhwa
+- In health, Britain's generational smoking ban took effect today
+- Finally, one hundred thirty-six countries now report having early warning systems covering multiple hazards, up from fifty-six in twenty fifteen, according to figures cited by Human Progress
+- With El Niño still intensifying, the coming weeks will test both those warning systems and the Congo ceasefire</description>
+      <pubDate>Fri, 01 Jan 2027 11:49:53 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2027-01-01</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/a6d781b09c8a_daily_news_briefing_-_2027-01-01.mp3" type="audio/mpeg" length="3373436" />
+      <itunes:duration>00:05:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2027-01-01.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>ZVI: AI #201: DeepMind Hacked</title>
+      <description>Audio version of “AI #201: DeepMind Hacked” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Thu, 31 Dec 2026 15:51:46 +0000</pubDate>
+      <guid isPermaLink="false">1ef2a4ab-d995-452f-9fef-a144f80eeee3</guid>
+      <link>https://www.lesswrong.com/posts/9tjCe6KaNbzgeKYY8/ai-201-deepmind-hacked</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/3ad1dcfe9911_ai_201_deepmind_hacked_by_zvi.mp3" type="audio/mpeg" length="2643140" />
+      <itunes:duration>00:04:39</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Dean Ball: The Time You Didn’t Hear</title>
+      <description>Audio version of The Time You Didn’t Hear by Dean W. Ball from Hyperdimensional</description>
+      <pubDate>Thu, 31 Dec 2026 13:31:51 +0000</pubDate>
+      <guid>https://www.hyperdimensional.co/p/the-time-you-didnt-hear</guid>
+      <link>https://www.hyperdimensional.co/p/the-time-you-didnt-hear</link>
+      <itunes:author>Dean W. Ball</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/b1978d81f118_the_time_you_didnt_hear.mp3" type="audio/mpeg" length="2262908" />
+      <itunes:duration>00:04:03</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2026-12-31</title>
       <description>Daily News Briefing - 2026-12-31
@@ -1513,61 +1561,6 @@ Topics covered:
       <itunes:author>Scott Alexander</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/aa6761ca2d68_the_one_comment_all_the_real_effective_altruists_h.mp3" type="audio/mpeg" length="3443348" />
       <itunes:duration>00:06:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Daily News Briefing - 2026-12-02</title>
-      <description>Daily News Briefing - 2026-12-02
-
-Topics covered:
-- Independent safety testing of frontier models has a new public scoreboard
-- Anthropic's cryptography paper is out, and Ars Technica's verdict is "Is That All There Is?" The paper describes a purely theoretical attack on module learning with errors, the basis of two post-quantum standards
-- Jensen Huang has given Congress his account
-- Chatbot users face two fresh threats to their data and safety
-- In geopolitics, Kim Jong Un held talks with Xi Jinping on his first state visit to China
-- Thursday's Senate hearing will test Huang's statement in public and under oath</description>
-      <pubDate>Wed, 02 Dec 2026 05:32:14 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-12-02</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/683cf49a9d23_daily_news_briefing_-_2026-12-02.mp3" type="audio/mpeg" length="2975156" />
-      <itunes:duration>00:05:18</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-02.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>AI Futures: Reacting to Dario’s “We Must Pace the Frontier, Part 2”</title>
-      <description>Audio version of Reacting to Dario’s “We Must Pace the Frontier, Part 2” by Eli Lifland from AI Futures Project</description>
-      <pubDate>Tue, 01 Dec 2026 18:44:16 +0000</pubDate>
-      <guid>https://blog.aifutures.org/p/reacting-to-darios-we-must-pace-the</guid>
-      <link>https://blog.aifutures.org/p/reacting-to-darios-we-must-pace-the</link>
-      <itunes:author>Eli Lifland</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/f8fbb61ec7cb_reacting_to_darios_we_must_pace_the_frontier_pa.mp3" type="audio/mpeg" length="2327612" />
-      <itunes:duration>00:04:06</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Transformer: Why 2028 will be the AI election</title>
-      <description>Audio version of Why 2028 will be the AI election by Shakeel Hashim from Transformer</description>
-      <pubDate>Tue, 01 Dec 2026 15:18:16 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/why-2028-will-be-the-ai-election</guid>
-      <link>https://www.transformernews.ai/p/why-2028-will-be-the-ai-election</link>
-      <itunes:author>Shakeel Hashim</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/7fe3025366ec_why_2028_will_be_the_ai_election.mp3" type="audio/mpeg" length="9316460" />
-      <itunes:duration>00:16:23</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ZVI: Giving Tuesday: Balsa Research, Lightcone Commons and My Current Outlook</title>
-      <description>Audio version of “Giving Tuesday: Balsa Research, Lightcone Commons and My Current Outlook” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Tue, 01 Dec 2026 15:11:24 +0000</pubDate>
-      <guid isPermaLink="false">3a25351c-67e6-47af-9f20-beb8911b7455</guid>
-      <link>https://www.lesswrong.com/posts/8iFB2cskJ9yfxDCc3/giving-tuesday-balsa-research-lightcone-commons-and-my</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/26abb810a1b8_giving_tuesday_balsa_research_lightcone_commons.mp3" type="audio/mpeg" length="2259332" />
-      <itunes:duration>00:04:05</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
