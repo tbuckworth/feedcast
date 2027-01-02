@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Sat, 02 Jan 2027 10:50:28 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 10:53:20 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -55,6 +55,18 @@ Topics covered:
       <itunes:author>Buck</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/c968c99e2f8f_my_ai_bingo_card_for_2027.mp3" type="audio/mpeg" length="2365628" />
       <itunes:duration>00:04:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>LW: Protecting Beliefs vs Pursuing Goals</title>
+      <description>Audio version of Protecting Beliefs vs Pursuing Goals by Richard_Ngo from LessWrong Curated</description>
+      <pubDate>Fri, 01 Jan 2027 19:38:22 +0000</pubDate>
+      <guid isPermaLink="false">hbxJHj3sAPT9LjLzJ</guid>
+      <link>https://www.lesswrong.com/posts/hbxJHj3sAPT9LjLzJ/protecting-beliefs-vs-pursuing-goals</link>
+      <itunes:author>Richard_Ngo</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/9694cd8b150e_protecting_beliefs_vs_pursuing_goals.mp3" type="audio/mpeg" length="11108660" />
+      <itunes:duration>00:19:39</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
