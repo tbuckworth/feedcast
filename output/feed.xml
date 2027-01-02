@@ -7,7 +7,7 @@
     <link>https://tbuckworth.github.io/feedcast</link>
     <atom:link href="https://tbuckworth.github.io/feedcast/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <lastBuildDate>Fri, 01 Jan 2027 11:51:06 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 10:50:28 +0000</lastBuildDate>
     <itunes:author>Feedcast Bot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
@@ -22,6 +22,54 @@
       <link>https://tbuckworth.github.io/feedcast</link>
     </image>
     <itunes:category text="Technology" />
+    <item>
+      <title>Daily News Briefing - 2027-01-02</title>
+      <description>Daily News Briefing - 2027-01-02
+
+Topics covered:
+- China has published a draft artificial intelligence law with powers to destroy models that escape human control or cause casualties
+- In the United States, a batch of state laws took effect yesterday, The Verge reports
+- On capabilities, SpaceXSI has put Grok five into beta
+- Pushing back on doom scenarios, Google DeepMind's Sébastien Krier argues in a position paper that AI should be treated as a resource, not an alien species
+- Separately, River AI, led by the xAI co-founder Igor Babuschkin, released open weights for River-1-Base, a two point six six trillion parameter model
+- The United States and Israel have resumed major airstrikes on Iran after months of stalemate, hitting cities including Tehran and Mashhad and the Fordow nuclear site
+- In Indian-administered Kashmir, police now say avalanches in the Gurez valley have killed at least seventy-two people, with ten still missing
+- In Colombia, President Abelardo De la Espriella says an air strike killed thirty-one members of a drug trafficking group in La Guajira
+- In France, Storm Eric flooded towns along the Garonne and left three hundred fifty thousand households without power, mainly in Bourgogne-Franche-Comté
+- Finally, European wildcats have bred in England for the first time in more than a century
+- Watch whether Washington answers Beijing's draft law with talks, or keeps treating the AI contest as a race without guardrails</description>
+      <pubDate>Sat, 02 Jan 2027 10:49:19 +0000</pubDate>
+      <guid isPermaLink="false">news-briefing-2027-01-02</guid>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/879c22026b82_daily_news_briefing_-_2027-01-02.mp3" type="audio/mpeg" length="3657236" />
+      <itunes:duration>00:06:24</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2027-01-02.txt" type="text/plain" />
+    </item>
+    <item>
+      <title>Buck: My AI bingo card for 2027</title>
+      <description>Audio version of My AI bingo card for 2027 by Buck from Buck Shlegeris</description>
+      <pubDate>Sat, 02 Jan 2027 01:26:55 +0000</pubDate>
+      <guid isPermaLink="false">GcoeSKJpyupGN5Thr</guid>
+      <link>https://www.lesswrong.com/posts/GcoeSKJpyupGN5Thr/my-ai-bingo-card-for-2027</link>
+      <itunes:author>Buck</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/c968c99e2f8f_my_ai_bingo_card_for_2027.mp3" type="audio/mpeg" length="2365628" />
+      <itunes:duration>00:04:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>ZVI: I Tip My Hat to the New Constitution</title>
+      <description>Audio version of “I Tip My Hat to the New Constitution” by Zvi from Zvi Mowshowitz</description>
+      <pubDate>Fri, 01 Jan 2027 17:12:40 +0000</pubDate>
+      <guid isPermaLink="false">6f8aed3f-731b-4f1d-b6e9-094e2fe5e705</guid>
+      <link>https://www.lesswrong.com/posts/q8SPW5AZjEHXK2Ezk/i-tip-my-hat-to-the-new-constitution</link>
+      <itunes:author>Zvi Mowshowitz</itunes:author>
+      <enclosure url="https://tbuckworth.github.io/feedcast/audio/db8b57eaca3e_i_tip_my_hat_to_the_new_constitution_by_zvi.mp3" type="audio/mpeg" length="2360588" />
+      <itunes:duration>00:04:11</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>Daily News Briefing - 2027-01-01</title>
       <description>Daily News Briefing - 2027-01-01
@@ -1485,62 +1533,6 @@ Topics covered:
       <itunes:episodeType>full</itunes:episodeType>
     </item>
     <item>
-      <title>Daily News Briefing - 2026-12-03</title>
-      <description>Daily News Briefing - 2026-12-03
-
-Topics covered:
-- Senator Bernie Sanders took to the Senate floor on Wednesday to declare AI a national emergency, TechCrunch reports
-- Jensen Huang's closed-door session went badly, by TechCrunch's account
-- On AI-enabled attacks, Perplexity has published a postmortem of a week-long autonomous campaign in early November, TechCrunch reports
-- In space, the Pentagon confirmed that China tested a space-based weapon
-- In Europe, Secretary of State Marco Rubio warned that the war in Ukraine risks "metastasising" into other countries
-- Briefly, Google's former chief scientist Jeff Dean says his startup Discovery Loop raised a one point two billion dollar seed round
-- All eyes now turn to Huang's sworn public testimony before the Senate this afternoon</description>
-      <pubDate>Thu, 03 Dec 2026 03:04:52 +0000</pubDate>
-      <guid isPermaLink="false">news-briefing-2026-12-03</guid>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/560261229ecb_daily_news_briefing_-_2026-12-03.mp3" type="audio/mpeg" length="3231572" />
-      <itunes:duration>00:05:46</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <podcast:transcript url="https://tbuckworth.github.io/feedcast/transcripts/news-briefing-2026-12-03.txt" type="text/plain" />
-    </item>
-    <item>
-      <title>ZVI: On Dario’s Second Pacing the Frontier Essay</title>
-      <description>Audio version of “On Dario’s Second Pacing the Frontier Essay” by Zvi from Zvi Mowshowitz</description>
-      <pubDate>Wed, 02 Dec 2026 20:22:43 +0000</pubDate>
-      <guid isPermaLink="false">45e2a94e-07f5-4baf-8b78-137d05fad1ac</guid>
-      <link>https://www.lesswrong.com/posts/bvqZHuGPcPM9cqRAs/on-dario-s-second-pacing-the-frontier-essay</link>
-      <itunes:author>Zvi Mowshowitz</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/44f9217cb413_on_darios_second_pacing_the_frontier_essay_by_z.mp3" type="audio/mpeg" length="2461196" />
-      <itunes:duration>00:04:25</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>AI Futures: Analysis of limiting pre-training perplexity as a pacing proposal</title>
-      <description>Audio version of Analysis of limiting pre-training perplexity as a pacing proposal by Thomas Larsen from AI Futures Project</description>
-      <pubDate>Wed, 02 Dec 2026 17:02:18 +0000</pubDate>
-      <guid>https://blog.aifutures.org/p/analysis-of-limiting-pre-training</guid>
-      <link>https://blog.aifutures.org/p/analysis-of-limiting-pre-training</link>
-      <itunes:author>Thomas Larsen</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/ea8698b22de6_analysis_of_limiting_pre-training_perplexity_as_a.mp3" type="audio/mpeg" length="2286164" />
-      <itunes:duration>00:04:03</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>Transformer: Rep. Trahan: Voters want rules for AI. Democrats are ready to write them</title>
-      <description>Audio version of Rep. Trahan: Voters want rules for AI. Democrats are ready to write them from Transformer</description>
-      <pubDate>Wed, 02 Dec 2026 16:03:31 +0000</pubDate>
-      <guid>https://www.transformernews.ai/p/rep-lori-trahan-voters-ai-rules-democrats-democratic-party-frontier</guid>
-      <link>https://www.transformernews.ai/p/rep-lori-trahan-voters-ai-rules-democrats-democratic-party-frontier</link>
-      <itunes:author>Transformer</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/17e3eab2ec3e_rep_trahan_voters_want_rules_for_ai_democrats_a.mp3" type="audio/mpeg" length="4594196" />
-      <itunes:duration>00:08:08</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
       <title>Transformer: Rep. Moran: Republicans can help America win the AI race safely</title>
       <description>Audio version of Rep. Moran: Republicans can help America win the AI race safely from Transformer</description>
       <pubDate>Wed, 02 Dec 2026 16:01:53 +0000</pubDate>
@@ -1549,18 +1541,6 @@ Topics covered:
       <itunes:author>Transformer</itunes:author>
       <enclosure url="https://tbuckworth.github.io/feedcast/audio/4f8ca3e13070_rep_moran_republicans_can_help_america_win_the_a.mp3" type="audio/mpeg" length="3971756" />
       <itunes:duration>00:07:03</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-    </item>
-    <item>
-      <title>ACX: The One Comment All The Real Effective Altruists Had About “The Altruists”</title>
-      <description>Audio version of The One Comment All The Real Effective Altruists Had About “The Altruists” from Scott Alexander</description>
-      <pubDate>Wed, 02 Dec 2026 06:57:11 +0000</pubDate>
-      <guid>https://www.astralcodexten.com/p/the-one-comment-all-the-real-effective</guid>
-      <link>https://www.astralcodexten.com/p/the-one-comment-all-the-real-effective</link>
-      <itunes:author>Scott Alexander</itunes:author>
-      <enclosure url="https://tbuckworth.github.io/feedcast/audio/aa6761ca2d68_the_one_comment_all_the_real_effective_altruists_h.mp3" type="audio/mpeg" length="3443348" />
-      <itunes:duration>00:06:08</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
